@@ -107,6 +107,11 @@ void loop() {
 
 🖥️ 바로 옆에 업로드 버튼(즉 컴파일 버튼인 것이다)을 클릭해준다면 ESP32 보드가 아래에 동영상처럼 작동되는 것 확인할 수 있다.
 
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4dd4d076-6784-4411-97bf-27e87aa7b0d5
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4dd4d076-6784-4411-97bf-27e87aa7b0d5<br><br><br>
+
+🖥️ 학습 포인트:
+    -디지털 출력: digitalWrite() 함수를 사용하여 핀의 전압을 HIGH(5V) 또는 LOW(0V)로 설정합니다.
+    -시간 지연: delay() 함수를 사용하여 LED의 상태 변경 사이에 일정 시간을 두어 깜박임 효과를 만듭니다.
+    -함수 사용: setup()과 loop() 함수의 역할과 사용 방법을 배웁니다.
 
 
