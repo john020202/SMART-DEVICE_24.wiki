@@ -87,8 +87,9 @@ OVERVIEW
 
 
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/c2efbd98-11ea-450d-8531-680a6af35348" width="400">
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e77775d1-00b1-4075-b73b-0d292cdf677e" width="400">
+
 
 🖥️ 아두이노 IDE에서 사용할 ESP32 보드를 선택합니다. 
 
