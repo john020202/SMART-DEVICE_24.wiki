@@ -59,10 +59,11 @@ OVERVIEW
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5d7b132a-954f-4fde-ae84-ed52dfc04926" width="400">
 
-🖥️ 장치 관리자에 들어온 다음 기타 장치에서 CP2102 USB to UART Bridge Contoller 라는 항목을 찾아준 뒤 우클릭 해줍니다!
+🖥️ 장치 관리자에 들어온 다음 기타 장치에서 CP2102 USB to UART Bridge Contoller 라는 항목을 찾아준 뒤 우클릭 해줍니다!<br><br><br>
 
 
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/161cad0b-6305-4d4a-b031-565ded1a008b" width="400">
 
 
 
