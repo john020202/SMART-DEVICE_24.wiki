@@ -108,7 +108,12 @@ void loop() {
 🖥️ 바로 옆에 업로드 버튼(즉 컴파일 버튼인 것이다)을 클릭해준다면 ESP32 보드가 아래에 동영상처럼 작동되는 것 확인할 수 있다.
 
 
-<video width="320" height="240" controls><source src=" https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4dd4d076-6784-4411-97bf-27e87aa7b0d5" type="video/mp4"></video>
+
+
+<video width="320" height="240" controls>
+  <source src="https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4dd4d076-6784-4411-97bf-27e87aa7b0d5" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 
 
