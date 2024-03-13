@@ -90,18 +90,19 @@ OVERVIEW
 
 ```
 void setup() {
-  // initialize digital pin LED_BUILTIN as an output.
+  
   pinMode(LED_BUILTIN, OUTPUT);
 }
 
+// the loop function runs over and over again forever
 void loop() {
   digitalWrite(LED_BUILTIN, HIGH); 
-  delay(1000);                     
-  digitalWrite(LED_BUILTIN, LOW);
-  delay(1000);
+  delay(1000);                      
+  digitalWrite(LED_BUILTIN, LOW);  
+  delay(1000);                      
 }
 ```
 
-🖥️ 이러한 코드를 작성을 한 뒤에 왼쪽 상단에 ☑️ 이렇게 생긴 버튼을 클릭해주고 
+🖥️ 이러한 코드를 작성을 한 뒤에 왼쪽 상단에 ☑️ 이렇게 생긴 버튼을 클릭해주고, 
 
-🖥️ 바로 옆에 업로드 버튼을 클릭해준다면 ESP32 보드가 아래에 동영상처럼 작동되는것들 확인할 수 있다.
+🖥️ 바로 옆에 업로드 버튼(즉 컴파일 버튼인 것이다)을 클릭해준다면 ESP32 보드가 아래에 동영상처럼 작동되는 것 확인할 수 있다.
