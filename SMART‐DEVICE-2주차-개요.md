@@ -19,5 +19,14 @@ OVERVIEW
 
 🖥️ 링크를 통해 접속이 이루어지면 체크박스 표시를 클릭 후에 아래와 같은 화면으로 이동하게 된다면 바로 JUST DOWNLOAD를 클릭하여 빠르게 다운로드가 가능합니다!
 
-🖥️그리고 설치 중에는 따로 설정할 내용없이 다음 버튼을 클릭하여 계속 다운로드를 진행해나가면 됩니다!
+🖥️ 그리고 설치 중에는 따로 설정할 내용없이 다음 버튼을 클릭하여 계속 다운로드를 진행해나가면 됩니다!<br><br><br>
+
+
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/8fb2a2c2-6e38-4e20-acf4-83751ab06953" width="500">
+
+🖥️ ESP32 보드 매니저 설정을 위해 왼쪽 상단에 있는 파일 배너를 클릭을 한 뒤 기본설정을 클릭을 해주고,
+🖥️ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json  이러한 주소링크를 입력을 해주고 확인을 클릭한다!
+
+
 
