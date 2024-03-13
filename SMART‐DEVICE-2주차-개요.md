@@ -46,6 +46,13 @@ OVERVIEW
 
 🖥️ 상단 툴바에서 보드 및 포트 선택을 하는 배너를 눌러 주고, 
 
-🖥️ 'DOIT ESP32 DEVKIT V1'을 선택을 하면 됩니다!
+🖥️ 'DOIT ESP32 DEVKIT V1'을 선택을 하면 됩니다!<br><br><br>
+
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d98a9d37-ca67-4aeb-85b3-7280e76fce9d" width="400">
+
+🖥️ ESP32를 사용하기 위해서는 CP210x 드라이버 다운로드가 필요합니다!
+
+🖥️ https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 링크 접속후에 체크박스를 클릭하여 설치를 진행합니다.
 
 
