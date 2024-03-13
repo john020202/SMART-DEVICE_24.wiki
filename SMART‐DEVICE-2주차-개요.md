@@ -12,7 +12,10 @@ OVERVIEW
 ## 1.아두이노(IDE2.0) 설치하기
 아두이노 IDE 2.0은 사용자 친화적인 인터페이스와 강력한 기능을 갖춘 최신 오픈소스 개발 환경입니다. 이는 기존의 아두이노 IDE 1.x 버전에서 크게 발전하여, 개선된 UI, 향상된 보드 및 라이브러리 관리자, 디버거, 자동완성 기능 등을 제공합니다
 
-🖥️아두이노IDE 2.0이상 버전의 프로그램은 이 링크를 통해 https://www.arduino.cc/en/software에서 다운 받을 수 있습니다
+🖥️ 아두이노IDE 2.0이상 버전의 프로그램은 이 링크를 통해 https://www.arduino.cc/en/software 다운 받을 수 있습니다
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1dedb5d9-3f4d-4d15-bcb2-2018d44951ae" width="500">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ec3abaf1-c48d-40ca-8013-1103947dc0ca" width="400">
 
 
 
