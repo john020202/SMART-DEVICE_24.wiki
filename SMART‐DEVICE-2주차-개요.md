@@ -120,7 +120,7 @@ void loop() {
 
 🖥️ 바로 옆에 업로드 버튼(즉 컴파일 버튼)을 클릭해준다면 ESP32 보드가 아래에 동영상처럼 작동되는 것 확인할 수 있다.
 
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4dd4d076-6784-4411-97bf-27e87aa7b0d5<br><br><br>
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4dd4d076-6784-4411-97bf-27e87aa7b0d5 <br><br><br>
 
 🖥️ 학습 포인트
 
