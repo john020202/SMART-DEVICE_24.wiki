@@ -37,8 +37,12 @@ OVERVIEW
 
 🖥️ 왼쪽 사이드 탭에서 보드 매니저 선택을 클릭 하고,
 
-🖥️ 오른쪽 화면과 같이 검색칸에 'esp32 by Espressif Systems'를 입력을 한 뒤에 설치를 진행하면 된다!
+🖥️ 오른쪽 화면과 같이 검색칸에 'esp32 by Espressif Systems'를 입력을 한 뒤에 설치를 진행하면 됩다!<br><br><br>
 
+
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/54209698-3bf0-4bd5-89f3-aa5ed9c1bdb2" width="400">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e43f8d2f-2522-454f-8e2e-9594f7194a44" width="400">
 
 
 
