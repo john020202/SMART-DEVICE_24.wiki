@@ -45,6 +45,7 @@ OVERVIEW
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e43f8d2f-2522-454f-8e2e-9594f7194a44" width="400">
 
 🖥️ 상단 툴바에서 보드 및 포트 선택을 하는 배너를 눌러 주고, 
+
 🖥️ 'DOIT ESP32 DEVKIT V1'을 선택을 하면 됩니다!
 
 
