@@ -53,6 +53,19 @@ OVERVIEW
 
 🖥️ ESP32를 사용하기 위해서는 CP210x 드라이버 다운로드가 필요합니다!
 
-🖥️ https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 링크 접속후에 체크박스를 클릭하여 설치를 진행합니다.
+🖥️ https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 링크 접속을 한 뒤 체크박스를 클릭하여 설치를 진행합니다.<br><br><br>
+
+
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5d7b132a-954f-4fde-ae84-ed52dfc04926" width="400">
+
+🖥️ 장치 관리자에 들어온 다음 기타 장치에서 CP2102 USB to UART Bridge Contoller 라는 항목을 찾아준 뒤 우클릭 해줍니다!
+
+
+
+
+
+
+
 
 
