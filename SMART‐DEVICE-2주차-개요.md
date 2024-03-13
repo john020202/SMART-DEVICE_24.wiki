@@ -86,6 +86,8 @@ OVERVIEW
 
 ## 3. ESP32를 이용한 LED 점멸 실습
 
+🖥️ 아두이노 보드의 내장 LED를 사용하여 LED를 켜고 끄는 방법을 배웁니다.
+
 ```
 void setup() {
   // initialize digital pin LED_BUILTIN as an output.
@@ -99,3 +101,7 @@ void loop() {
   delay(1000);
 }
 ```
+
+🖥️ 이러한 코드를 작성을 한 뒤에 왼쪽 상단에 ☑️ 이렇게 생긴 버튼을 클릭해주고 
+
+🖥️ 바로 옆에 업로드 버튼을 클릭해준다면 ESP32 보드가 아래에 동영상처럼 작동되는것들 확인할 수 있다.
