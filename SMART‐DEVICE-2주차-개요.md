@@ -109,11 +109,12 @@ void loop() {
 
 https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4dd4d076-6784-4411-97bf-27e87aa7b0d5<br><br><br>
 
-🖥️ 학습 포인트:
-    디지털 출력: digitalWrite() 함수를 사용하여 핀의 전압을 HIGH(5V) 또는 LOW(0V)로 설정합니다.
+🖥️ 학습 포인트
 
-    시간 지연: delay() 함수를 사용하여 LED의 상태 변경 사이에 일정 시간을 두어 깜박임 효과를 만듭니다.
+   디지털 출력: digitalWrite() 함수를 사용하여 핀의 전압을 HIGH(5V) 또는 LOW(0V)로 설정합니다.
 
-    함수 사용: setup()과 loop() 함수의 역할과 사용 방법을 배웁니다.
+   시간 지연: delay() 함수를 사용하여 LED의 상태 변경 사이에 일정 시간을 두어 깜박임 효과를 만듭니다.
+
+   함수 사용: setup()과 loop() 함수의 역할과 사용 방법을 배웁니다.
 
 
