@@ -17,6 +17,6 @@ OVERVIEW
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1dedb5d9-3f4d-4d15-bcb2-2018d44951ae" width="500">
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ec3abaf1-c48d-40ca-8013-1103947dc0ca" width="400">
 
-🖥️ 링크를 통해 접속이 이루어지면 체크박스 표시를 클릭 후에 오른쪽과 같은 화면으로 이동하게 된다면 바로 JUST DOWNLOAD를 클릭하여 빠르게 다운로드가 가능합니다!
+🖥️ 링크를 통해 접속이 이루어지면 체크박스 표시를 클릭 후에 아래와 같은 화면으로 이동하게 된다면 바로 JUST DOWNLOAD를 클릭하여 빠르게 다운로드가 가능합니다!
 
 
