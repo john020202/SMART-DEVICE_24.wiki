@@ -26,6 +26,7 @@ OVERVIEW
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/8fb2a2c2-6e38-4e20-acf4-83751ab06953" width="500">
 
 🖥️ ESP32 보드 매니저 설정을 위해 왼쪽 상단에 있는 파일 배너를 클릭을 한 뒤 기본설정을 클릭을 해주고,
+
 🖥️ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json  이러한 주소링크를 입력을 해주고 확인을 클릭한다!
 
 
