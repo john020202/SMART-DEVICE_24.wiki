@@ -65,6 +65,7 @@ OVERVIEW
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/161cad0b-6305-4d4a-b031-565ded1a008b" width="400">
 
+🖥️ 찾아보기를 클릭한 뒤에 시리얼 드라이버를 설치 한 경로를 붙여 넣어주고 확인 버튼을 클릭해주세요!
 
 
 
