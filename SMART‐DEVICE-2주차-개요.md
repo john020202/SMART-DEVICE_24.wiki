@@ -62,7 +62,7 @@ OVERVIEW
 
 🖥️ ☢️드라이버 다운로드를 하지 않았을 시 프로그램 업로드 즉 컴파일 단계에서 오류 발생에 가장 큰 원인일 수 있습니다!!☢️
 
-🖥️ https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 링크 접속을 한 뒤 체크박스를 클릭하여 설치를 진행합니다.<br><br><br>
+🖥️ 위 사진처럼 https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 링크 접속을 한 뒤 체크박스를 클릭하여 설치를 진행합니다.<br><br><br>
 
 
 
