@@ -17,7 +17,7 @@ OVERVIEW
 ## 1. 아두이노(IDE2.0) 설치하기
 아두이노 IDE 2.0은 사용자 친화적인 인터페이스와 강력한 기능을 갖춘 최신 오픈소스 개발 환경입니다. 
 
-이는 기존의 아두이노 IDE 1.x 버전에서 크게 발전하여, 개선된 UI, 향상된 보드 및 라이브러리 관리자, 디버거, 자동완성 기능 등을 제공합니다
+이는 기존의 아두이노 IDE 1.0 버전에서 크게 발전하여, 개선된 UI, 향상된 보드 및 라이브러리 관리자, 디버거, 자동완성 기능 등을 제공합니다
 
 🖥️ 아두이노IDE 2.0이상 버전의 프로그램은 이 링크를 통해 https://www.arduino.cc/en/software 다운로드 받을 수 있습니다.
 
@@ -34,7 +34,7 @@ OVERVIEW
 
 🖥️ ESP32 보드 매니저 설정을 위해 왼쪽 상단에 있는 파일 배너를 클릭 한 뒤에 기본 설정으로 진입해 줍니다.
 
-🖥️ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json  이러한 주소링크를 입력 해주고 확인버튼을 클릭한다!<br><br><br>
+🖥️ 체크박스 안에 https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json 이러한 주소링크를 입력 해주고 확인버튼을 클릭합니다!<br><br><br>
 
 
 
@@ -42,7 +42,7 @@ OVERVIEW
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/dcfb96a3-9402-409c-a7cb-4882b7e283cb" width="400">
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2ee05827-d856-4a9e-abfe-e1d9ba1ec2d9" width="400">
 
-🖥️ 왼쪽 사이드 탭에서 보드 매니저 선택을 클릭 하고,
+🖥️ 왼쪽 사이드 탭에서 보드 매니저 선택을 클릭하고,
 
 🖥️ 오른쪽 화면과 같이 검색칸에 'esp32 by Espressif Systems'를 입력을 한 뒤에 설치를 진행하면 됩니다!<br><br><br>
 
@@ -62,19 +62,20 @@ OVERVIEW
 
 🖥️ ☢️드라이버 다운로드를 하지 않았을 시 프로그램 업로드 즉 컴파일 단계에서 오류 발생에 가장 큰 원인일 수 있습니다!!☢️
 
-🖥️ 위 사진처럼 https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 링크 접속을 한 뒤 체크박스를 클릭하여 설치를 진행합니다.<br><br><br>
+🖥️ 위 사진처럼 https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 설치링크 접속을 한 뒤 체크박스를 클릭하여 설치를 진행합니다.<br><br><br>
 
 
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5d7b132a-954f-4fde-ae84-ed52dfc04926" width="400">
 
-🖥️ 장치 관리자에 들어온 다음 기타 장치에서 CP2102 USB to UART Bridge Contoller 라는 항목을 찾아준 뒤 우클릭 해줍니다!<br><br><br>
+🖥️ 장치 관리자에 들어온 다음 기타 장치에서 CP2102 USB to UART Bridge Contoller 라는 항목을 찾아준 뒤 우클릭 해줍니다!
 
+🖥️ 드라이버 업데이트를 클립해줍니다! <br><br><br>
 
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/161cad0b-6305-4d4a-b031-565ded1a008b" width="400">
 
-🖥️ 찾아보기를 클릭한 뒤에 시리얼 드라이버를 설치 한 경로를 붙여 넣어주고 확인 버튼을 클릭해주세요!<br><br><br>
+🖥️ 찾아보기를 클릭한 뒤에 시리얼 드라이버를 설치받았던 경로를 붙여 넣어주고 확인 버튼을 클릭해 줍니다!<br><br><br>
 
 
 
@@ -93,7 +94,7 @@ OVERVIEW
 
 🖥️ 아두이노 IDE에서 사용할 ESP32 보드를 선택합니다. 
 
-🖥️ ESP32 보드를 컴퓨터에 연결하고, ‘도구’ 메뉴에서 '포트’를 선택하여 ESP32가 연결된 COM 포트를 선택합니다!<br><br><br>
+🖥️ ESP32 보드를 연결한 USB포트를 컴퓨터에 연결하고, ‘도구’ 메뉴에서 '포트’를 선택하여 ESP32가 연결된 COM 포트를 선택합니다!<br><br><br>
 
 
 
@@ -120,7 +121,7 @@ void loop() { //loop() 함수는 반복적으로 실행되는 부분입니다.
 
 🖥️ 바로 옆에 업로드 버튼(즉 컴파일 버튼)을 클릭해준다면, 
 
-🖥️ ESP32 보드가 아래에 동영상처럼 작동되는 것을 확인할 수 있습니다.
+🖥️ ESP32 보드가 아래에 영상처럼 동작하는 것을 확인할 수 있습니다.
 
 
 https://github.com/john020202/SMART-DEVICE_24/assets/91440432/356b5e14-b90b-4143-9a00-189661cb3eb2
