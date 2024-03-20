@@ -51,7 +51,7 @@ ESP32의 핀 멀티플렉싱 기능 덕분에 하나의 GPIO 핀이 여러 주�
 
 예를 들어, GPIO 6~11은 내장 SPI 플래시에 연결되어 있어 사용자가 사용할 수 없습니다.
 
-ESP32 Devkit에 대한 더 자세한 GPIO 핀 배치와 사용법은 아래 링크Espressif의 공식 문서에서 확인할 수 있습니다.
+ESP32 Devkit에 대한 더 자세한 GPIO 핀 배치와 사용법은 아래 링크 Espressif의 공식 문서에서 확인할 수 있습니다.
 https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html <br><br><br>
 
 
