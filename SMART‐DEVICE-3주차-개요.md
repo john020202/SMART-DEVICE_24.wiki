@@ -215,4 +215,21 @@ void loop() {
 
 https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4e7a7655-5be5-4a97-a120-230d54c1936d
 
+🖥️ 이 아두이노 스케치는 버튼을 사용하여 LED를 제어하는 간단한 예제입니다.
+
+⭐**학습포인트**⭐
+
+💫 이 함수 내에서 digitalRead(buttonPin)을 호출하여 버튼 핀의 상태를 읽고, 그 값을 buttonState 변수에 저장합니다.
+
+💫 만약 버튼이 눌렸다면 (buttonState가 LOW), digitalWrite(ledPin, HIGH)를 호출하여 LED를 켭니다.
+
+💫 버튼이 눌리지 않았다면 (buttonState가 HIGH), digitalWrite(ledPin, LOW)를 호출하여 LED를 끕니다.
+
+💫 이 코드는 버튼을 누르면 LED가 켜지고, 버튼에서 손을 떼면 LED가 꺼지는 간단한 전자 회로를 구현합니다.
+
+
+
+
+
+
 
