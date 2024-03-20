@@ -120,8 +120,16 @@ void loop() {
 🖥️ 아래 그림은 회로연결 방법과 회로 계통도를 나타낸 것이다.
 
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ecf13aff-4c65-4f80-a843-86fe49e959a0" width="700">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ecf13aff-4c65-4f80-a843-86fe49e959a0" width="500">
 
 https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f62783f1-b260-4145-9ef7-de0aed307894
 
+ㅁ
+🖥️ setup() 함수에서는 사용할 핀의 모드를 설정하고, loop() 함수에서는 LED를 켜고 끄는 동작을 1초 간격으로 반복합니다. 
+
+🖥️이러한 반복적인 동작은 digitalWrite() 함수로 핀에 전압을 공급하거나 차단함으로써 이루어집니다. 
+
+🖥️ delay() 함수는 주어진 시간(밀리초 단위) 동안 프로그램의 실행을 일시 중지합니다. 
+
+🖥️이 예제에서는 LED가 1초 동안 켜진 상태로 유지되고, 다음 1초 동안은 꺼진 상태로 유지됩니다. 이 과정이 무한히 반복되어 LED가 깜빡이는 효과를 만들어냅니다.
 
