@@ -25,7 +25,7 @@ ESP32 Devkit은 다양한 버전과 형태로 제공되며, 개발자들은 자�
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bc5374a7-bd24-4004-9309-8692fc7488db" width="500"> 
 
-(ESP32 Devkit 첨부된 그림에 물결로 그려진 와이어는 모두 PWM을 의미합니다.) <br><br><br>
+(첨부된 그림에 물결로 그려진 와이어는 모두 PWM을 의미합니다.) <br><br><br>
 
 
 ## 2. GPIO
