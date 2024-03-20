@@ -116,7 +116,7 @@ void loop() {
 }
 ```
 
-🖥️ 아래 그림은 회로연결 방법과 회로 계통도를 나타낸 것입니다.
+🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
 
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ecf13aff-4c65-4f80-a843-86fe49e959a0" width="500">
@@ -210,7 +210,7 @@ void loop() {
 }
 ```
 
-🖥️ 아래 그림은 회로연결 방법과 회로 계통도를 나타낸 것입니다.
+🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a1ca7e32-47d4-4e38-b5f1-ba684ff45672" width="500">
 
@@ -254,7 +254,7 @@ void loop() {
   }                  
 ```
 
-🖥️ 아래 그림은 회로연결 방법과 회로 계통도를 나타낸 것입니다.
+🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d2aabb91-e003-4d96-956c-81036b55a9ee" width="500">
 
