@@ -97,7 +97,7 @@ DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 
 
 ## 4. ESP32 Devkit를 이용한 LED점멸 실습
 
-🖥️ **NO.1** ESP32에서 아날로그 출력을 사용하여 LED를 켜고 끄는 예제를 실행해보는 실습 진행해 보겠습니다!
+🖥️ **NO.1** ESP32에서 아날로그 출력을 사용하여 LED를 켜고 끄는 예제를 실행해보는 실습 해보겠습니다!
 
 -준비물 : ESP32, ESP32 확장 실드, led 모듈, 점퍼 케이블
 ```
