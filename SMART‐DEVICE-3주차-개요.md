@@ -21,7 +21,7 @@ ESP32 Devkit은 다양한 버전과 형태로 제공되며, 개발자들은 자�
 
 
 
-🖥️ 다양한 센서와 주변 장치를 연결할 수 있는 충분한 GPIO(General Purpose Input/Output) 핀을 제공합니다.
+🖥️ 그리고 다양한 센서와 주변 장치를 연결할 수 있는 충분한 GPIO(General Purpose Input/Output) 핀을 제공합니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bc5374a7-bd24-4004-9309-8692fc7488db" width="500"> <br><br><br>
 
