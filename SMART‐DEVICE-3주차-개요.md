@@ -83,6 +83,9 @@ DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 
 
 
 
+
+(ESP32 Devkit 첨부된 그림에 물결로 그려진 와이어는 모두 PWM을 의미합니다.)
+
 이를 디스플레이의 해상도에 비유하자면, DAC은 고해상도 디스플레이처럼 더 많은 색상을 정밀하게 표현할 수 있습니다. 
 
 반면 PWM은 낮은 해상도 디스플레이에서 색상을 근사하는 것과 비슷하며, 더 적은 수의 색상으로 평균적인 색상을 표현하려고 시도합니다.
@@ -93,7 +96,7 @@ DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 
 
 
 
-## 4. 결론
+## 4. ESP32 Devkit를 이용한 LED점멸 실습
    -디지털 신호 제어: 아두이노와 ESP32 사용하여 디지털 핀의 전압을 조절함으로써 LED를 켜고 끄는 방법을 배웠습니다. 이는 전자 장치를 제어하는 기본적인 원리인 것을 
      알게 되었습니다.
 
