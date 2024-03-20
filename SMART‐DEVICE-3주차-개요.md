@@ -1,102 +1,54 @@
 OVERVIEW
 ========
-#### 아두이노는 사용하기 쉬운 하드웨어와 소프트웨어를 기반으로 한 오픈소스 전자 플랫폼입니다. 
+<br>
 
-#### 아두이노 프로그래밍 언어(와이어링 기반)와 아두이노 소프트웨어(IDE, 프로세싱 기반)를 사용하여 보드에 명령을 전송할 수 있습니다. 
-
-#### ESP32는 다양한 IoT 프로젝트에 사용되는 강력한 시스템 온 칩(SoC)입니다. Wi-Fi와 블루투스 기능을 내장하고 있으며, 듀얼 코어 프로세서와 낮은 전력 소모량으로 많은 개발자들에게 인기가 있습니다. 
-
-#### ESP32를 사용하여 스마트 홈 디바이스, 웨어러블, 센서 네트워크 등을 만들 수 있습니다.<br>
-
-* **아두이노(IDE2.0) 설치하기**
-* **아두이노와 ESP32와의 상호작용과 연결 작동 방법** 
+* **ESP32 Devkit**
+* **GPIO** 
 * **ESP32 Devkit를 이용한 LED점멸 실습**
 * **결론**
 -------
 
-## 1. 아두이노(IDE2.0 이상의 버전)설치하기
-아두이노 IDE 2.0 부터는 사용자 친화적인 인터페이스와 강력한 기능을 갖춘 최신 오픈소스 개발 환경입니다. 
+## 1. ESP32 Devkit
 
-이는 기존의 아두이노 IDE 1.0 버전에서 크게 발전하여, 개선된 UI, 향상된 보드 및 라이브러리 관리자, 디버거, 자동완성 기능 등을 제공합니다
+ESP32 Devkit은 EN, VIN, 3V3, GND핀 및 입력 전용핀(34, 35, 36, 39) 제외한 모든 핀을 디지털 출력으로 사용할 수 있습니다.
 
-🖥️ 아두이노IDE 2.0이상 버전의 프로그램은 이 링크를 통해 https://www.arduino.cc/en/software 다운로드 받을 수 있습니다.
+ESP32 Devkit은 다양한 버전과 형태로 제공되며, 개발자들은 자신의 요구에 맞게 선택하여 사용할 수 있습니다. 
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1dedb5d9-3f4d-4d15-bcb2-2018d44951ae" width="500">
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ec3abaf1-c48d-40ca-8013-1103947dc0ca" width="400">
+대부분의 I/O 핀이 양쪽의 핀 헤더에 연결되어 있어 쉽게 인터페이싱할 수 있습니다. 
 
-🖥️ 링크를 통해 접속이 이루어지면 체크박스 표시를 클릭 후에 아래와 같은 화면으로 이동하게 된다면 바로 JUST DOWNLOAD를 클릭하여 빠르게 다운로드가 가능합니다!
-
-🖥️ 그리고 설치 중에는 따로 설정할 내용없이 다음 버튼을 클릭하여 계속 다운로드를 진행해나가면 됩니다!<br><br><br>
+사용자는 점퍼 와이어로 주변 장치를 연결하거나 브레드보드에 ESP32 Devkit V4를 장착할 수 있습니다. <br>
 
 
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/8fb2a2c2-6e38-4e20-acf4-83751ab06953" width="500">
+🖥️ 다양한 센서와 주변 장치를 연결할 수 있는 충분한 GPIO(General Purpose Input/Output) 핀을 제공합니다.
 
-🖥️ ESP32 보드 매니저 설정을 위해 왼쪽 상단에 있는 파일 배너를 클릭 한 뒤에 기본 설정으로 진입해 줍니다.
-
-🖥️ 체크박스 안에 https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json 이러한 주소링크를 입력 해주고 확인버튼을 클릭합니다!<br><br><br>
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bc5374a7-bd24-4004-9309-8692fc7488db" width="500"> <br><br><br>
 
 
 
+## 2. GPIO
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/dcfb96a3-9402-409c-a7cb-4882b7e283cb" width="400">
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2ee05827-d856-4a9e-abfe-e1d9ba1ec2d9" width="400">
+GPIO 핀은 입력, 출력, 인터럽트, 특정 기능을 위한 핀으로 사용될 수 있으며, 
 
-🖥️ 왼쪽 사이드 탭에서 보드 매니저 선택을 클릭하고,
+ESP32의 핀 멀티플렉싱 기능 덕분에 하나의 GPIO 핀이 여러 주변 장치 기능을 공유할 수 있습니다. 
 
-🖥️ 오른쪽 화면과 같이 검색칸에 'esp32 by Espressif Systems'를 입력을 한 뒤에 설치를 진행하면 됩니다!<br><br><br>
-
-
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/54209698-3bf0-4bd5-89f3-aa5ed9c1bdb2" width="400">
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e43f8d2f-2522-454f-8e2e-9594f7194a44" width="400">
-
-🖥️ 상단 툴바에서 보드 및 포트 선택을 하는 배너를 눌러 주고, 
-
-🖥️ 'DOIT ESP32 DEVKIT V1'을 선택을 하면 됩니다!<br><br><br>
-
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d98a9d37-ca67-4aeb-85b3-7280e76fce9d" width="400">
-
-🖥️ ESP32를 사용하기 위해서는 CP210x 드라이버 다운로드가 필요합니다!
-
-🖥️ ☢️드라이버 다운로드를 하지 않았을 시 프로그램 업로드 즉 컴파일 단계에서 오류 발생에 가장 큰 원인일 수 있습니다!!☢️
-
-🖥️ 위 사진처럼 https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads 설치링크 접속을 한 뒤 체크박스를 클릭하여 설치를 진행합니다.<br><br><br>
+예를 들어, GPIO 핀은 다음과 같은 기능을 할당받을 수 있습니다. <br><br><br>
 
 
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5d7b132a-954f-4fde-ae84-ed52dfc04926" width="400">
+🖥️ **ADC(Analog to Digital Converter)**: GPIO 핀은 아날로그 신호를 디지털 값으로 변환할 수 있습니다.
 
-🖥️ 장치 관리자에 들어온 다음 기타 장치에서 CP2102 USB to UART Bridge Contoller 라는 항목을 찾아준 뒤 우클릭 해줍니다!
+🖥️ **DAC(Digital to Analog Converter)**: 일부 GPIO 핀은 디지털 값을 아날로그 신호로 변환할 수 있습니다.
 
-🖥️ 드라이버 업데이트를 클립해줍니다! <br><br><br>
+🖥️ **PWM(Pulse Width Modulation)**: GPIO 핀을 사용하여 LED의 밝기를 조절하거나 모터 속도를 제어하는 등의 PWM 신호를 생성할 수 있습니다.
 
+🖥️ **I2C, SPI, UART 통신**: GPIO 핀은 다양한 통신 프로토콜을 위해 구성될 수 있습니다. <br><br><br>
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/161cad0b-6305-4d4a-b031-565ded1a008b" width="400">
+그러나 모든 GPIO 핀이 동일하게 사용될 수 있는 것은 아닙니다. 일부 핀은 부팅 시 특정 상태를 가져야 하며, 
 
-🖥️ 찾아보기를 클릭한 뒤에 시리얼 드라이버를 설치받았던 경로를 붙여 넣어주고 확인 버튼을 클릭해 줍니다!<br><br><br>
+일부는 내부 플래시 메모리와 연결되어 외부 사용이 불가능합니다
 
-
-
-## 2. 아두이노와 ESP32와의 상호작용과 연결 작동 방법
-아두이노와 ESP32는 함께 사용할 때 강력한 IoT 프로젝트를 구현할 수 있는 조합입니다. 
-
-아두이노는 사용자 친화적인 프로그래밍 환경을 제공하며, ESP32는 Wi-Fi 및 블루투스 기능을 내장한 강력한 마이크로컨트롤러입니다. 
-
-이 두 기술을 결합함으로써, 스마트 홈 디바이스, 웨어러블, 센서 네트워크 등 다양한 애플리케이션을 개발할 수 있습니다.<br><br><br>
-
-
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/c2efbd98-11ea-450d-8531-680a6af35348" width="400">
-
-
-
-🖥️ 아두이노 IDE에서 사용할 ESP32 보드를 선택합니다. 
-
-🖥️ ESP32 보드를 연결한 USB포트를 컴퓨터에 연결하고, ‘도구’ 메뉴에서 '포트’를 선택하여 ESP32가 연결된 COM 포트를 선택합니다!<br><br><br>
-
-
+예를 들어, GPIO 6~11은 내장 SPI 플래시에 연결되어 있어 사용자가 사용할 수 없습니다.
 
 
 ## 3. ESP32를 이용한 LED 점멸 실습
