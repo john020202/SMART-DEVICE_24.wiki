@@ -4,6 +4,7 @@ OVERVIEW
 
 * **ESP32 Devkit**
 * **GPIO** 
+* **DAC 그리고 PWM** 
 * **ESP32 Devkit를 이용한 LED점멸 실습**
 * **결론**
 -------
@@ -52,40 +53,39 @@ ESP32의 핀 멀티플렉싱 기능 덕분에 하나의 GPIO 핀이 여러 주�
 
 ESP32 Devkit에 대한 더 자세한 GPIO 핀 배치와 사용법은 Espressif의 공식 문서에서 확인할 수 있습니다
 
-https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html. 
+https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html. <br><br><br>
 
 
 
 
 
-## 3. ESP32를 이용한 LED 점멸 실습
-
-🖥️ 아두이노 보드의 내장 LED를 사용하여 LED를 켜고 끄는 방법을 배웁니다.
-
-```
-void setup() { //setup() 함수는 초기 설정을 담당합니다.
-  
-  pinMode(LED_BUILTIN, OUTPUT); //pinMode(LED_BUILTIN, OUTPUT); 는 내장된 LED를 출력 모드로 설정합니다. 이는 내장된 LED가 켜지거나 꺼지도록 하기 위해 필요합니다.
-}
-
-void loop() { //loop() 함수는 반복적으로 실행되는 부분입니다.
-  digitalWrite(LED_BUILTIN, HIGH); //digitalWrite(LED_BUILTIN, HIGH);는 내장된 LED를 켭니다.
-  delay(1000);                      //delay(1000);은 1초 동안 기다립니다.
-  digitalWrite(LED_BUILTIN, LOW);  
-  delay(1000);                      
-}
-```
-
-🖥️ 이러한 코드를 작성을 한 뒤에 왼쪽 상단에 ☑️처럼 생긴 '확인' 버튼을 클릭해주고, 
-
-🖥️ 바로 옆에 업로드 버튼(즉 컴파일 버튼)을 클릭해준다면, 
-
-🖥️ ESP32 보드가 아래에 영상처럼 동작하는 것을 확인할 수 있습니다.
+## 3. DAC 그리고 PWM
 
 
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/356b5e14-b90b-4143-9a00-189661cb3eb2
+ESP32 Devkit은 EN, VIN, 3V3, GND핀 및 입력 전용핀(34, 35, 36, 39) 제외한
+모든 핀을 아날로그 출력으로 사용할 수 있습니다. (디지털 출력 핀과 동일)
+아두이노와 동일하게 PWM출력을 지원하며, 추가로 DAC(Digital-to-Analog Converter)를 지원합니다.
 
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/9286b6d3-6c98-4061-9d50-bbf50ea19eb8" width="700">
+
+DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 신호를 생성하는 두 가지 다른 방법입니다.
+
+🖥️ DAC은 디지털 신호를 연속적인 아날로그 전압 신호로 변환합니다. 예를 들어, 8비트 DAC은 0V에서 최대 전압까지의 범위를 256(2의8승) 단계로 나눌 수 있습니다. 
+
+🖥️이는 마치 디지털 이미지에서 해상도가 높으면 더 많은 픽셀을 가지고 더 세밀한 이미지를 표현할 수 있는 것과 유사합니다. <br>
+
+
+
+🖥️ 반면에, PWM은 디지털 신호를 사용하여 아날로그와 유사한 효과를 내는 기술입니다. 
+
+🖥️ PWM은 신호를 빠르게 켜고 끄는 방식으로 작동하며, '켜짐’과 '꺼짐’의 비율(듀티 사이클)을 조절하여 평균 전압을 변경합니다.
+
+이를 디스플레이의 해상도에 비유하자면, DAC은 고해상도 디스플레이처럼 더 많은 색상을 정밀하게 표현할 수 있습니다. 
+
+반면 PWM은 낮은 해상도 디스플레이에서 색상을 근사하는 것과 비슷하며, 더 적은 수의 색상으로 평균적인 색상을 표현하려고 시도합니다.
+
+요약하자면, DAC은 실제 아날로그 전압을 제공하는 반면, PWM은 디지털 신호의 듀티 사이클을 조절하여 아날로그와 유사한 효과를 내는 방식입니다.
 
 ⭐학습 포인트⭐
 
