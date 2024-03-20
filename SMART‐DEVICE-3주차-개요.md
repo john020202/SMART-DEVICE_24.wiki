@@ -97,11 +97,22 @@ DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 
 
 
 ## 4. ESP32 Devkit를 이용한 LED점멸 실습
-   -디지털 신호 제어: 아두이노와 ESP32 사용하여 디지털 핀의 전압을 조절함으로써 LED를 켜고 끄는 방법을 배웠습니다. 이는 전자 장치를 제어하는 기본적인 원리인 것을 
-     알게 되었습니다.
 
-   -프로그래밍 구조 이해: setup()과 loop() 함수의 사용을 통해 아두이노 프로그래밍의 기본 구조를 이해하게 되었습니다.
+🖥️ **NO.1** ESP32에서 아날로그 출력을 사용하여 LED를 켜고 끄는 예제를 실행해보는 실습 진행해 보겠습니다!
 
-   -시간 지연의 활용: delay() 함수를 사용하여 LED 깜박임의 속도를 조절하는 방법을 배웠습니다. 이는 타이밍이 중요한 다양한 애플리케이션에 적용될 수 있습니다.
+-준비물 : ESP32, ESP32 확장 실드, led 모듈, 점퍼 케이블
+```
+const int ledPin = 4; //led 핀 번호 설정
+// setup함수는 리셋을 누르거나 보드에 전원을 공급할 때 한 번 실행
+void setup() {
+  pinMode(ledPin, OUTPUT); //ledpin을 출력으로 설정
+}
 
-   아두이노와 같은 오픈소스 하드웨어를 사용함으로써, 복잡한 전자공학의 개념을 쉽고 재미있게 배울 수 있었습니다.
+// loop 함수는 전원이 꺼질때까지 계속해서 실행
+void loop() {
+  digitalWrite(ledPin, HIGH); //ledPin에 HIGH값 쓰기
+  delay(1000);                     // 1초 기다리기
+  digitalWrite(ledPin, LOW);  //ledPin에 Low값 쓰기
+  delay(1000);                     // 1초 기다리기              
+}
+```
