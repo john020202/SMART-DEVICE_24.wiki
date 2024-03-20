@@ -23,8 +23,9 @@ ESP32 Devkit은 다양한 버전과 형태로 제공되며, 개발자들은 자�
 
 🖥️ 그리고 다양한 센서와 주변 장치를 연결할 수 있는 충분한 GPIO(General Purpose Input/Output) 핀을 제공합니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bc5374a7-bd24-4004-9309-8692fc7488db" width="500"> <br><br><br>
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bc5374a7-bd24-4004-9309-8692fc7488db" width="500"> 
 
+(ESP32 Devkit 첨부된 그림에 물결로 그려진 와이어는 모두 PWM을 의미합니다.) <br><br><br>
 
 
 ## 2. GPIO
@@ -83,7 +84,6 @@ DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 
 
 
 
-(ESP32 Devkit 첨부된 그림에 물결로 그려진 와이어는 모두 PWM을 의미합니다.)
 
 이를 디스플레이의 해상도에 비유하자면, DAC은 고해상도 디스플레이처럼 더 많은 색상을 정밀하게 표현할 수 있습니다. 
 
