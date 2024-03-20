@@ -183,7 +183,7 @@ void loop() {
 
 🖥️ **NO.2** ESP32에서 디지털 입력을 받아LED를 켜고 끄는 예제를 실습을 해보겠습니다!
 
--준비물 : ESP32, ESP32 확장 실드, led 모듈, 버튼 모듈듈, 점퍼 케이블
+-준비물 : ESP32, ESP32 확장 실드, led 모듈, 버튼 모듈, 점퍼 케이블
 ```
 const int buttonPin = 33; // 버튼 핀의 번호
 const int ledPin = 4; // 4는 GPTO4에 해당
