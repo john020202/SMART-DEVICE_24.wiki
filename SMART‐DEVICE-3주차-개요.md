@@ -28,7 +28,7 @@ ESP32 Devkit은 다양한 버전과 형태로 제공되며, 개발자들은 자�
 
 ## 2. GPIO
 
-GPIO 핀은 입력, 출력, 인터럽트, 특정 기능을 위한 핀으로 사용될 수 있으며, 
+ESP32 Devkit의 GPIO 핀은 입력, 출력, 인터럽트, 특정 기능을 위한 핀으로 사용될 수 있으며, 
 
 ESP32의 핀 멀티플렉싱 기능 덕분에 하나의 GPIO 핀이 여러 주변 장치 기능을 공유할 수 있습니다. 
 
@@ -38,7 +38,7 @@ ESP32의 핀 멀티플렉싱 기능 덕분에 하나의 GPIO 핀이 여러 주�
 
 🖥️ **ADC(Analog to Digital Converter)**: GPIO 핀은 아날로그 신호를 디지털 값으로 변환할 수 있습니다.
 
-🖥️ **DAC(Digital to Analog Converter)**: 일부 GPIO 핀은 디지털 값을 아날로그 신호로 변환할 수 있습니다.
+🖥️ **DAC(Digital to Analog Converter)**: 일부 GPIO 핀은 디지털 값을 아날로그 신호로 변환할 수 있습니다. (모터속도나 LED 밝기제어와 같은 역활을 수행할 수 있습니다.)
 
 🖥️ **PWM(Pulse Width Modulation)**: GPIO 핀을 사용하여 LED의 밝기를 조절하거나 모터 속도를 제어하는 등의 PWM 신호를 생성할 수 있습니다.
 
@@ -49,6 +49,13 @@ ESP32의 핀 멀티플렉싱 기능 덕분에 하나의 GPIO 핀이 여러 주�
 일부는 내부 플래시 메모리와 연결되어 외부 사용이 불가능합니다
 
 예를 들어, GPIO 6~11은 내장 SPI 플래시에 연결되어 있어 사용자가 사용할 수 없습니다.
+
+ESP32 Devkit에 대한 더 자세한 GPIO 핀 배치와 사용법은 Espressif의 공식 문서에서 확인할 수 있습니다
+
+https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html. 
+
+
+
 
 
 ## 3. ESP32를 이용한 LED 점멸 실습
