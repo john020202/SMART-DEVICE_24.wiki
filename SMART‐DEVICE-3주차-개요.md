@@ -117,6 +117,11 @@ void loop() {
 }
 ```
 
+🖥️ 아래 그림은 회로연결 방법과 회로 계통도를 나타낸 것이다.
+
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ecf13aff-4c65-4f80-a843-86fe49e959a0" width="700">
+
 https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f62783f1-b260-4145-9ef7-de0aed307894
 
 
