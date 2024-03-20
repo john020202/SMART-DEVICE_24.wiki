@@ -116,3 +116,7 @@ void loop() {
   delay(1000);                     // 1초 기다리기              
 }
 ```
+
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f62783f1-b260-4145-9ef7-de0aed307894
+
+
