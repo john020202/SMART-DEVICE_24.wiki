@@ -117,14 +117,14 @@ void loop() {
 }
 ```
 
-🖥️ 아래 그림은 회로연결 방법과 회로 계통도를 나타낸 것이다.
+🖥️ 아래 그림은 회로연결 방법과 회로 계통도를 나타낸 것입니다.
 
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ecf13aff-4c65-4f80-a843-86fe49e959a0" width="500">
 
 https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f62783f1-b260-4145-9ef7-de0aed307894
 
-⭐ **학습포인트** ⭐
+⭐**학습포인트**⭐
 
 💫 setup() 함수에서는 사용할 핀의 모드를 설정하고, loop() 함수에서는 LED를 켜고 끄는 동작을 1초 간격으로 반복합니다. 
 
@@ -132,5 +132,33 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f62783f1-b260-4145
 
 💫 delay() 함수는 주어진 시간(밀리초 단위) 동안 프로그램의 실행을 일시 중지합니다. 
 
-💫 이 예제에서는 LED가 1초 동안 켜진 상태로 유지되고, 다음 1초 동안은 꺼진 상태로 유지됩니다. 이 과정이 무한히 반복되어 LED가 깜빡이는 효과를 만들어냅니다.
+💫 이 예제에서는 LED가 1초 동안 켜진 상태로 유지되고, 다음 1초 동안은 꺼진 상태로 유지됩니다. 이 과정이 무한히 반복되어 LED가 깜빡이는 효과를 만들어냅니다. <br><br><br>
+
+
+🖥️ **NO.1 활용하기!** 코드만 수정하여 ESP32에서 LED 다이오드 밝기를 제어하는 실습을 해보겠습니다!
+
+- NO.1 실습에 필요한 준비물과 회로연결 방법 그리고 회로 계통도 모두 동일합니다.
+```
+// LED 핀 번호
+const int ledPin = 4; // 4는 GPTO4에 해당
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // LED 밝기 증가
+  for(int i = 0; i <= 255; i++) {
+    // PWM으로 LED 밝기 변경
+    analogWrite(ledPin, i);
+    delay(15);
+  }
+  // LED 밝기 감소
+  for(int i = 255; i >= 0 ; i++) {
+    // PWM으로 LED 밝기 변경
+    analogWrite(ledPin, i);
+    delay(15);
+  }                  
+}
+```
+
 
