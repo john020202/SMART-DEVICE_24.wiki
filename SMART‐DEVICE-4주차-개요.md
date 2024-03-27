@@ -388,7 +388,7 @@ void loop() {
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4d085240-9a70-42ca-a747-88f1b7b316b6" width="700">
 
-🖥️ 그림처렁 잘 따라왔다면 다음 이미지 처럼 TEXT(UTF-8)을 선택해주고, 
+🖥️ 그림처럼 잘 따라왔다면 다음 이미지 처럼 TEXT(UTF-8)을 선택해주고, 
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d247011f-a58a-43b1-b735-c37c0dba72af" width="700">
 
