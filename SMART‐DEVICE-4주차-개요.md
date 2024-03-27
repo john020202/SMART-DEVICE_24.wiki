@@ -1,1 +1,303 @@
-.
+OVERVIEW
+========
+<br>
+
+* **PAN 그리고 LAN**
+* **BLUETOOTH** 
+* **BLE 그리고 클래식 블루투** 
+* **BLUETOOTH 기술을 이용한 실습**
+* **결론**
+-------
+
+## 1. PAN 그리고 LAN
+
+PAN(개인 영역 네트워크)과 LAN(지역 영역 네트워크)은 네트워크의 범위와 사용 목적에 따라 다릅니다. <br><br><br>
+
+
+**PAN (Personal Area Network, 개인 영역 네트워크):**
+
+🖥️**범위:** 일반적으로 10m에서 100m 사이에서 운용
+
+🖥️**데이터 전송률:** Zigbee의 경우 250Kbps, Bluetooth는 Kbps에서 24Mbps 사이에서 운용
+
+🖥️**기술:** 주로 Bluetooth, Zigbee, Zwave, Infrared와 같은 단거리 무선 기술을 사용
+
+🖥️**응용 프로그램:** 홈 자동화, IoT(Internet of Things) 네트워크에서 낮은 데이터 전송률을 위해 설계되었습니다. <br><br><br>
+
+
+
+**LAN (Local Area Network, 지역 영역 네트워크):**
+
+🖥️**범위:** 보통 단일 건물 내부나 건물 간에 설치
+
+🖥️**데이터 전송률:** 유선 LAN은 10, 100, 1000 Mbps를 지원하며, 무선 LAN(WLAN)은 54Mbps(802.11a 기준) 이상을 지원
+
+🖥️**기술:** 유선 LAN은 이더넷 케이블을 사용하고, 무선 LAN은 IEEE 802.11 표준에 따른 무선 LAN(WLAN) 기술을 사용
+
+🖥️**응용 프로그램:** 고속 데이터 전송이 필요한 무선 LAN 및 LAN에 주로 사용됩니다. <br><br><br>
+
+
+## 2. GPIO
+
+ESP32 Devkit의 GPIO 핀은 입력, 출력, 인터럽트, 특정 기능을 위한 핀으로 사용될 수 있으며, 
+
+ESP32의 핀 멀티플렉싱 기능 덕분에 하나의 GPIO 핀이 여러 주변 장치 기능을 공유할 수 있습니다. 
+
+예를 들어, GPIO 핀은 다음과 같은 기능을 할당받을 수 있습니다. <br><br><br>
+
+
+
+🖥️ **ADC(Analog to Digital Converter)**: GPIO 핀은 아날로그 신호를 디지털 값으로 변환할 수 있습니다.
+
+🖥️ **DAC(Digital to Analog Converter)**: 일부 GPIO 핀은 디지털 값을 아날로그 신호로 변환할 수 있습니다. (모터속도나 LED 밝기제어와 같은 역활을 수행할 수 있습니다.)
+
+🖥️ **PWM(Pulse Width Modulation)**: GPIO 핀을 사용하여 LED의 밝기를 조절하거나 모터 속도를 제어하는 등의 PWM 신호를 생성할 수 있습니다.
+
+🖥️ **I2C, SPI, UART 통신**: GPIO 핀은 다양한 통신 프로토콜을 위해 구성될 수 있습니다. <br><br><br>
+
+그러나 모든 GPIO 핀이 동일하게 사용될 수 있는 것은 아닙니다. 일부 핀은 부팅 시 특정 상태를 가져야 하며, 
+
+일부는 내부 플래시 메모리와 연결되어 외부 사용이 불가능합니다
+
+예를 들어, GPIO 6~11은 내장 SPI 플래시에 연결되어 있어 사용자가 사용할 수 없습니다.
+
+ESP32 Devkit에 대한 더 자세한 GPIO 핀 배치와 사용법은 아래 링크 Espressif의 공식 문서에서 확인할 수 있습니다.
+https://docs.espressif.com/projects/esp-idf/en/latest/esp32/hw-reference/esp32/get-started-devkitc.html <br><br><br>
+
+
+
+
+
+## 3. DAC 그리고 PWM
+
+
+ESP32 Devkit은 EN, VIN, 3V3, GND핀 및 입력 전용핀(34, 35, 36, 39) 제외한
+모든 핀을 아날로그 출력으로 사용할 수 있습니다. (디지털 출력 핀과 동일)
+아두이노와 동일하게 PWM출력을 지원하며, 추가로 DAC(Digital-to-Analog Converter)를 지원합니다.
+
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/9286b6d3-6c98-4061-9d50-bbf50ea19eb8" width="700">
+
+DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 신호를 생성하는 두 가지 다른 방법입니다.
+
+🖥️ DAC은 디지털 신호를 연속적인 아날로그 전압 신호로 변환합니다. 예를 들어, 8비트 DAC은 0V에서 최대 전압까지의 범위를 256(2의8승) 단계로 나눌 수 있습니다. 
+
+🖥️이는 마치 디지털 이미지에서 해상도가 높으면 더 많은 픽셀을 가지고 더 세밀한 이미지를 표현할 수 있는 것과 유사합니다. <br><br>
+
+
+
+🖥️ 반면에, PWM은 디지털 신호를 사용하여 아날로그와 유사한 효과를 내는 기술입니다. 
+
+🖥️ PWM은 신호를 빠르게 켜고 끄는 방식으로 작동하며, '켜짐’과 '꺼짐’의 비율(듀티 사이클)을 조절하여 평균 전압을 변경합니다. <br><br>
+
+
+
+
+
+이를 디스플레이의 해상도에 비유하자면, DAC은 고해상도 디스플레이처럼 더 많은 색상을 정밀하게 표현할 수 있는 것이고, 
+
+반면 PWM은 낮은 디스플레이 해상도에서 색상을 근사하는 것과 비슷하며, 더 적은 수의 색상으로 평균적인 색상을 표현하려고 시도합니다.
+
+요약하자면, DAC은 실제 아날로그 전압을 제공하는 반면, PWM은 디지털 신호의 듀티 사이클을 조절하여 아날로그와 유사한 효과를 내는 방식입니다.
+
+<br><br><br>
+
+
+
+## 4. ESP32 Devkit를 이용한 LED점멸 실습
+
+🖥️ **NO.1** ESP32에서 아날로그 출력을 사용하여 LED를 켜고 끄는 예제를 실행해보는 실습 해보겠습니다!
+
+-준비물 : ESP32, ESP32 확장 실드, led 모듈, 점퍼 케이블
+```
+const int ledPin = 4; //led 핀 번호 설정
+// setup함수는 리셋을 누르거나 보드에 전원을 공급할 때 한 번 실행
+void setup() {
+  pinMode(ledPin, OUTPUT); //ledpin을 출력으로 설정
+}
+
+// loop 함수는 전원이 꺼질때까지 계속해서 실행
+void loop() {
+  digitalWrite(ledPin, HIGH); //ledPin에 HIGH값 쓰기
+  delay(1000);                     // 1초 기다리기
+  digitalWrite(ledPin, LOW);  //ledPin에 Low값 쓰기
+  delay(1000);                     // 1초 기다리기              
+}
+```
+
+🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
+
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ecf13aff-4c65-4f80-a843-86fe49e959a0" width="500">
+
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f62783f1-b260-4145-9ef7-de0aed307894
+
+⭐**학습포인트**⭐
+
+💫 setup() 함수에서는 사용할 핀의 모드를 설정하고, loop() 함수에서는 LED를 켜고 끄는 동작을 1초 간격으로 반복합니다. 
+
+💫이러한 반복적인 동작은 digitalWrite() 함수로 핀에 전압을 공급하거나 차단함으로써 이루어집니다. 
+
+💫 delay() 함수는 주어진 시간(밀리초 단위) 동안 프로그램의 실행을 일시 중지합니다. 
+
+💫 이 예제에서는 LED가 1초 동안 켜진 상태로 유지되고, 다음 1초 동안은 꺼진 상태로 유지됩니다. 
+
+💫 이 과정이 무한히 반복되어 LED가 깜빡이는 효과를 만들어냅니다. <br><br><br>
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🖥️ **NO.1 활용하기!** 코드만 수정하여 ESP32에서 LED 다이오드 밝기를 제어하는 실습을 해보겠습니다!
+
+- NO.1 실습에 필요한 준비물과 회로연결 방법 그리고 회로 계통도 모두 동일합니다.
+```
+// LED 핀 번호
+const int ledPin = 4; // 4는 GPTO4에 해당
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // LED 밝기 증가
+  for(int i = 0; i <= 255; i++) {
+    // PWM으로 LED 밝기 변경
+    analogWrite(ledPin, i);
+    delay(15);
+  }
+  // LED 밝기 감소
+  for(int i = 255; i >= 0 ; i++) {
+    // PWM으로 LED 밝기 변경
+    analogWrite(ledPin, i);
+    delay(15);
+  }                  
+}
+```
+
+🖥️ 이 아두이노 스케치는 LED의 밝기를 점차적으로 증가시킨 다음 점차적으로 감소시키는 방식으로 LED를 부드럽게 깜빡이게 합니다.
+
+⭐**학습포인트**⭐
+
+💫 analogWrite 함수는 PWM(Pulse Width Modulation)을 사용하여 핀에 전압을 가변적으로 적용합니다. 
+
+💫 이 함수는 0(완전히 꺼짐)부터 255(완전히 켜짐) 사이의 값을 인자로 받아 LED의 밝기를 조절합니다. 
+
+💫 for 루프는 이 값을 0에서 255까지 증가시키고, 다시 255에서 0까지 감소시키면서 LED의 밝기를 서서히 증가시킨 후 감소시킵니다. 
+
+💫 각 단계마다 15밀리초의 지연을 두어 LED가 부드럽게 밝아졌다가 어두워지는 효과를 만들어냅니다. 
+
+💫 이 과정은 loop 함수 내에서 무한 반복되어, LED가 계속해서 부드럽게 깜빡이게 됩니다. 
+
+💫 이러한 유형의 LED 제어는 시각적 효과나 신호 표시에 자주 사용됩니다. <br><br><br>
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🖥️ **NO.2** ESP32에서 디지털 입력을 받아LED를 켜고 끄는 예제를 실습을 해보겠습니다!
+
+-준비물 : ESP32, ESP32 확장 실드, led 모듈, 버튼 모듈, 점퍼 케이블
+```
+const int buttonPin = 33; // 버튼 핀의 번호
+const int ledPin = 4; // 4는 GPTO4에 해당
+int buttonState = 0; // 버튼 상태를 읽기 위한 변수
+
+void setup() {
+  // LED 핀을 출력으로 초기화
+  pinMode(ledPin, OUTPUT);
+  // 푸시버튼 핀을 입력으로 초기화
+  pinMode(buttonPin, INPUT);
+}
+
+void loop() {
+  // 버튼의 상태를 읽습니다.
+  buttonState = digitalRead(buttonPin);
+  // 버튼이 눌렸는지 확인합니다. 그렇다면 buttonState는 Low입니다.
+  if(buttonState == LOW) {
+    //LED 켜기
+    digitalWrite(ledPin, HIGH);
+  } else {
+    // LED 끄기
+    digitalWrite(ledPin, LOW);
+  }                  
+}
+```
+
+🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a1ca7e32-47d4-4e38-b5f1-ba684ff45672" width="500">
+
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4e7a7655-5be5-4a97-a120-230d54c1936d
+
+🖥️ 이 아두이노 스케치는 버튼을 사용하여 LED를 제어하는 간단한 예제입니다.
+
+⭐**학습포인트**⭐
+
+💫 이 함수 내에서 digitalRead(buttonPin)을 호출하여 버튼 핀의 상태를 읽고, 그 값을 buttonState 변수에 저장합니다.
+
+💫 만약 버튼이 눌렸다면 (buttonState가 LOW), digitalWrite(ledPin, HIGH)를 호출하여 LED를 켭니다.
+
+💫 버튼이 눌리지 않았다면 (buttonState가 HIGH), digitalWrite(ledPin, LOW)를 호출하여 LED를 끕니다.
+
+💫 이 코드는 버튼을 누르면 LED가 켜지고, 버튼에서 손을 떼면 LED가 꺼지는 간단한 전자 회로를 구현합니다.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+🖥️ **NO.3** ESP32에서 가변 저항을 사용하여LED의 밝기를 조절하는 예제를 실습 해보겠습니다!
+
+-준비물 :  ESP32, ESP32 확장 실드, led 모듈, 가변 저항 모듈, 점퍼 케이블
+```
+// 가변저항 모듈은 GPIO 34(아날로그 ADC!_CH6)에 연결
+const int potPin = 34;
+// LED 모듈은 GPIO 4에 연결
+const int ledPin = 4; 
+// 가변저항 값을 저장하기 위한 변수
+int potValue = 0; 
+
+void setup() {
+  pinMode(potPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  // 가변저항 값을 읽음
+  potValue = analogRead(potPin);
+  analogWrite(ledPin, map(potValue, 0, 4095, 0, 255));
+  delay(100);
+  }                  
+```
+
+🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d2aabb91-e003-4d96-956c-81036b55a9ee" width="500">
+
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/00bde6f5-78c4-4667-a632-25a654bbf66b
+
+🖥️ 이 아두이노 스케치는 가변저항을 사용하여 LED의 밝기를 조절하는 예제입니다.
+
+⭐**학습포인트**⭐
+
+💫 analogRead 함수는 가변저항에서 아날로그 값을 읽어서 potValue 변수에 저장합니다.
+
+💫 map 함수는 이 값을 0에서 4095 사이의 범위(ESP32의 ADC 해상도)에서 0에서 255 사이의 범위(PWM 신호에 사용되는 범위)로 변환합니다.
+
+💫 그런 다음 analogWrite 함수를 사용하여 이 값을 LED 핀에 적용하여 LED의 밝기를 조절합니다.
+
+💫 delay 함수는 스케치가 다음 아날로그 값을 읽기 전에 잠시 기다리게 합니다. <br><br>
+
+
+
+🖥️ 이 스케치는 가변저항을 돌려서 LED의 밝기를 실시간으로 조절할 수 있게 해줍니다.
+ 
+🖥️ 가변저항의 위치에 따라 LED가 더 밝거나 어두워지는 것을 볼 수 있습니다. 
+
+🖥️ 이러한 유형의 상호작용은 사용자 인터페이스나 조명 제어 시스템에서 유용하게 사용될 수 있습니다. <br><br><br>
+
+
+
+## 5. 결론
+-GPIO(General Purpose Input/Output) 핀은 디지털 신호를 읽고 쓰는 데 사용되며, ESP32 Devkit에서는 이러한 핀을 통해 센서, 액추에이터, 그리고 다른 전자 부품들과 상호작용하는 법을 알게되었고, 또한 GPIO는 마이크로컨트롤러의 기본적인 인터페이스로, 디지털 영역과 물리적 영역 사이의 다리 역할인 것에 대해서도 알게되었습니다.
+
+-DAC(Digital-to-Analog Converter)는 디지털 값을 연속적인 아날로그 신호로 변환하는 기능을 제공합니다. 이는 고해상도의 아날로그 출력이 필요한 오디오, 조명, 그리고 정밀한 전압 제어가 요구되는 다른 응용 분야에서 중요합니다. DAC는 마이크로컨트롤러에서 생성된 디지털 데이터를 실제 영역의 아날로그 신호로 변환하는데 사용됩니다.
+
+-PWM(Pulse Width Modulation)은 디지털 출력을 사용하여 아날로그와 유사한 효과를 내는 기술이고, LED의 밝기 조절이나 모터 속도 제어와 같이 아날로그 출력이 필요한 경우에 사용됩니다. PWM은 듀티 사이클을 조절하여 평균 전압을 변경함으로써 작동하는 법도 알게 되었습니다.
+
+
+
+
