@@ -63,7 +63,7 @@ Bluetooth 네트워크는 '피코넷’이라고 불리며, 하나의 마스터 
 
 여러 피코넷이 연결되어 '스캐터넷’을 형성할 수도 있습니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ba84e755-8f7a-4917-b420-c35aceb5fff2" width="700">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ba84e755-8f7a-4917-b420-c35aceb5fff2" width="700"> <br>
 
 
 🖥️**오디오 전송:** 무선 헤드폰, 스피커 등과 같은 오디오 장치에 연결.
@@ -109,59 +109,69 @@ Bluetooth Classic과 Bluetooth Low Energy (BLE)는 둘 다 Bluetooth 기술의 �
 반면, BLE는 저전력으로 작동하며, 작은 배터리로도 오랜 기간 동안 사용할 수 있어 휴대용 장치에 이상적입니다. <br><br><br>
 
 
-DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 신호를 생성하는 두 가지 다른 방법입니다.
 
-🖥️ DAC은 디지털 신호를 연속적인 아날로그 전압 신호로 변환합니다. 예를 들어, 8비트 DAC은 0V에서 최대 전압까지의 범위를 256(2의8승) 단계로 나눌 수 있습니다. 
+## 4. BLUETOOTH 기술을 이용한 실습
 
-🖥️이는 마치 디지털 이미지에서 해상도가 높으면 더 많은 픽셀을 가지고 더 세밀한 이미지를 표현할 수 있는 것과 유사합니다. <br><br>
+🖥️ **NO.1** 블루투스 클래식 방식으로 스마트폰과 통신하는 예제를 실행해 보겠습니다!
 
+-준비물 : ESP32, ESP32 확장 실드, RGB LED 모듈
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0e212ce4-2e5e-48e8-aab0-da9a4f35e8ff" width="500">
 
-🖥️ 반면에, PWM은 디지털 신호를 사용하여 아날로그와 유사한 효과를 내는 기술입니다. 
-
-🖥️ PWM은 신호를 빠르게 켜고 끄는 방식으로 작동하며, '켜짐’과 '꺼짐’의 비율(듀티 사이클)을 조절하여 평균 전압을 변경합니다. <br><br>
-
-
-
-
-
-이를 디스플레이의 해상도에 비유하자면, DAC은 고해상도 디스플레이처럼 더 많은 색상을 정밀하게 표현할 수 있는 것이고, 
-
-반면 PWM은 낮은 디스플레이 해상도에서 색상을 근사하는 것과 비슷하며, 더 적은 수의 색상으로 평균적인 색상을 표현하려고 시도합니다.
-
-요약하자면, DAC은 실제 아날로그 전압을 제공하는 반면, PWM은 디지털 신호의 듀티 사이클을 조절하여 아날로그와 유사한 효과를 내는 방식입니다.
-
-<br><br><br>
-
-
-
-## 4. ESP32 Devkit를 이용한 LED점멸 실습
-
-🖥️ **NO.1** ESP32에서 아날로그 출력을 사용하여 LED를 켜고 끄는 예제를 실행해보는 실습 해보겠습니다!
-
--준비물 : ESP32, ESP32 확장 실드, led 모듈, 점퍼 케이블
+🖥️ 그림처럼 설명을 따른 뒤 예제를 실행하여 코드를 준비합니다!
 ```
-const int ledPin = 4; //led 핀 번호 설정
-// setup함수는 리셋을 누르거나 보드에 전원을 공급할 때 한 번 실행
+#include "BluetoothSerial.h"
+
+//#define USE_PIN // Uncomment this to use PIN during pairing. The pin is specified on the line below
+const char *pin = "1234"; // Change this to more secure PIN.
+
+String device_name = "ESP32-BT-SSJ02"; //"ESP32-BT-SSJ02"로 디바이스 이름을 설정합니다. 다른 블루투스 디바이스에서 이 이름으로 검색할 수 있습니다.
+
+#if !defined(CONFIG_BT_ENABLED) || !defined(CONFIG_BLUEDROID_ENABLED)
+#error Bluetooth is not enabled! Please run `make menuconfig` to and enable it
+#endif
+
+#if !defined(CONFIG_BT_SPP_ENABLED)
+#error Serial Bluetooth not available or not enabled. It is only available for the ESP32 chip.
+#endif
+
+BluetoothSerial SerialBT;
+
 void setup() {
-  pinMode(ledPin, OUTPUT); //ledpin을 출력으로 설정
+  Serial.begin(115200);
+  SerialBT.begin(device_name); //Bluetooth device name
+  Serial.printf("The device with name \"%s\" is started.\nNow you can pair it with Bluetooth!\n", device_name.c_str());
+  //Serial.printf("The device with name \"%s\" and MAC address %s is started.\nNow you can pair it with Bluetooth!\n", device_name.c_str(), SerialBT.getMacString()); // Use this after the MAC method is implemented
+  #ifdef USE_PIN
+    SerialBT.setPin(pin);
+    Serial.println("Using PIN");
+  #endif
 }
 
-// loop 함수는 전원이 꺼질때까지 계속해서 실행
 void loop() {
-  digitalWrite(ledPin, HIGH); //ledPin에 HIGH값 쓰기
-  delay(1000);                     // 1초 기다리기
-  digitalWrite(ledPin, LOW);  //ledPin에 Low값 쓰기
-  delay(1000);                     // 1초 기다리기              
+  if (Serial.available()) {
+    SerialBT.write(Serial.read());
+  }
+  if (SerialBT.available()) {
+    Serial.write(SerialBT.read());
+  }
+  delay(20);
 }
+
 ```
 
-🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/603ca738-27c3-45c8-baca-282b1df3575d" width="400">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/62b29922-645d-4764-a788-c1a05a2cb082" width="400">
 
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ecf13aff-4c65-4f80-a843-86fe49e959a0" width="500">
+🖥️블루투스 클래식 방식으로 스마트폰과 통신하기 위해 안드로이드 사용자들은 그림처럼 애플리케이션을 다운 받습니다!
 
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f62783f1-b260-4145-9ef7-de0aed307894
+🖥️스마트폰의 블루투스 설정에서 “자신이 지정한 블루투스 이름” 을(를) 찾아 등록해줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ae0ae3ab-bb1d-466f-afc8-e38548c2d11d" width="600">
+
+🖥️ 위에 그림처럼 상태를 동일하게 맞춰준다!
+
 
 ⭐**학습포인트**⭐
 
