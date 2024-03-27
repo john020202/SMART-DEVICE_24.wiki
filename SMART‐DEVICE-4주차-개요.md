@@ -279,81 +279,122 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ed4c12cd-7e59-4d27
 🖥️ **NO.3** BLE통신을 이용한 RGB제어 하기
 
 -준비물 :  ESP32, ESP32 확장 실드, led 모듈, 가변 저항 모듈, 점퍼 케이블
+
+이 코드는 Arduino를 사용하여 BLE(Bluetooth Low Energy)를 통해 RGB LED를 제어하는 간단한 프로젝트를 구현한 것입니다.
+
 ```
-#define RED_PIN 4   // 빨간색 핀
-#define GREEN_PIN 15 // 초록색 핀
-#define BLUE_PIN 2  // 파란색 핀
+//라이브러리를 가져옵니다.
+#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLEUtils.h>
+#include <BLE2902.h>
+//서비스와 특성에 대한 UUID를 정의합니다.
+#define SERVICE_UUID        "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
+#define RGB_CHARACTERISTIC_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
+#define NOTYFY_CHARACTERISTIC_UUID "d501d731-f0f9-4121-a7f6-2c0f959f1583"
+//RGB LED에 사용될 핀 번호를 정의합니다
+#define RED_PIN   4
+#define GREEN_PIN 15
+#define BLUE_PIN  2
+//BLE 관련 객체를 선언합니다.
+BLEServer *pServer; //BLE 서버 객체
+BLEService *pService; // BLE 서비스 객체
+BLECharacteristic *pRGBCharacteristic = NULL; //BLE 특성 객체
+BLECharacteristic* pCharacteristic = NULL; //BLE 특성 객체
+//RGB 값을 저장할 변수들을 초기화합니
+int redValue = 0;
+int greenValue = 0;
+int blueValue = 0;
+//BLE 특성에 대한 콜백 클래스를 정의합니다.
+class MyCallbacks : public BLECharacteristicCallbacks {
+  //특성의 값을 읽어와 RGB 값을 파싱하고 LED를 제어합니다.
+  void onWrite(BLECharacteristic *pCharacteristic) {
+    String value = pCharacteristic->getValue().c_str(); //특성의 값을 문자열로 읽어옵니다.
+c:\Users\ASUS\OneDrive\바탕 화면\arduino\0327\BLE_RGB_control\BLE_RGB_control.ino
+    // 값이 유효한 경우에만 처리
+    if (value.length() > 0) {
+      // RGB 값을 파싱하여 각각의 변수에 저장
+      int delimiterPos1 = value.indexOf(',');
+      int delimiterPos2 = value.lastIndexOf(',');
+
+      if (delimiterPos1 != -1 && delimiterPos2 != -1 \
+             && delimiterPos2 < value.length() - 1) {
+        redValue = value.substring(0, delimiterPos1).toInt();
+        greenValue = value.substring(delimiterPos1 + 1, delimiterPos2).toInt();
+        blueValue = value.substring(delimiterPos2 + 1).toInt();
+
+        // RGB 값을 LED의 밝기로 변환하여 제어합니다.
+        analogWrite(RED_PIN, 255 - redValue);
+        analogWrite(GREEN_PIN, 255 - greenValue);
+        analogWrite(BLUE_PIN, 255 - blueValue);
+      }
+    }
+  }
+};
 
 void setup() {
-  pinMode(RED_PIN, OUTPUT);
-  pinMode(GREEN_PIN, OUTPUT);
-  pinMode(BLUE_PIN, OUTPUT);
+  // BLE 초기화하고 이름을 "RGB LED Control"로 설정합니다
+  BLEDevice::init("RGB LED Control");
+  pServer = BLEDevice::createServer();
+  pService = pServer->createService(SERVICE_UUID);
   
-  // 모든 핀을 HIGH로 설정하여 LED를 꺼진 상태로 초기화합니다.
+  // RGB 특성 생성 및 설정
+  pRGBCharacteristic = pService->createCharacteristic(
+    RGB_CHARACTERISTIC_UUID,
+    BLECharacteristic::PROPERTY_WRITE
+  );  
+  pRGBCharacteristic->setCallbacks(new MyCallbacks());
+
+  // Notify/Indicate 특성 생성 및 설정
+  pCharacteristic = pService->createCharacteristic(
+                      NOTYFY_CHARACTERISTIC_UUID,
+                      BLECharacteristic::PROPERTY_NOTIFY |
+                      BLECharacteristic::PROPERTY_INDICATE
+                    );
+    // Create a BLE Descriptor
+  pCharacteristic->addDescriptor(new BLE2902());
+
+  // 서비스를 서버에 추가
+  pService->start();
+
+  // BLE 광고 시작
+  BLEAdvertising *pAdvertising = pServer->getAdvertising();
+  pAdvertising->start();
+
+    // 모든 핀을 HIGH로 설정하여 LED를 꺼진 상태로 초기화합니다.
   digitalWrite(RED_PIN, HIGH);
   digitalWrite(GREEN_PIN, HIGH);
   digitalWrite(BLUE_PIN, HIGH);
 }
 
 void loop() {
-  // 빨강
-  analogWrite(RED_PIN, 0);
-  analogWrite(GREEN_PIN, 255);
-  analogWrite(BLUE_PIN, 255);
-  delay(1000);
+  // RGB 값을 16진수 형태로 변환하여 Notify
+  char hexValue[8]; 
+  sprintf(hexValue, "#%02X%02X%02X", redValue, greenValue, blueValue);
+  //Notify 특성의 값을 hexValue로 설정합니다.
+  pCharacteristic->setValue(hexValue); 
+  pCharacteristic->notify(); //Notify를 통해 값을 전달합니다.
 
-  // 초록
-  analogWrite(RED_PIN, 255);
-  analogWrite(GREEN_PIN, 0);
-  analogWrite(BLUE_PIN, 255);
-  delay(1000);
-
-  // 파랑
-  analogWrite(RED_PIN, 255);
-  analogWrite(GREEN_PIN, 255);
-  analogWrite(BLUE_PIN, 0);
-  delay(1000);
-
-  // 백색
-  analogWrite(RED_PIN, 0);
-  analogWrite(GREEN_PIN, 0);
-  analogWrite(BLUE_PIN, 0);
-  delay(1000);
-
-  // 끄기
-  analogWrite(RED_PIN, 255);
-  analogWrite(GREEN_PIN, 255);
-  analogWrite(BLUE_PIN, 255);
-  delay(1000);
+  delay(100);  // 알림 간격을 조절할 수 있습니다.
 }
-                  
+              
 ```
-
-🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d2aabb91-e003-4d96-956c-81036b55a9ee" width="500">
-
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/00bde6f5-78c4-4667-a632-25a654bbf66b
-
-🖥️ 이 아두이노 스케치는 가변저항을 사용하여 LED의 밝기를 조절하는 예제입니다.
 
 ⭐**학습포인트**⭐
 
-💫 analogRead 함수는 가변저항에서 아날로그 값을 읽어서 potValue 변수에 저장합니다.
+💫 BLE (Bluetooth Low Energy) 개념 이해: BLE이란 무엇인지, 어떻게 동작하는지 이해합니다. BLE의 장점과 특징을 파악합니다.
 
-💫 map 함수는 이 값을 0에서 4095 사이의 범위(ESP32의 ADC 해상도)에서 0에서 255 사이의 범위(PWM 신호에 사용되는 범위)로 변환합니다.
+💫 Arduino와 BLE 통신:Arduino를 사용하여 BLE 장치를 구현하는 방법을 이해합니다. 
 
-💫 그런 다음 analogWrite 함수를 사용하여 이 값을 LED 핀에 적용하여 LED의 밝기를 조절합니다.
+💫 BLE 라이브러리를 사용하여 Arduino 코드에서 BLE 서버 및 특성을 설정하는 방법을 배웁니다.
 
-💫 delay 함수는 스케치가 다음 아날로그 값을 읽기 전에 잠시 기다리게 합니다. <br><br>
+💫 BLE Callbacks:BLE 특성에 대한 콜백 함수를 작성하는 방법을 이해합니다.
 
+💫 16진수 문자열 처리:문자열을 16진수로 변환하는 방법을 익힙니다. sprintf() 함수를 사용하여 형식화된 문자열을 생성하는 방법을 배웁니다. 
 
+💫 Notify 기능 활용:BLE를 통해 데이터를 중앙 장치에 알리는(Notify) 방법을 이해합니다. 
 
-🖥️ 이 스케치는 가변저항을 돌려서 LED의 밝기를 실시간으로 조절할 수 있게 해줍니다.
- 
-🖥️ 가변저항의 위치에 따라 LED가 더 밝거나 어두워지는 것을 볼 수 있습니다. 
-
-🖥️ 이러한 유형의 상호작용은 사용자 인터페이스나 조명 제어 시스템에서 유용하게 사용될 수 있습니다. <br><br><br>
+💫 Notify를 사용하여 중앙 장치에 데이터를 보내는 방법을 배웁니다.<br><br><br>
 
 
 
