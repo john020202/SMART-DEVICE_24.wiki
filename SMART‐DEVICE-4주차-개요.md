@@ -112,7 +112,7 @@ Bluetooth Classic과 Bluetooth Low Energy (BLE)는 둘 다 Bluetooth 기술의 �
 
 ## 4. BLUETOOTH 기술을 이용한 실습
 
-🖥️ **NO.1** 블루투스 클래식 방식으로 스마트폰과 통신하는 예제를 실행해 보겠습니다!
+🖥️**NO.1** 블루투스 클래식 방식으로 스마트폰과 통신하는 예제를 실행해 보겠습니다!
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0e212ce4-2e5e-48e8-aab0-da9a4f35e8ff" width="500">
 
@@ -193,53 +193,86 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7edc7b08-8ce3-480b
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-🖥️ **NO.2** BLE를 통해 RGB LED의 색을 바꾸는 예제를 실행해보겠습니다.
+🖥️**NO.2** BLE를 통해 RGB LED의 색을 바꾸는 예제를 실행해보겠습니다.
 
 -준비물 : ESP32, ESP32 확장 실드, RGB LED 모듈
+
+🖥️이 아두이노 코드는 RGB LED를 제어하여 다양한 색상을 표시하는 예제입니다. 
+
+🖥️각각의 핀은 빨간색, 초록색, 파란색 LED에 연결되어 있으며, 
+
+🖥️analogWrite() 함수를 사용하여 LED의 밝기를 조절합니다. 이를 통해 다양한 색상을 만들어냅니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a649bc07-2303-4f11-b30b-ab56f93a9491" width="450">
 
 ```
-// LED 핀 번호
-const int ledPin = 4; // 4는 GPTO4에 해당
+#define RED_PIN 4   // 빨간색 핀
+#define GREEN_PIN 15 // 초록색 핀
+#define BLUE_PIN 2  // 파란색 핀
+
 void setup() {
-  pinMode(ledPin, OUTPUT);
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+  
+  // 모든 핀을 HIGH로 설정하여 LED를 꺼진 상태로 초기화합니다.
+  digitalWrite(RED_PIN, HIGH);
+  digitalWrite(GREEN_PIN, HIGH);
+  digitalWrite(BLUE_PIN, HIGH);
 }
 
 void loop() {
-  // LED 밝기 증가
-  for(int i = 0; i <= 255; i++) {
-    // PWM으로 LED 밝기 변경
-    analogWrite(ledPin, i);
-    delay(15);
-  }
-  // LED 밝기 감소
-  for(int i = 255; i >= 0 ; i++) {
-    // PWM으로 LED 밝기 변경
-    analogWrite(ledPin, i);
-    delay(15);
-  }                  
-}
-```
+  // 빨강
+  analogWrite(RED_PIN, 0);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
 
-🖥️ 이 아두이노 스케치는 LED의 밝기를 점차적으로 증가시킨 다음 점차적으로 감소시키는 방식으로 LED를 부드럽게 깜빡이게 합니다.
+  // 초록
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 0);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+
+  // 파랑
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 0);
+  delay(1000);
+
+  // 백색
+  analogWrite(RED_PIN, 0);
+  analogWrite(GREEN_PIN, 0);
+  analogWrite(BLUE_PIN, 0);
+  delay(1000);
+
+  // 끄기
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+}
+
+```
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ed4c12cd-7e59-4d27-8981-d85dae32eab1
+
+🖥️analogWrite() 함수는 0에서 255 사이의 값을 받아 해당 핀의 PWM 신호를 조절합니다. 
+
+🖥️값이 낮을수록 LED의 밝기가 강해지고, 값이 높을수록 밝기가 약해집니다. 
+
+🖥️따라서, analogWrite(RED_PIN, 0)은 빨간색 LED를 최대 밝기로 켜고, analogWrite(RED_PIN, 255)는 빨간색 LED를 끕니다.
 
 ⭐**학습포인트**⭐
 
-💫 analogWrite 함수는 PWM(Pulse Width Modulation)을 사용하여 핀에 전압을 가변적으로 적용합니다. 
+💫 핀 설정: #define을 사용하여 RGB LED에 연결된 핀 번호를 설정합니다.
 
-💫 이 함수는 0(완전히 꺼짐)부터 255(완전히 켜짐) 사이의 값을 인자로 받아 LED의 밝기를 조절합니다. 
+💫 LED 초기화: digitalWrite() 함수로 모든 LED를 꺼진 상태로 초기화합니다. 
 
-💫 for 루프는 이 값을 0에서 255까지 증가시키고, 다시 255에서 0까지 감소시키면서 LED의 밝기를 서서히 증가시킨 후 감소시킵니다. 
+💫 색상 제어: analogWrite() 함수로 각 LED의 밝기를 조절하여 색상을 변경합니다.
 
-💫 각 단계마다 15밀리초의 지연을 두어 LED가 부드럽게 밝아졌다가 어두워지는 효과를 만들어냅니다. 
+💫 시간 지연: delay() 함수로 LED 색상 변경 사이에 일정 시간을 두어 시각적 효과를 줍니다. 
 
-💫 이 과정은 loop 함수 내에서 무한 반복되어, LED가 계속해서 부드럽게 깜빡이게 됩니다. 
-
-💫 이러한 유형의 LED 제어는 시각적 효과나 신호 표시에 자주 사용됩니다. <br><br><br>
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
-
+💫 PWM 신호: analogWrite() 함수를 통해 PWM(Pulse Width Modulation) 신호를 조절하여 LED의 밝기를 제어합니다. <br><br><br>
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
