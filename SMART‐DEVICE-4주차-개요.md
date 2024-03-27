@@ -4,7 +4,7 @@ OVERVIEW
 
 * **PAN 그리고 LAN**
 * **BLUETOOTH** 
-* **BLE 그리고 클래식 블루투** 
+* **BLE 그리고 클래식 블루투스** 
 * **BLUETOOTH 기술을 이용한 실습**
 * **결론**
 -------
@@ -65,6 +65,7 @@ Bluetooth 네트워크는 '피코넷’이라고 불리며, 하나의 마스터 
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ba84e755-8f7a-4917-b420-c35aceb5fff2" width="700">
 
+
 🖥️**오디오 전송:** 무선 헤드폰, 스피커 등과 같은 오디오 장치에 연결.
 
 🖥️**데이터 전송:** 스마트폰과 스마트워치, 피트니스 트래커 등의 데이터 동기화.
@@ -75,17 +76,38 @@ Bluetooth 네트워크는 '피코넷’이라고 불리며, 하나의 마스터 
 
 
 
+## 3. BLE 그리고 클래식 블루투스
 
+Bluetooth Classic과 Bluetooth Low Energy (BLE)는 둘 다 Bluetooth 기술의 형태이지만, 서로 다른 목적과 특성을 가지고 있습니다.
 
-## 3. DAC 그리고 PWM
+**Bluetooth Classic (클래식 블루투스):**
 
+🖥️**목적:** 고대역폭 응용 프로그램을 위해 설계되었으며, 오디오 스트리밍과 같은 데이터 전송에 적합합니다.
 
-ESP32 Devkit은 EN, VIN, 3V3, GND핀 및 입력 전용핀(34, 35, 36, 39) 제외한
-모든 핀을 아날로그 출력으로 사용할 수 있습니다. (디지털 출력 핀과 동일)
-아두이노와 동일하게 PWM출력을 지원하며, 추가로 DAC(Digital-to-Analog Converter)를 지원합니다.
+🖥️**데이터 전송률:** 최대 3 Mbps
 
+🖥️**통신 범위:** 최대 100미터
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/9286b6d3-6c98-4061-9d50-bbf50ea19eb8" width="700">
+🖥️**전력 소비:** BLE에 비해 높으며, 지속적인 연결을 유지하기 위해 더 많은 에너지를 사용합니다.
+
+🖥️**연결 프로토콜:** A2DP(Advanced Audio Distribution Profile)와 AVRCP(Audio/Video Remote Control Profile) 등 다양한 프로토콜을 사용합니다. <br><br><br>
+
+**Bluetooth Low Energy (BLE, 블루투스 저에너지):**
+
+🖥️**목적:** 저전력 응용 프로그램을 위해 설계되었으며, 피트니스 트래커나 스마트 홈 장치와 같은 IoT 장치에 적합합니다.
+
+🖥️**데이터 전송률:** 최대 1 Mbps
+
+🖥️**통신 범위:** 최대 50미터
+
+🖥️**전력 소비:** 매우 낮으며, 코인 셀 배터리로 몇 달 또는 몇 년 동안 작동할 수 있습니다.
+
+🖥️**연결 프로토콜:** GATT(Generic Attribute Profile)와 GAP(Generic Access Profile) 등 다양한 프로토콜을 사용합니다.
+
+이 두 기술의 주된 차이점은 전력 소비와 통신 범위입니다. 클래식 블루투스는 더 긴 범위와 높은 데이터 전송률을 제공하지만, 더 많은 전력을 소비합니다. 
+
+반면, BLE는 저전력으로 작동하며, 작은 배터리로도 오랜 기간 동안 사용할 수 있어 휴대용 장치에 이상적입니다. <br><br><br>
+
 
 DAC(Digital-to-Analog Converter)와 PWM(Pulse Width Modulation)은 아날로그 신호를 생성하는 두 가지 다른 방법입니다.
 
