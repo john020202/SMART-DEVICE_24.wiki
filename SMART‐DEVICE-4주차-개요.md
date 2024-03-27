@@ -380,6 +380,25 @@ void loop() {
               
 ```
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1f81875e-581b-448b-8a1a-32f48af9d9ad" width="400">
+
+🖥️우선 그림처럼 애플리케이션을 설치 받아준다.
+
+🖥️설치가 완료된 후 애플리케이션에 접속 후 아래 그림처럼 체크박스를 따라 환경 설정을 완료한다
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4d085240-9a70-42ca-a747-88f1b7b316b6" width="700">
+
+🖥️ 그림처렁 잘 따라왔다면 다음 이미지 처럼 TEXT(UTF-8)을 선택해주고, 
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d247011f-a58a-43b1-b735-c37c0dba72af" width="700">
+
+🖥️New value에 값 형식을 255,0,0 / 0,255,0, / 0,0,255/ 255,255,255 라는 값는 순차적으로 넣어 준다면
+
+🖥️아래에 출력 결과처럼 컴파일 결과를 확인할 수 있다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/3c1f3f3a-c8d4-4691-8562-7ba0949cafdf" width="500">
+
+
 ⭐**학습포인트**⭐
 
 💫 BLE (Bluetooth Low Energy) 개념 이해: BLE이란 무엇인지, 어떻게 동작하는지 이해합니다. BLE의 장점과 특징을 파악합니다.
