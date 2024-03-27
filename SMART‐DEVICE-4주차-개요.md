@@ -114,8 +114,6 @@ Bluetooth Classic과 Bluetooth Low Energy (BLE)는 둘 다 Bluetooth 기술의 �
 
 🖥️ **NO.1** 블루투스 클래식 방식으로 스마트폰과 통신하는 예제를 실행해 보겠습니다!
 
--준비물 : ESP32, ESP32 확장 실드, RGB LED 모듈
-
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0e212ce4-2e5e-48e8-aab0-da9a4f35e8ff" width="500">
 
 🖥️ 그림처럼 설명을 따른 뒤 예제를 실행하여 코드를 준비합니다!
@@ -195,9 +193,12 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7edc7b08-8ce3-480b
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-🖥️ **NO.1 활용하기!** 코드만 수정하여 ESP32에서 LED 다이오드 밝기를 제어하는 실습을 해보겠습니다!
+🖥️ **NO.2** BLE를 통해 RGB LED의 색을 바꾸는 예제를 실행해보겠습니다.
 
-- NO.1 실습에 필요한 준비물과 회로연결 방법 그리고 회로 계통도 모두 동일합니다.
+-준비물 : ESP32, ESP32 확장 실드, RGB LED 모듈
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a649bc07-2303-4f11-b30b-ab56f93a9491" width="450">
+
 ```
 // LED 핀 번호
 const int ledPin = 4; // 4는 GPTO4에 해당
@@ -239,52 +240,6 @@ void loop() {
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-🖥️ **NO.2** ESP32에서 디지털 입력을 받아LED를 켜고 끄는 예제를 실습을 해보겠습니다!
-
--준비물 : ESP32, ESP32 확장 실드, led 모듈, 버튼 모듈, 점퍼 케이블
-```
-const int buttonPin = 33; // 버튼 핀의 번호
-const int ledPin = 4; // 4는 GPTO4에 해당
-int buttonState = 0; // 버튼 상태를 읽기 위한 변수
-
-void setup() {
-  // LED 핀을 출력으로 초기화
-  pinMode(ledPin, OUTPUT);
-  // 푸시버튼 핀을 입력으로 초기화
-  pinMode(buttonPin, INPUT);
-}
-
-void loop() {
-  // 버튼의 상태를 읽습니다.
-  buttonState = digitalRead(buttonPin);
-  // 버튼이 눌렸는지 확인합니다. 그렇다면 buttonState는 Low입니다.
-  if(buttonState == LOW) {
-    //LED 켜기
-    digitalWrite(ledPin, HIGH);
-  } else {
-    // LED 끄기
-    digitalWrite(ledPin, LOW);
-  }                  
-}
-```
-
-🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a1ca7e32-47d4-4e38-b5f1-ba684ff45672" width="500">
-
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4e7a7655-5be5-4a97-a120-230d54c1936d
-
-🖥️ 이 아두이노 스케치는 버튼을 사용하여 LED를 제어하는 간단한 예제입니다.
-
-⭐**학습포인트**⭐
-
-💫 이 함수 내에서 digitalRead(buttonPin)을 호출하여 버튼 핀의 상태를 읽고, 그 값을 buttonState 변수에 저장합니다.
-
-💫 만약 버튼이 눌렸다면 (buttonState가 LOW), digitalWrite(ledPin, HIGH)를 호출하여 LED를 켭니다.
-
-💫 버튼이 눌리지 않았다면 (buttonState가 HIGH), digitalWrite(ledPin, LOW)를 호출하여 LED를 끕니다.
-
-💫 이 코드는 버튼을 누르면 LED가 켜지고, 버튼에서 손을 떼면 LED가 꺼지는 간단한 전자 회로를 구현합니다.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
