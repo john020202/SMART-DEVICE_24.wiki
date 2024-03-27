@@ -392,9 +392,9 @@ void loop() {
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d247011f-a58a-43b1-b735-c37c0dba72af" width="700">
 
-🖥️New value에 값 형식을 255,0,0 / 0,255,0, / 0,0,255/ 255,255,255 라는 값는 순차적으로 넣어 준다면
+🖥️New value에 값 형식을 255,0,0 / 0,255,0, / 0,0,255/ 255,255,255 라는 값을 한 번씩 넣고 결과 값을 확인하면
 
-🖥️아래에 출력 결과처럼 컴파일 결과를 확인할 수 있다.
+🖥️순차적으로 아래에 같은 출력 결과들을 확인 할 수 있다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/3c1f3f3a-c8d4-4691-8562-7ba0949cafdf" width="500">
 
