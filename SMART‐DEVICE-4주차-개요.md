@@ -276,28 +276,57 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ed4c12cd-7e59-4d27
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-🖥️ **NO.3** ESP32에서 가변 저항을 사용하여LED의 밝기를 조절하는 예제를 실습 해보겠습니다!
+🖥️ **NO.3** BLE통신을 이용한 RGB제어 하기
 
 -준비물 :  ESP32, ESP32 확장 실드, led 모듈, 가변 저항 모듈, 점퍼 케이블
 ```
-// 가변저항 모듈은 GPIO 34(아날로그 ADC!_CH6)에 연결
-const int potPin = 34;
-// LED 모듈은 GPIO 4에 연결
-const int ledPin = 4; 
-// 가변저항 값을 저장하기 위한 변수
-int potValue = 0; 
+#define RED_PIN 4   // 빨간색 핀
+#define GREEN_PIN 15 // 초록색 핀
+#define BLUE_PIN 2  // 파란색 핀
 
 void setup() {
-  pinMode(potPin, INPUT);
-  pinMode(ledPin, OUTPUT);
+  pinMode(RED_PIN, OUTPUT);
+  pinMode(GREEN_PIN, OUTPUT);
+  pinMode(BLUE_PIN, OUTPUT);
+  
+  // 모든 핀을 HIGH로 설정하여 LED를 꺼진 상태로 초기화합니다.
+  digitalWrite(RED_PIN, HIGH);
+  digitalWrite(GREEN_PIN, HIGH);
+  digitalWrite(BLUE_PIN, HIGH);
 }
 
 void loop() {
-  // 가변저항 값을 읽음
-  potValue = analogRead(potPin);
-  analogWrite(ledPin, map(potValue, 0, 4095, 0, 255));
-  delay(100);
-  }                  
+  // 빨강
+  analogWrite(RED_PIN, 0);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+
+  // 초록
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 0);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+
+  // 파랑
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 0);
+  delay(1000);
+
+  // 백색
+  analogWrite(RED_PIN, 0);
+  analogWrite(GREEN_PIN, 0);
+  analogWrite(BLUE_PIN, 0);
+  delay(1000);
+
+  // 끄기
+  analogWrite(RED_PIN, 255);
+  analogWrite(GREEN_PIN, 255);
+  analogWrite(BLUE_PIN, 255);
+  delay(1000);
+}
+                  
 ```
 
 🖥️ 아래 그림은 보드연결 방법과 회로 계통도를 나타낸 것입니다.
