@@ -230,67 +230,59 @@ ex) 데이터 모델링, CRUD 기능 구현
 
 🖥️ "Hello from ESP32!”라는 메시지를 반환하는 간단한 웹 서버 예제를 실행해 보겠습니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0e212ce4-2e5e-48e8-aab0-da9a4f35e8ff" width="500">
+``` c++
+#include <WiFi.h>        // WiFi 라이브러리를 포함합니다.
+#include <WebServer.h>   // WebServer 라이브러리를 포함합니다.
 
-🖥️ 그림처럼 설명을 따른 뒤 예제를 실행하여 코드를 준비합니다!
-```
-#include "BluetoothSerial.h"
+const char* ssid = "John";             // 연결할 Wi-Fi의 SSID를 입력합니다.
+const char* password = "102810281028";     // Wi-Fi의 비밀번호를 입력합니다.
 
-//#define USE_PIN // Uncomment this to use PIN during pairing. The pin is specified on the line below
-const char *pin = "1234"; // Change this to more secure PIN.
+WebServer server(80);                          // 포트 번호 80을 사용하여 WebServer 객체를 생성합니다.
 
-String device_name = "ESP32-BT-SSJ02"; //"ESP32-BT-SSJ02"로 디바이스 이름을 설정합니다. 다른 블루투스 디바이스에서 이 이름으로 검색할 수 있습니다.
+void handleRoot() {
+  String htmlContent = "<html><body><p style='font-size:24px; font-family:Arial; color:red;'>Hello from ESP32!</p></body></html>";
+  server.send(200, "text/html", htmlContent);   // "/" 경로에 대한 요청을 처리하는 핸들러 함수입니다.
+}
 
-#if !defined(CONFIG_BT_ENABLED) || !defined(CONFIG_BLUEDROID_ENABLED)
-#error Bluetooth is not enabled! Please run `make menuconfig` to and enable it
-#endif
-
-#if !defined(CONFIG_BT_SPP_ENABLED)
-#error Serial Bluetooth not available or not enabled. It is only available for the ESP32 chip.
-#endif
-
-BluetoothSerial SerialBT;
 
 void setup() {
-  Serial.begin(115200);
-  SerialBT.begin(device_name); //Bluetooth device name
-  Serial.printf("The device with name \"%s\" is started.\nNow you can pair it with Bluetooth!\n", device_name.c_str());
-  //Serial.printf("The device with name \"%s\" and MAC address %s is started.\nNow you can pair it with Bluetooth!\n", device_name.c_str(), SerialBT.getMacString()); // Use this after the MAC method is implemented
-  #ifdef USE_PIN
-    SerialBT.setPin(pin);
-    Serial.println("Using PIN");
-  #endif
+  Serial.begin(115200);                         // 시리얼 통신을 초기화합니다.
+
+  WiFi.begin(ssid, password);                    // Wi-Fi에 연결합니다.
+  Serial.println("Connected to WiFi");           
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.print(".");
+  }
+
+  server.on("/", handleRoot);                    // "/" 경로에 대한 요청을 handleRoot() 함수로 처리합니다.
+
+  while (WiFi.status() != WL_CONNECTED) {        // Wi-Fi 연결이 완료될 때까지 대기합니다.
+      delay(500);
+      Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("WiFi connected.");
+  Serial.println("IP address: ");
+  Serial.println(WiFi.localIP());                // Wi-Fi의 로컬 IP 주소를 출력합니다.
+
+  server.begin();                                // 서버를 시작합니다.
 }
 
 void loop() {
-  if (Serial.available()) {
-    SerialBT.write(Serial.read());
-  }
-  if (SerialBT.available()) {
-    Serial.write(SerialBT.read());
-  }
-  delay(20);
+  server.handleClient();                         // 클라이언트의 요청을 처리합니다.
 }
 
+
 ```
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/27b9989b-849c-479a-95fd-394d0165cc2c" width="300">
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/603ca738-27c3-45c8-baca-282b1df3575d" width="400">
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/62b29922-645d-4764-a788-c1a05a2cb082" width="400">
+🖥️ 코드 컴파일 완료 후 실행 결과 단계에서 시리얼 모니터창을 열고 ESP32에 할당된 IP주소를 확인합니다.
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/72902e22-0889-4363-bb3b-7e1f4ad2d4ca" width="400">
 
-🖥️블루투스 클래식 방식으로 스마트폰과 통신하기 위해 안드로이드 사용자들은 그림처럼 애플리케이션을 설치 받아줍니다!
-
-🖥️스마트폰의 블루투스 설정에서 “자신이 지정한 블루투스 이름” 을(를) 찾아 등록해줍니다. <br><br><br>
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ae0ae3ab-bb1d-466f-afc8-e38548c2d11d" width="600">
-
-🖥️애플리케이션에 접속을 한 뒤 위에 그림처럼 상태를 동일하게 설정해주면 실습 가능한 환경이 구축됩니다!
-
-🖥️이제 코드 컴파일을 해주고 스마트폰을 통해 텍스트를 입력 할 수 있는 영역에 입력을 하면, 
-
-🖥️BluetoothSerial 라이브러리를 사용하여 ESP32의 블루투스 기능을 활성화하고, 시리얼 통신을 통해 데이터를 송수신 합니다.
-
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7edc7b08-8ce3-480b-8df2-9d9a85171f4b
+🖥️ 할당된 IP주소를 브라우저를 통해 접속하게 된다면 그림처럼 나타나는 것을 확인 할 수 있습니다.
 
 
 ⭐**학습포인트**⭐
@@ -307,231 +299,7 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7edc7b08-8ce3-480b
 
 💫메인 루프: loop() 함수에서는 시리얼 포트와 블루투스를 통해 데이터를 송수신하는 로직을 실행합니다. <br><br><br>
 
----------------------------------------------------------------------------------------------------------------------------------------------------------
-
-🖥️**NO.2** BLE를 통해 RGB LED의 색을 바꾸는 예제를 실행해보겠습니다.
-
--준비물 : ESP32, ESP32 확장 실드, RGB LED 모듈
-
-🖥️이 아두이노 코드는 RGB LED를 제어하여 다양한 색상을 표시하는 예제입니다. 
-
-🖥️각각의 핀은 빨간색, 초록색, 파란색 LED에 연결되어 있으며, 
-
-🖥️analogWrite() 함수를 사용하여 LED의 밝기를 조절합니다. 이를 통해 다양한 색상을 만들어냅니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a649bc07-2303-4f11-b30b-ab56f93a9491" width="450">
-
-```
-#define RED_PIN 4   // 빨간색 핀
-#define GREEN_PIN 15 // 초록색 핀
-#define BLUE_PIN 2  // 파란색 핀
-
-void setup() {
-  pinMode(RED_PIN, OUTPUT);
-  pinMode(GREEN_PIN, OUTPUT);
-  pinMode(BLUE_PIN, OUTPUT);
-  
-  // 모든 핀을 HIGH로 설정하여 LED를 꺼진 상태로 초기화합니다.
-  digitalWrite(RED_PIN, HIGH);
-  digitalWrite(GREEN_PIN, HIGH);
-  digitalWrite(BLUE_PIN, HIGH);
-}
-
-void loop() {
-  // 빨강
-  analogWrite(RED_PIN, 0);
-  analogWrite(GREEN_PIN, 255);
-  analogWrite(BLUE_PIN, 255);
-  delay(1000);
-
-  // 초록
-  analogWrite(RED_PIN, 255);
-  analogWrite(GREEN_PIN, 0);
-  analogWrite(BLUE_PIN, 255);
-  delay(1000);
-
-  // 파랑
-  analogWrite(RED_PIN, 255);
-  analogWrite(GREEN_PIN, 255);
-  analogWrite(BLUE_PIN, 0);
-  delay(1000);
-
-  // 백색
-  analogWrite(RED_PIN, 0);
-  analogWrite(GREEN_PIN, 0);
-  analogWrite(BLUE_PIN, 0);
-  delay(1000);
-
-  // 끄기
-  analogWrite(RED_PIN, 255);
-  analogWrite(GREEN_PIN, 255);
-  analogWrite(BLUE_PIN, 255);
-  delay(1000);
-}
-
-```
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ed4c12cd-7e59-4d27-8981-d85dae32eab1
-
-🖥️analogWrite() 함수는 0에서 255 사이의 값을 받아 해당 핀의 PWM 신호를 조절합니다. 
-
-🖥️값이 낮을수록 LED의 밝기가 강해지고, 값이 높을수록 밝기가 약해집니다. 
-
-🖥️따라서, analogWrite(RED_PIN, 0)은 빨간색 LED를 최대 밝기로 켜고, analogWrite(RED_PIN, 255)는 빨간색 LED를 끕니다.
-
-⭐**학습포인트**⭐
-
-💫 핀 설정: #define을 사용하여 RGB LED에 연결된 핀 번호를 설정합니다.
-
-💫 LED 초기화: digitalWrite() 함수로 모든 LED를 꺼진 상태로 초기화합니다. 
-
-💫 색상 제어: analogWrite() 함수로 각 LED의 밝기를 조절하여 색상을 변경합니다.
-
-💫 시간 지연: delay() 함수로 LED 색상 변경 사이에 일정 시간을 두어 시각적 효과를 줍니다. 
-
-💫 PWM 신호: analogWrite() 함수를 통해 PWM(Pulse Width Modulation) 신호를 조절하여 LED의 밝기를 제어합니다. <br><br><br>
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
-
-🖥️ **NO.3** BLE통신을 이용한 RGB제어 하기
-
--준비물 :  ESP32, ESP32 확장 실드, led 모듈, 가변 저항 모듈, 점퍼 케이블
-
-이 코드는 Arduino를 사용하여 BLE(Bluetooth Low Energy)를 통해 RGB LED를 제어하는 간단한 프로젝트를 구현한 것입니다.
-
-```
-//라이브러리를 가져옵니다.
-#include <BLEDevice.h>
-#include <BLEServer.h>
-#include <BLEUtils.h>
-#include <BLE2902.h>
-//서비스와 특성에 대한 UUID를 정의합니다.
-#define SERVICE_UUID        "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
-#define RGB_CHARACTERISTIC_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
-#define NOTYFY_CHARACTERISTIC_UUID "d501d731-f0f9-4121-a7f6-2c0f959f1583"
-//RGB LED에 사용될 핀 번호를 정의합니다
-#define RED_PIN   4
-#define GREEN_PIN 15
-#define BLUE_PIN  2
-//BLE 관련 객체를 선언합니다.
-BLEServer *pServer; //BLE 서버 객체
-BLEService *pService; // BLE 서비스 객체
-BLECharacteristic *pRGBCharacteristic = NULL; //BLE 특성 객체
-BLECharacteristic* pCharacteristic = NULL; //BLE 특성 객체
-//RGB 값을 저장할 변수들을 초기화합니
-int redValue = 0;
-int greenValue = 0;
-int blueValue = 0;
-//BLE 특성에 대한 콜백 클래스를 정의합니다.
-class MyCallbacks : public BLECharacteristicCallbacks {
-  //특성의 값을 읽어와 RGB 값을 파싱하고 LED를 제어합니다.
-  void onWrite(BLECharacteristic *pCharacteristic) {
-    String value = pCharacteristic->getValue().c_str(); //특성의 값을 문자열로 읽어옵니다.
-c:\Users\ASUS\OneDrive\바탕 화면\arduino\0327\BLE_RGB_control\BLE_RGB_control.ino
-    // 값이 유효한 경우에만 처리
-    if (value.length() > 0) {
-      // RGB 값을 파싱하여 각각의 변수에 저장
-      int delimiterPos1 = value.indexOf(',');
-      int delimiterPos2 = value.lastIndexOf(',');
-
-      if (delimiterPos1 != -1 && delimiterPos2 != -1 \
-             && delimiterPos2 < value.length() - 1) {
-        redValue = value.substring(0, delimiterPos1).toInt();
-        greenValue = value.substring(delimiterPos1 + 1, delimiterPos2).toInt();
-        blueValue = value.substring(delimiterPos2 + 1).toInt();
-
-        // RGB 값을 LED의 밝기로 변환하여 제어합니다.
-        analogWrite(RED_PIN, 255 - redValue);
-        analogWrite(GREEN_PIN, 255 - greenValue);
-        analogWrite(BLUE_PIN, 255 - blueValue);
-      }
-    }
-  }
-};
-
-void setup() {
-  // BLE 초기화하고 이름을 "RGB LED Control"로 설정합니다
-  BLEDevice::init("RGB LED Control");
-  pServer = BLEDevice::createServer();
-  pService = pServer->createService(SERVICE_UUID);
-  
-  // RGB 특성 생성 및 설정
-  pRGBCharacteristic = pService->createCharacteristic(
-    RGB_CHARACTERISTIC_UUID,
-    BLECharacteristic::PROPERTY_WRITE
-  );  
-  pRGBCharacteristic->setCallbacks(new MyCallbacks());
-
-  // Notify/Indicate 특성 생성 및 설정
-  pCharacteristic = pService->createCharacteristic(
-                      NOTYFY_CHARACTERISTIC_UUID,
-                      BLECharacteristic::PROPERTY_NOTIFY |
-                      BLECharacteristic::PROPERTY_INDICATE
-                    );
-    // Create a BLE Descriptor
-  pCharacteristic->addDescriptor(new BLE2902());
-
-  // 서비스를 서버에 추가
-  pService->start();
-
-  // BLE 광고 시작
-  BLEAdvertising *pAdvertising = pServer->getAdvertising();
-  pAdvertising->start();
-
-    // 모든 핀을 HIGH로 설정하여 LED를 꺼진 상태로 초기화합니다.
-  digitalWrite(RED_PIN, HIGH);
-  digitalWrite(GREEN_PIN, HIGH);
-  digitalWrite(BLUE_PIN, HIGH);
-}
-
-void loop() {
-  // RGB 값을 16진수 형태로 변환하여 Notify
-  char hexValue[8]; 
-  sprintf(hexValue, "#%02X%02X%02X", redValue, greenValue, blueValue);
-  //Notify 특성의 값을 hexValue로 설정합니다.
-  pCharacteristic->setValue(hexValue); 
-  pCharacteristic->notify(); //Notify를 통해 값을 전달합니다.
-
-  delay(100);  // 알림 간격을 조절할 수 있습니다.
-}
-              
-```
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1f81875e-581b-448b-8a1a-32f48af9d9ad" width="400">
-
-🖥️우선 그림처럼 애플리케이션을 설치합니다.
-
-🖥️설치가 완료된 후 애플리케이션에 접속 후 아래 그림처럼 체크박스를 따라 환경 설정을 완료합니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4d085240-9a70-42ca-a747-88f1b7b316b6" width="700">
-
-🖥️ 그림처럼 잘 따라왔다면 다음 이미지처럼 TEXT(UTF-8)을 선택해주고, 
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d247011f-a58a-43b1-b735-c37c0dba72af" width="700">
-
-🖥️New value에 255,0,0 / 0,255,0, / 0,0,255/ 255,255,255 형식으로 한 번씩 값을 넣고 결과를 확인하면
-
-🖥️순차적으로 아래에 같은 출력 결과들을 확인 할 수 있습니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/3c1f3f3a-c8d4-4691-8562-7ba0949cafdf" width="500">
-
-
-⭐**학습포인트**⭐
-
-💫 BLE (Bluetooth Low Energy) 개념 이해: BLE이란 무엇인지, 어떻게 동작하는지 이해합니다. BLE의 장점과 특징을 파악합니다.
-
-💫 Arduino와 BLE 통신: Arduino를 사용하여 BLE 장치를 구현하는 방법을 이해합니다. 
-
-💫 BLE 라이브러리를 사용하여 Arduino 코드에서 BLE 서버 및 특성을 설정하는 방법을 배웁니다.
-
-💫 BLE Callbacks: BLE 특성에 대한 콜백 함수를 작성하는 방법을 이해합니다.
-
-💫 16진수 문자열 처리: 문자열을 16진수로 변환하는 방법을 익힙니다. sprintf() 함수를 사용하여 형식화된 문자열을 생성하는 방법을 배웁니다. 
-
-💫 Notify 기능 활용: BLE를 통해 데이터를 중앙 장치에 알리는(Notify) 방법을 이해합니다. 
-
-💫 Notify를 사용하여 중앙 장치에 데이터를 보내는 방법을 배웁니다.<br><br><br>
-
-
+ 
 
 ## 5. 결론
 
