@@ -84,6 +84,10 @@ OVERVIEW
      ➡️ 웹 서버 호스팅: 공유 인터넷 연결에 있는 웹 서버에 접근하기 위해 라우터에서 포트 80을 웹 서버의 사설 IP 주소로 포워딩합니다.
      ➡️ 게임 호스팅: 온라인 게임 서버를 호스팅하는 경우, 특정 게임 포트로 들어오는 트래픽을 게임 서버로 포워딩하여 외부 플레이어가 게임에 참여할 수 있게 합니다.
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/11a0da90-d204-4b05-aee3-23409835c423" width="670">
+
+⭐외부 네트워크에서 웹 서버에 접근하기 위해 포트 80을 내부 웹 서버의 사설 IP 주소로 포워딩하는 것을 보여줍니다.
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 <strong>⭐터널링 (Tunneling)⭐</strong>
@@ -103,90 +107,58 @@ OVERVIEW
      ➡️ VPN(Virtual Private Network): 인터넷을 통해 안전한 연결을 제공하는 VPN은 터널링을 사용하여 클라이언트와 서버 간에 안전한 통신을 구축합니다.
      ➡️ IPv6 터널링: IPv6 네트워크 간의 연결을 위해 IPv4 네트워크를 터널링하여 IPv6 패킷을 전송하는 것이 일반적입니다.
 
-<br><br><br>
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/da7515eb-67bb-45a9-acd9-62599ec29acd" width="670">
+
+⭐클라이언트와 서버 간에 VPN 터널을 설정하여 인터넷을 통해 안전한 통신을 가능하게 합니다. 클라이언트와 서버 간의 통신은 터널을 통해 암호화되어 전송됩니다.
+<br/><br/>
 
 📖 포트 포워딩과 터널링은 네트워크에서 특정 서비스에 접근하거나, 안전한 통신을 위해 중요한 역할을 합니다. 
 
 📖 이러한 기술들은 네트워크 구성 및 보안 측면에서 중요하며, 각각의 사용 사례에 따라 적절한 방법을 선택해야 합니다.
 
+<br><br><br>
+
+## 4. DNS 그리고 DDNS
+
+<strong>⭐DNS (도메인 이름 시스템)⭐</strong>
+
+🖥️ 도메인 이름 시스템(Domain Name System, DNS)은 인터넷에서 사용되는 주소 해석 시스템입니다. 
+
+🖥️ 이는 사용자가 사람이 이해할 수 있는 도메인 이름(예: www.example.com)을 컴퓨터가 이해할 수 있는 IP 주소(예: 192.0.2.1)로 변환하는 역할을 합니다.
+
+<strong>⭐작동 원리⭐</strong>
+
+     ➡️ 사용자가 도메인 이름을 입력하면 먼저 로컬 DNS 캐시에서 IP 주소를 찾습니다.
+     ➡️ 캐시에 없는 경우, DNS 서버에 도메인 이름을 쿼리하여 IP 주소를 요청합니다.
+     ➡️ DNS 서버는 계층적인 구조로 구성되어 있으며, 최상위 도메인 서버부터 하위 도메인 서버로 이동하여 도메인 이름에 해당하는 IP 주소를 찾습니다.
 
 
-## 4. 간단한 웹 서버 실습
+<strong>⭐사용 예시</strong>
 
-🖥️ "Hello from ESP32!”라는 메시지를 반환하는 간단한 웹 서버 예제를 실행해 보겠습니다.
+     ➡️ 웹 브라우저에서 도메인 이름을 입력하여 웹 사이트에 접속하는 경우
+     ➡️ 이메일 클라이언트에서 이메일 서버의 호스트명을 사용하여 이메일을 보내는 경우
 
-``` c++
-#include <WiFi.h>        // WiFi 라이브러리를 포함합니다.
-#include <WebServer.h>   // WebServer 라이브러리를 포함합니다.
+<strong>⭐DDNS (다이나믹 도메인 이름 시스템)⭐</strong>
 
-const char* ssid = "John";             // 연결할 Wi-Fi의 SSID를 입력합니다.
-const char* password = "102810281028";     // Wi-Fi의 비밀번호를 입력합니다.
+🖥️ 다이나믹 도메인 이름 시스템(Dynamic Domain Name System, DDNS)은 동적 IP 주소를 가진 장치가 항상 일정한 도메인 이름을 통해 액세스할 수 있도록 하는 시스템입니다. 
 
-WebServer server(80);                          // 포트 번호 80을 사용하여 WebServer 객체를 생성합니다.
+🖥️ 일반적으로 인터넷 서비스 제공자(ISP)로부터 동적으로 할당된 IP 주소를 사용하는 환경에서 유용합니다.
 
-void handleRoot() {
-  String htmlContent = "<html><body><p style='font-size:24px; font-family:Arial; color:red;'>Hello from ESP32!</p></body></html>";
-  server.send(200, "text/html", htmlContent);   // "/" 경로에 대한 요청을 처리하는 핸들러 함수입니다.
-}
+<strong>⭐작동 원리⭐</strong>
 
+     ➡️ DDNS 클라이언트는 동적으로 할당된 IP 주소의 변경을 감지하고, 이를 DDNS 서버에 알립니다.
+     ➡️ DDNS 서버는 변경된 IP 주소를 기록하고, 사용자가 설정한 도메인 이름과 해당 IP 주소를 매핑합니다.
+     ➡️ 사용자는 항상 일정한 도메인 이름을 통해 DDNS 서버에 연결할 수 있으며, DDNS 서버는 도메인 이름을 해당 IP 주소로 해석하여 사용자를 올바른 장치로 연결합니다.
 
-void setup() {
-  Serial.begin(115200);                         // 시리얼 통신을 초기화합니다.
+<strong>⭐사용 예시</strong>
 
-  WiFi.begin(ssid, password);                    // Wi-Fi에 연결합니다.
-  Serial.println("Connected to WiFi");           
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(1000);
-    Serial.print(".");
-  }
+     ➡️ 집에서 웹 서버를 운영하는 경우, DDNS를 사용하여 동적 IP 주소로 인해 항상 일정한 도메인 이름으로 웹 서버에 접속할 수 있습니다.
+     ➡️ 원격으로 접속해야 하는 IoT 장치를 운영하는 경우, DDNS를 사용하여 장치에 항상 일정한 도메인 이름으로 접근할 수 있습니다.
 
-  server.on("/", handleRoot);                    // "/" 경로에 대한 요청을 handleRoot() 함수로 처리합니다.
+<br/><br/>
 
-  while (WiFi.status() != WL_CONNECTED) {        // Wi-Fi 연결이 완료될 때까지 대기합니다.
-      delay(500);
-      Serial.print(".");
-  }
-
-  Serial.println("");
-  Serial.println("WiFi connected.");
-  Serial.println("IP address: ");
-  Serial.println(WiFi.localIP());                // Wi-Fi의 로컬 IP 주소를 출력합니다.
-
-  server.begin();                                // 서버를 시작합니다.
-}
-
-void loop() {
-  server.handleClient();                         // 클라이언트의 요청을 처리합니다.
-}
-
-
-```
-
-이 코드를 사용하면 ESP32가 웹 서버로 동작하게 되며, 이 코드를 사용하여 ESP32를 웹 서버로 구동시키면, 브라우저에서 ESP32의 IP 주소로 접속하면 "Hello from ESP32!"라는 메시지를 확인할 수 있습니다. 이 코드를 기반으로 더 복잡한 웹 서버를 구축할 수 있습니다. <br><br>
-##
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/27b9989b-849c-479a-95fd-394d0165cc2c" width="300">
-
-🖥️ 코드 컴파일 완료 후 실행 결과 단계에서 시리얼 모니터창을 열고 ESP32에 할당된 IP주소를 확인합니다. <br><br><br>
-##
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/72902e22-0889-4363-bb3b-7e1f4ad2d4ca" width="400">
-
-🖥️ 할당된 IP주소를 브라우저를 통해 접속하게 된다면 그림처럼 나타나는 것을 확인 할 수 있습니다. <br><br><br>
-
-##
-⭐**학습포인트**⭐
-
-💫 라이브러리 포함: WiFi.h와 WebServer.h 라이브러리를 포함하여 Wi-Fi 기능과 웹 서버 기능을 사용할 수 있습니다.
-
-💫 Wi-Fi 설정: ssid와 password 변수를 사용하여 Wi-Fi 네트워크에 연결합니다. 이 과정에서 Wi-Fi 연결 상태를 확인하고, 연결이 완료될 때까지 대기하는 방법을 배울 수 있습니다.
-
-💫 웹 서버 초기화: WebServer 객체를 생성하고, 특정 포트(여기서는 80)에 바인딩합니다. 이를 통해 HTTP 요청을 수신할 준비를 합니다. 
-
-💫 HTTP 요청 처리: handleRoot 함수를 정의하여 루트 경로(“/”)에 대한 HTTP 요청을 처리합니다. 이 함수 내에서 HTML 컨텐츠를 생성하고 클라이언트에게 응답을 보내는 방법을 배울 수 있습니다.
-
-💫 서버 시작 및 루프 처리: server.begin을 호출하여 웹 서버를 시작하고, loop 함수 내에서 server.handleClient를 호출하여 지속적으로 클라이언트의 요청을 처리합니다.
-
-💫 IP 주소 출력: Wi-Fi에 연결된 후, 로컬 IP 주소를 출력하여 웹 서버에 접근할 수 있는 주소를 확인합니다. <br><br><br>
-
+📖 DNS와 DDNS는 인터넷에서 도메인 이름을 IP 주소로 해석하고, 동적 IP 주소를 가진 장치를 식별하기 위해 사용됩니다. 
+📖 DNS는 전 세계적으로 인터넷에서 사용되며, DDNS는 동적 IP 주소를 가진 장치의 접근성을 개선하기 위해 사용됩니다.
  
 
 ## 5. 결론
