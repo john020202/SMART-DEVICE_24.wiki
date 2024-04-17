@@ -415,66 +415,211 @@ void loop() {
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f780db58-7a62-43bd-a493-f961803ba549" width="470">
 
-📖 이 코드는 DHT11 온도 및 습도 센서를 사용하여 센서로부터 데이터를 읽고 시리얼 모니터를 통해 출력하는 간단한 예제입니다.
-
+📖 이 코드는 ESP32를 사용하여 DHT11 온습도 센서로부터 데이터를 읽고, 웹 서버를 통해 해당 데이터를 표시하는 예제입니다.
 ``` c++
+#include <WiFi.h>
+#include <AsyncTCP.h>
+#include <ESPAsyncWebSrv.h>
+#include <Adafruit_Sensor.h>
 #include <DHT.h>
 
-#define DHTPIN 18          // DHT11 센서에 연결된 핀 번호
+// 실습 환경의 WIFI아이디와 비밀번호로 수정하세요.
+const char* ssid = "네트워크_SSID";
+const char* password = "네트워크_비밀번호";
+
+#define DHTPIN 18     // DHT 센서에 연결된 디지털 핀
 
 // 사용 중인 센서 유형으로 변경하세요. DHT11, DHT22, DHT21
-#define DHTTYPE DHT11     // DHT 센서 유형
-
+#define DHTTYPE    DHT11     // 
+// 온습도 센서 객체 생성
 DHT dht(DHTPIN, DHTTYPE);
 
-void setup() {
-  Serial.begin(115200);
-  dht.begin();
+// 80번 포트에서 AsyncWebServer 객체 생성
+AsyncWebServer server(80);
+
+// DHT 온도 읽기 함수
+String readDHTTemperature() {
+  // 센서 읽기는 최대 2초가 소요될 수 있습니다. (센서가 매우 느립니다.)
+  // 기본값으로 섭씨로 온도 읽기
+  float t = dht.readTemperature();
+  // 화씨로 온도 읽으려면 매개 변수를 true로 설정
+  //float t = dht.readTemperature(true);
+  // 읽기 실패 시 조기에 종료하고 다시 시도합니다.
+  if (isnan(t)) {
+    Serial.println("DHT 센서에서 읽기 실패!");
+    return "--";
+  }
+  else {
+    Serial.println(t);
+    return String(t);
+  }
 }
 
-void loop() {
-  delay(2000);  // 2초마다 센서 값을 읽습니다.
+// DHT 습도 읽기 함수
+String readDHTHumidity() {
+  // 센서 읽기는 최대 2초가 소요될 수 있습니다. (센서가 매우 느립니다.)
+  float h = dht.readHumidity();
+  if (isnan(h)) {
+    Serial.println("DHT 센서에서 읽기 실패!");
+    return "--";
+  }
+  else {
+    Serial.println(h);
+    return String(h);
+  }
+}
 
-  // 온도 및 습도 값 읽기
-  float temperature = dht.readTemperature();
-  float humidity = dht.readHumidity();
+// 인덱스 HTML 페이지
+const char index_html[] PROGMEM = R"rawliteral(
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" 
+    href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" 
+    integrity=
+    "sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" 
+    crossorigin="anonymous">
+  <style>
+    html {
+      font-family: Arial;
+      display: inline-block;
+      margin: 0px auto;
+      text-align: center;
+    }
+    h2 { font-size: 3.0rem; }
+    p { font-size: 3.0rem; }
+    .units { font-size: 1.2rem; }
+    .dht-labels {
+      font-size: 1.5rem;
+      vertical-align: middle;
+      padding-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h2>ESP32 DHT Server</h2>
+  <p>
+    <i class="fas fa-thermometer-half" style="color:#059e8a;"></i>
+    <span class="dht-labels">온도</span>
+    <span id="temperature">%TEMPERATURE%</span>
+    <sup class="units">&deg;C</sup>
+  </p>
+  <p>
+    <i class="fas fa-tint" style="color:#00add6;"></i>
+    <span class="dht-labels">습도</span>
+    <span id="humidity">%HUMIDITY%</span>
+    <sup class="units">&percnt;</sup>
+  </p>
+</body>
+<script>
+setInterval(function() {
+  // XMLHttpRequest 객체를 사용하여 "/temperature" 엔드포인트로 GET 요청을 전송
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      // 요청이 완료되고 성공적인 응답을 받았을 때, 온도 값을 업데이트합니다.
+      document.getElementById("temperature").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/temperature", true);
+  xhttp.send();
+}, 2000); // 2초 간격으로 업데이트합니다.
 
-  // 센서 값 출력
-  Serial.print("온도: ");
-  Serial.print(temperature);
-  Serial.print(" °C, 습도: ");
-  Serial.print(humidity);
-  Serial.println(" %");
+setInterval(function() {
+  // XMLHttpRequest 객체를 사용하여 "/humidity" 엔드포인트로 GET 요청을 전송
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 200) {
+      // 요청이 완료되고 성공적인 응답을 받았을 때, 습도 값을 업데이트합니다.
+      document.getElementById("humidity").innerHTML = this.responseText;
+    }
+  };
+  xhttp.open("GET", "/humidity", true);
+  xhttp.send();
+}, 2000); //2초 간격으로 업데이트합니다.
+</script>
+</html>
+)rawliteral";
+
+// 플레이스홀더를 DHT 값으로 대체하는 함수
+String processor(const String& var){
+  if(var == "TEMPERATURE"){
+    return readDHTTemperature();
+  }
+  else if(var == "HUMIDITY"){
+    return readDHTHumidity();
+  }
+    return String();
+}
+
+void setup(){
+  // 디버깅용 시리얼 포트 설정
+  Serial.begin(115200);
+
+  dht.begin();
+
+  // Wi-Fi 연결
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Wi-Fi에 연결 중...");
+}
+
+// ESP32 로컬 IP 주소 출력
+Serial.println(WiFi.localIP());
+
+// 루트(/) 웹 페이지 라우팅
+server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/html", index_html, processor);
+});
+
+// "/temperature" 엔드포인트에 대한 GET 요청 처리
+server.on("/temperature", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/plain", readDHTTemperature().c_str());
+});
+
+// "/humidity" 엔드포인트에 대한 GET 요청 처리
+server.on("/humidity", HTTP_GET, [](AsyncWebServerRequest *request){
+  request->send_P(200, "text/plain", readDHTHumidity().c_str());
+});
+
+// 서버 시작
+server.begin();
+}
+
+void loop(){
+
 }
 ```
 
-📖 이 코드를 실행하면 시리얼 모니터에 센서로부터 읽은 온도와 습도 값이 표시됩니다. 
+📖 이 코드를 실행하면 ESP32가 WiFi 네트워크에 연결되고, DHT11 센서에서 온도와 습도 값을 읽어 웹 페이지에 표시합니다. 
 
-📖 이 예제는 센서를 사용하여 데이터를 읽는 방법을 보여주며, 센서 값을 다른 용도로 사용하려면 이 값을 변수에 저장하고 필요에 따라 처리하면 됩니다.
+📖 브라우저에서 ESP32의 IP 주소를 입력하면 웹 페이지가 표시되며, 실시간으로 센서 값을 업데이트할 수 있습니다.
 
 <strong>⭐작동 원리⭐</strong>
 
-    ➡️ DHT 라이브러리를 사용하여 DHT11 센서와 통신합니다.
-    ➡️ DHT 클래스의 객체를 생성하고 설정된 핀 번호와 센서 유형을 전달하여 센서를 초기화합니다.
-    ➡️ 시리얼 통신을 시작하고, 속도를 115200으로 설정합니다.
-    ➡️ DHT 센서를 초기화하여 데이터 읽기를 준비합니다.
-    ➡️ 루프에서는 2초마다 센서 값을 읽도록 delay() 함수를 사용하여 지연을 추가합니다.
-    ➡️ dht.readTemperature() 및 dht.readHumidity() 함수를 사용하여 온도와 습도 값을 읽습니다.
-    ➡️ 읽은 온도와 습도 값을 시리얼 모니터를 통해 출력합니다.
+    ➡️ 라이브러리 임포트: 필요한 라이브러리들을 임포트합니다. WiFi, AsyncTCP, ESPAsyncWebServer, Adafruit_Sensor, DHT 등의 라이브러리를 사용합니다.
+    ➡️ 웹 서버 설정: AsyncWebServer 객체를 생성하고, 포트 80에서 서버를 시작합니다.
+    ➡️ 인덱스 HTML 페이지: 웹 페이지의 HTML 코드를 설정합니다. 온도와 습도 값을 출력하는 부분에는 %TEMPERATURE%와 %HUMIDITY% 플레이스홀더를 사용하여 동적으로 값을 업데이트할 수 있도록 합니다.
+    ➡️ DHT 온습도 읽기 함수: readDHTTemperature() 및 readDHTHumidity() 함수를 사용하여 DHT 센서에서 온도와 습도 값을 읽습니다. 센서 값이 유효하지 않은 경우 "--"을 반환합니다.
+    ➡️ 웹 페이지 프로세서 함수: processor() 함수를 사용하여 HTML 페이지의 플레이스홀더를 센서 값으로 대체합니다. 웹 페이지가 요청될 때마다 이 함수가 호출되어 센서 값으로 업데이트된 페이지를 반환합니다.
+    ➡️ 웹 페이지 라우팅: "/" 경로에 대한 GET 요청을 처리하는 핸들러를 등록합니다. 또한 "/temperature" 및 "/humidity" 엔드포인트에 대한 GET 요청을 처리하는 핸들러도 등록합니다.
+    ➡️ 루프 함수: 루프 함수에서는 아무 작업도 수행하지 않습니다. 모든 동작은 이벤트에 의해 처리됩니다.
 
 <strong>⭐실행 결과⭐</strong>
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d2a01f9f-5839-43d0-9dec-06cd421f049a" width="200">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ef7fda32-b45d-4fec-923e-2655d519dd90" width="600">
 
 <strong>⭐학습포인트⭐</strong>
 
-    ➡️ 라이브러리 사용: DHT 라이브러리를 사용하여 DHT11 센서와 통신하는 방법을 배울 수 있습니다. 
-    ➡️ 이 라이브러리는 센서와의 상호 작용을 단순화하고 사용자가 센서에서 데이터를 읽을 수 있도록 합니다.
-    ➡️ 센서 초기화: dht.begin()을 호출하여 센서를 초기화하는 방법을 배울 수 있습니다. 이는 센서가 데이터를 읽을 수 있도록 준비 단계를 거치는 것입니다.
-    ➡️ 데이터 읽기: dht.readTemperature() 및 dht.readHumidity() 함수를 사용하여 센서에서 온도와 습도 값을 읽는 방법을 배울 수 있습니다.
-    ➡️ 주기적인 데이터 수집: loop() 함수에서 delay() 함수를 사용하여 주기적으로 센서 값을 읽는 방법을 배울 수 있습니다. 이것은 센서 값을 지속적으로 모니터링하거나 제어 시스템에서 사용할 때 중요합니다.
-    ➡️ 시리얼 통신을 통한 데이터 출력: Serial.print() 함수를 사용하여 시리얼 모니터에 데이터를 출력하는 방법을 배울 수 있습니다. 이를 통해 센서에서 읽은 값들을 모니터링하고 디버깅하는 데 도움이 됩니다.
-
+    ➡️ HTTP GET 요청 처리: 클라이언트의 HTTP GET 요청을 처리하는 방법을 배울 수 있습니다. 웹 페이지를 요청할 때마다 특정 엔드포인트에 대한 처리 함수가 호출되어 응답을 생성합니다.
+    ➡️ 웹 서버 설정: ESPAsyncWebServer를 사용하여 ESP32에 웹 서버를 설정하는 방법을 배울 수 있습니다. AsyncWebServer 객체를 생성하고, 라우팅을 설정하여 클라이언트 요청에 응답할 수 있습니다.
+    ➡️ 동적 웹 페이지 생성: 웹 페이지의 플레이스홀더를 사용하여 동적으로 데이터를 업데이트하는 방법을 배울 수 있습니다. JavaScript를 사용하여 일정한 간격으로 서버에 데이터를 요청하고, 응답을 받아와 페이지를 업데이트합니다.
+    ➡️ 시리얼 통신을 통한 디버깅: 시리얼 모니터를 사용하여 디버깅 메시지를 출력하는 방법을 배울 수 있습니다. Serial.println() 함수를 사용하여 센서 값이나 연결 상태를 확인하고 디버깅할 수 있습니다.
+    ➡️ 웹 기반 모니터링 시스템: 온습도 센서 값을 웹 페이지를 통해 실시간으로 모니터링하는 방법을 배울 수 있습니다. 이를 통해 IoT 기기를 제어하거나 모니터링하는 데 활용할 수 있습니다.
+    ➡️ 웹 프로세서 함수: 플레이스홀더를 사용하여 웹 페이지를 동적으로 생성하는 방법을 배울 수 있습니다. 웹 페이지가 요청될 때마다 특정 함수를 호출하여 센서 값을 페이지에 삽입합니다.
 
 
 
