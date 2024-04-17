@@ -2,15 +2,15 @@ OVERVIEW
 ========
 <br>
 
-* **동기 비동기 방식 **
-* **IP와** 
-* **IPv6 그리고 포트포워딩과 터널링** 
+* **동기(Synchronous)와 비동기(Asynchronous) 방식**
+* **IP와 IPv6** 
+* **포트 포워딩 (Port Forwarding) 그리고  터널링(Tunneling)** 
 * **DNS 그리고 DDNS**
-* **실습**
+* **WEB Server 실습**
 * **결론**
 -------
 
-## 1. OSI 7계층
+## 1. 동기(Synchronous)와 비동기(Asynchronous) 방식
 
 📖 OSI 7계층은 네트워크 통신을 위한 국제 표준 모델로, 데이터가 네트워크를 통해 전송되는 과정을 7개의 계층으로 나누어 설명합니다. 
 
