@@ -64,7 +64,7 @@ OVERVIEW
 
 <br/>
 
-<br><br><strong>⭐IPv4 vs. IPv6⭐</strong>
+<strong>⭐IPv4 vs. IPv6⭐</strong>
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4b106916-6bcb-4bce-b3ff-972e29af9a9d" width="670">
 
