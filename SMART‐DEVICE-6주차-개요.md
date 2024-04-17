@@ -192,6 +192,140 @@ OVERVIEW
 
 ESP32의 내장 LED를 제어하는 웹 서버 예제를 실행해 보겠습니다.
 
-'''c++
+📖 이 코드는 ESPAsyncWebServer 라이브러리를 사용하여 비동기적으로 웹 서버를 구축하고, 웹 페이지를 통해 GPIO 핀을 제어할 수 있도록 합니다.
 
-'''
+``` c++
+#include <WiFi.h>
+#include <AsyncTCP.h>
+#include <ESPAsyncWebSrv.h>
+
+
+// Replace with your network credentials
+const char* ssid = "John";
+const char* password = "102810281028";
+
+// 현재 출력 상태를 저장하는 보조 변수
+String output2State = "off";
+
+// GPIO 핀에 출력 변수 할당
+const int output2 = 2;
+
+// Create AsyncWebServer object on port 80
+AsyncWebServer server(80);
+
+const char index_html[] PROGMEM = R"rawliteral(
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <style>
+    html { font-family: Helvetica; display: inline-block; 
+            margin: 0px auto; text-align: center; }
+    .button { background-color: #4CAF50; border: none; 
+              color: white; padding: 16px 40px; text-decoration: none; 
+              font-size: 30px; margin: 2px; cursor: pointer; }
+    .button2 { background-color: #555555; }
+  </style>
+</head>
+<body>
+  <h1>ESP32 웹 서버</h1>
+  <p>GPIO 2 - 상태 %STATE%</p>
+  %BUTTON%
+</body>
+</html>
+)rawliteral";
+
+// Replaces placeholder with button section in your web page
+String processor(const String& var){
+//Serial.println(var);
+  if(var == "STATE")
+  {
+    return output2State;
+  }
+  if(var == "BUTTON"){
+    String buttons = "";
+    
+    if (output2State == "off")
+    {
+      buttons += "<p><a href=\"/2/on\"> \
+                  <button class=\"button\">ON</button></a></p>";
+    }
+    else
+    {
+      buttons += "<p><a href=\"/2/off\"> \
+                  <button class=\"button button2\">OFF</button></a></p>";
+    }
+    return buttons;
+  }
+  return String();
+}
+
+void setup(){
+  // Serial port for debugging purposes
+  Serial.begin(115200);
+  delay(3000);
+
+  // 출력 변수를 출력으로 초기화
+  pinMode(output2, OUTPUT);
+  // 출력을 LOW로 설정
+  digitalWrite(output2, LOW);
+  
+  // SSID와 비밀번호로 Wi-Fi 네트워크에 연결
+  Serial.print("연결 중: ");
+  Serial.println(ssid);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  // 로컬 IP 주소 출력 및 웹 서버 시작
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨.");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+  
+  // Route for root / web page
+  server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
+    request->send_P(200, "text/html", index_html, processor);
+  });
+
+  // Send a GET request to <ESP_IP>/2/on 
+  server.on("/2/on", HTTP_GET, [] (AsyncWebServerRequest *request) {
+    Serial.println("GPIO 2 ON");
+    output2State = "on";
+    digitalWrite(output2, HIGH);
+    request->send_P(200, "text/html", index_html, processor);
+  });
+
+  // Send a GET request to <ESP_IP>/2/off
+  server.on("/2/off", HTTP_GET, [] (AsyncWebServerRequest *request) {
+    Serial.println("GPIO 2 OFF");
+    output2State = "off";
+    digitalWrite(output2, LOW);
+    request->send_P(200, "text/html", index_html, processor);
+  });
+  
+  // Start server
+  server.begin();
+}
+
+void loop() {
+
+}
+```
+<strong>⭐작동 원리⭐</strong>
+
+
+    ➡️ WiFi 및 AsyncTCP 라이브러리는 Wi-Fi 연결 및 비동기 TCP 통신을 지원합니다.
+
+    ➡️ ESPAsyncWebServer 라이브러리는 비동기 웹 서버를 설정하고 관리하는 데 사용됩니다.
+
+    ➡️ %STATE%와 %BUTTON%은 동적으로 변경되는 상태 및 버튼을 나타냅니다.
+
+    ➡️ 루트 경로에 대한 GET 요청을 처리하고, index_html 파일을 응답으로 보냅니다.
+
+    ➡️ /2/on 및 /2/off 경로에 대한 GET 요청을 처리하고, GPIO 2의 상태를 변경합니다.
+
+    ➡️ 웹 페이지의 동적 요소를 처리하는 함수입니다. %STATE%와 %BUTTON%을 각각 상태와 버튼으로 대체합니다.
