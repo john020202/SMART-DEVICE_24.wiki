@@ -329,3 +329,11 @@ void loop() {
     ➡️ /2/on 및 /2/off 경로에 대한 GET 요청을 처리하고, GPIO 2의 상태를 변경합니다.
 
     ➡️ 웹 페이지의 동적 요소를 처리하는 함수입니다. %STATE%와 %BUTTON%을 각각 상태와 버튼으로 대체합니다.
+
+<strong>⭐실행 결과⭐</strong>
+
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/fdaa8777-0d00-4734-88d7-63deb6233785
+
+
+
+
