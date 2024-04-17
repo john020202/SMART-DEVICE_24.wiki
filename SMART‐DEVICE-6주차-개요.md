@@ -32,7 +32,7 @@ OVERVIEW
 
 <br/>
 
-<br><br><strong>⭐동기 vs. 비동기⭐</strong>
+<strong>⭐동기 vs. 비동기⭐</strong>
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5029d499-66ac-44d6-85b3-1a55c94bbcdd" width="670">
 
