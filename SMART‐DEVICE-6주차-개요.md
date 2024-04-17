@@ -190,7 +190,7 @@ OVERVIEW
 
 ## 5. WEB Server 실습
 
-ESP32의 내장 LED를 제어하는 웹 서버 예제를 실행해 보겠습니다.
+⭐ ESP32의 내장 LED를 제어하는 웹 서버 예제를 실행해 보겠습니다.
 
 📖 이 코드는 ESPAsyncWebServer 라이브러리를 사용하여 비동기적으로 웹 서버를 구축하고, 웹 페이지를 통해 GPIO 핀을 제어할 수 있도록 합니다.
 
@@ -339,155 +339,71 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/fdaa8777-0d00-4734
 
 <br><br><br>
 
-DH11 센서 모듈을 이용해 온습도를 측정하는 실습을 해보겠습니다.
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-준비물 : ESP32, ESP32 확장 실드, DH11 센서 모듈
+⭐ DH11 센서 모듈을 이용해 온습도를 측정하는 실습을 해보겠습니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/fdaa8777-0d00-4734-88d7-63deb6233785" width="470">
+⭐ 준비물 : ESP32, ESP32 확장 실드, DH11 센서 모듈
 
-📖 이 코드는 ESPAsyncWebServer 라이브러리를 사용하여 비동기적으로 웹 서버를 구축하고, 웹 페이지를 통해 GPIO 핀을 제어할 수 있도록 합니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f780db58-7a62-43bd-a493-f961803ba549" width="470">
+
+📖 이 코드는 DHT11 온도 및 습도 센서를 사용하여 센서로부터 데이터를 읽고 시리얼 모니터를 통해 출력하는 간단한 예제입니다.
 
 ``` c++
-#include <WiFi.h>
-#include <AsyncTCP.h>
-#include <ESPAsyncWebSrv.h>
+#include <DHT.h>
 
+#define DHTPIN 18          // DHT11 센서에 연결된 핀 번호
 
-// Replace with your network credentials
-const char* ssid = "John";
-const char* password = "102810281028";
+// 사용 중인 센서 유형으로 변경하세요. DHT11, DHT22, DHT21
+#define DHTTYPE DHT11     // DHT 센서 유형
 
-// 현재 출력 상태를 저장하는 보조 변수
-String output2State = "off";
+DHT dht(DHTPIN, DHTTYPE);
 
-// GPIO 핀에 출력 변수 할당
-const int output2 = 2;
-
-// Create AsyncWebServer object on port 80
-AsyncWebServer server(80);
-
-const char index_html[] PROGMEM = R"rawliteral(
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
-  <style>
-    html { font-family: Helvetica; display: inline-block; 
-            margin: 0px auto; text-align: center; }
-    .button { background-color: #4CAF50; border: none; 
-              color: white; padding: 16px 40px; text-decoration: none; 
-              font-size: 30px; margin: 2px; cursor: pointer; }
-    .button2 { background-color: #555555; }
-  </style>
-</head>
-<body>
-  <h1>ESP32 웹 서버</h1>
-  <p>GPIO 2 - 상태 %STATE%</p>
-  %BUTTON%
-</body>
-</html>
-)rawliteral";
-
-// Replaces placeholder with button section in your web page
-String processor(const String& var){
-//Serial.println(var);
-  if(var == "STATE")
-  {
-    return output2State;
-  }
-  if(var == "BUTTON"){
-    String buttons = "";
-    
-    if (output2State == "off")
-    {
-      buttons += "<p><a href=\"/2/on\"> \
-                  <button class=\"button\">ON</button></a></p>";
-    }
-    else
-    {
-      buttons += "<p><a href=\"/2/off\"> \
-                  <button class=\"button button2\">OFF</button></a></p>";
-    }
-    return buttons;
-  }
-  return String();
-}
-
-void setup(){
-  // Serial port for debugging purposes
+void setup() {
   Serial.begin(115200);
-  delay(3000);
-
-  // 출력 변수를 출력으로 초기화
-  pinMode(output2, OUTPUT);
-  // 출력을 LOW로 설정
-  digitalWrite(output2, LOW);
-  
-  // SSID와 비밀번호로 Wi-Fi 네트워크에 연결
-  Serial.print("연결 중: ");
-  Serial.println(ssid);
-  WiFi.begin(ssid, password);
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-  // 로컬 IP 주소 출력 및 웹 서버 시작
-  Serial.println("");
-  Serial.println("Wi-Fi 연결됨.");
-  Serial.println("IP 주소: ");
-  Serial.println(WiFi.localIP());
-  
-  // Route for root / web page
-  server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
-    request->send_P(200, "text/html", index_html, processor);
-  });
-
-  // Send a GET request to <ESP_IP>/2/on 
-  server.on("/2/on", HTTP_GET, [] (AsyncWebServerRequest *request) {
-    Serial.println("GPIO 2 ON");
-    output2State = "on";
-    digitalWrite(output2, HIGH);
-    request->send_P(200, "text/html", index_html, processor);
-  });
-
-  // Send a GET request to <ESP_IP>/2/off
-  server.on("/2/off", HTTP_GET, [] (AsyncWebServerRequest *request) {
-    Serial.println("GPIO 2 OFF");
-    output2State = "off";
-    digitalWrite(output2, LOW);
-    request->send_P(200, "text/html", index_html, processor);
-  });
-  
-  // Start server
-  server.begin();
+  dht.begin();
 }
 
 void loop() {
+  delay(2000);  // 2초마다 센서 값을 읽습니다.
 
+  // 온도 및 습도 값 읽기
+  float temperature = dht.readTemperature();
+  float humidity = dht.readHumidity();
+
+  // 센서 값 출력
+  Serial.print("온도: ");
+  Serial.print(temperature);
+  Serial.print(" °C, 습도: ");
+  Serial.print(humidity);
+  Serial.println(" %");
 }
 ```
+
+📖 이 코드를 실행하면 시리얼 모니터에 센서로부터 읽은 온도와 습도 값이 표시됩니다. 
+
+📖 이 예제는 센서를 사용하여 데이터를 읽는 방법을 보여주며, 센서 값을 다른 용도로 사용하려면 이 값을 변수에 저장하고 필요에 따라 처리하면 됩니다.
+
 <strong>⭐작동 원리⭐</strong>
 
-    ➡️ WiFi 및 AsyncTCP 라이브러리는 Wi-Fi 연결 및 비동기 TCP 통신을 지원합니다.
-    ➡️ ESPAsyncWebServer 라이브러리는 비동기 웹 서버를 설정하고 관리하는 데 사용됩니다.
-    ➡️ %STATE%와 %BUTTON%은 동적으로 변경되는 상태 및 버튼을 나타냅니다.
-    ➡️ 루트 경로에 대한 GET 요청을 처리하고, index_html 파일을 응답으로 보냅니다.
-    ➡️ /2/on 및 /2/off 경로에 대한 GET 요청을 처리하고, GPIO 2의 상태를 변경합니다.
-    ➡️ 웹 페이지의 동적 요소를 처리하는 함수입니다. %STATE%와 %BUTTON%을 각각 상태와 버튼으로 대체합니다.
+    ➡️ DHT 라이브러리를 사용하여 DHT11 센서와 통신합니다.
+    ➡️ DHT 클래스의 객체를 생성하고 설정된 핀 번호와 센서 유형을 전달하여 센서를 초기화합니다.
+    ➡️ 시리얼 통신을 시작하고, 속도를 115200으로 설정합니다.
+    ➡️ DHT 센서를 초기화하여 데이터 읽기를 준비합니다.
+    ➡️ 루프에서는 2초마다 센서 값을 읽도록 delay() 함수를 사용하여 지연을 추가합니다.
+    ➡️ dht.readTemperature() 및 dht.readHumidity() 함수를 사용하여 온도와 습도 값을 읽습니다.
+    ➡️ 읽은 온도와 습도 값을 시리얼 모니터를 통해 출력합니다.
 
 <strong>⭐실행 결과⭐</strong>
 
-
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d2a01f9f-5839-43d0-9dec-06cd421f049a" width="200">
 
 <strong>⭐학습포인트⭐</strong>
 
-    ➡️ 비동기 웹 서버 구축: AsyncWebServer 라이브러리를 사용하여 비동기 웹 서버를 구축하는 방법을 배울 수 있습니다. 
-    ➡️ 이는 동시에 여러 클라이언트 요청을 처리할 수 있는 효율적인 웹 서버를 구축하는 데 도움이 됩니다.
-    ➡️ 웹 서버 핸들러: 웹 서버에서 특정 경로에 대한 요청을 처리하는 방법을 배울 수 있습니다. 
-    ➡️ 각 경로에 대한 핸들러 함수를 정의하고, 클라이언트 요청에 대한 응답을 생성하는 방법을 학습합니다.
-    ➡️ DDNS 구현: 다이나믹 도메인 이름 시스템(DDNS)을 구현하여 동적 IP 주소를 가진 장치에 항상 일정한 도메인 이름을 제공하는 방법을 배울 수 있습니다.
-    ➡️ 웹 페이지 동적 업데이트: 웹 페이지의 내용을 동적으로 업데이트하여 사용자 인터페이스를 변경하는 방법을 학습할 수 있습니다.
-
+    ➡️ 라이브러리 사용: DHT 라이브러리를 사용하여 DHT11 센서와 통신하는 방법을 배울 수 있습니다. 
+    ➡️ 이 라이브러리는 센서와의 상호 작용을 단순화하고 사용자가 센서에서 데이터를 읽을 수 있도록 합니다.
+    ➡️ 센서 초기화: dht.begin()을 호출하여 센서를 초기화하는 방법을 배울 수 있습니다. 이는 센서가 데이터를 읽을 수 있도록 준비 단계를 거치는 것입니다.
+    ➡️ 데이터 읽기: dht.readTemperature() 및 dht.readHumidity() 함수를 사용하여 센서에서 온도와 습도 값을 읽는 방법을 배울 수 있습니다.
+    ➡️ 주기적인 데이터 수집: loop() 함수에서 delay() 함수를 사용하여 주기적으로 센서 값을 읽는 방법을 배울 수 있습니다. 이것은 센서 값을 지속적으로 모니터링하거나 제어 시스템에서 사용할 때 중요합니다.
+    ➡️ 시리얼 통신을 통한 데이터 출력: Serial.print() 함수를 사용하여 시리얼 모니터에 데이터를 출력하는 방법을 배울 수 있습니다. 이를 통해 센서에서 읽은 값들을 모니터링하고 디버깅하는 데 도움이 됩니다.
 
