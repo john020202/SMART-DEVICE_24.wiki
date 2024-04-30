@@ -242,8 +242,8 @@ OVERVIEW
 #include <DHT.h>
 
 // 실습 환경의 WIFI아이디와 비밀번호로 수정하세요.
-const char* ssid = "John";
-const char* password = "102810281028";
+const char* ssid = "WIFI 이름";
+const char* password = "WIFI 비밀번호";
 
 #define DHTPIN 18     // DHT 센서에 연결된 디지털 핀
 
