@@ -410,8 +410,8 @@ void loop(){
 
 }
 ```
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/083e50d4-24b5-42e1-96e9-5a92c9f9e31b" width="500">
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5601a59a-eae1-4bd3-94f4-dee5e7daf777" width="500">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/083e50d4-24b5-42e1-96e9-5a92c9f9e31b" width="570">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5601a59a-eae1-4bd3-94f4-dee5e7daf777" width="570">
 
 <strong>⭐Ngrok를 이용한 외부 서버 이용방법⭐</strong>
 
