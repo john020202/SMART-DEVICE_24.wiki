@@ -489,34 +489,60 @@ float readUltrasonicSensor() {
 
 ⭐대시보드 출력화면⭐
 
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/9a72c7da-0035-4c9d-9e92-15be8d18f504
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7043d661-07cd-4714-84cb-cef91b9841d3
 
 
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-     ➡️ trigPin과 echoPin을 12번 핀과 14번 핀으로 설정합니다. 초음파 센서는 트리거 핀을 통해 초음파를 발사하고, 
-        에코 핀을 통해 초음파가 되돌아오는 시간을 측정합니다.
+     ➡️ trigPin과 echoPin: 초음파 센서의 트리거 핀과 에코 핀의 핀 번호입니다.
 
-     ➡️ duration은 초음파의 왕복 시간을 저장하는 변수입니다. 
-         distanceCm은 거리를 센티미터 단위로, distanceInch는 거리를 인치 단위로 저장하는 변수입니다.
+     ➡️ mqtt_server와 mqttPort: MQTT 브로커의 IP 주소와 포트 번호입니다.
 
-     ➡️ loop() 함수에서는 다음과 같은 작업을 반복합니다 ->
+     ➡️ client.setServer(mqtt_server, mqttPort): MQTT 브로커의 IP 주소와 포트 번호를 설정합니다.
 
-         trigPin을 LOW로 설정하여 초음파 송신을 위한 초기화를 합니다.
 
-         2마이크로초 동안 대기한 후, trigPin을 HIGH로 설정하여 초음파를 발사합니다.
+<strong>⭐Reconnect 함수⭐</strong>
 
-         10 마이크로초 동안 초음파를 발사한 후, 다시 trigPin을 LOW로 설정하여 초음파 송신을 종료합니다.
+          1. reconnect() 함수는 MQTT 연결이 끊어졌을 때 호출됩니다. 이 함수에서는 MQTT 브로커에 다시 연결을 시도합니다.
 
-         pulseIn() 함수를 사용하여 에코 핀에서 초음파의 왕복 시간을 측정합니다. 
+          2. while (!client.connected()): MQTT 연결이 될 때까지 기다립니다.
 
-         이 시간은 초음파가 발사되고 되돌아오는 데 걸린 시간을 나타냅니다.
+          3. Serial.print("MQTT connection attempt..."): 시리얼 모니터에 메시지를 출력합니다.
 
-         왕복 시간을 이용하여 거리를 계산합니다. 음속이 34cm/ms로 가정하고, 왕복 시간을 2로 나누어서 실제 거리를 구합니다.
+          4. String clientId = "ESP32Client-": 랜덤 클라이언트 ID를 생성합니다.
 
-         거리를 센티미터와 인치로 변환하여 시리얼 모니터에 출력합니다.
+          5. clientId += String(random(0xffff), HEX): 랜덤 16진수 값을 클라이언트 ID에 추가합니다.
 
-         1초의 딜레이를 준 후 작업을 반복합니다.
+          6. Serial.print("Client ID: "): 시리얼 모니터에 클라이언트 ID를 출력합니다.
+
+          7. if (client.connect(clientId.c_str())): MQTT 브로커에 연결을 시도합니다.
+
+          8. Serial.println("Connected"): MQTT 연결이 되었음을 출력합니다.
+
+          9. else: 연결이 실패할 경우 5초 후에 다시 시도합니다.
+
+<strong>⭐Loop 함수⭐</strong>
+
+         if (!client.connected()): MQTT 연결이 끊어졌을 때 다시 연결을 시도합니다.
+
+         reconnect(): reconnect() 함수를 호출하여 MQTT 브로커에 다시 연결을 시도합니다.
+
+         client.loop(): MQTT 메시지를 처리합니다.
+
+         long now = millis(): 현재 시간을 밀리초 단위로 가져옵니다.
+
+         if (now - lastMsgTime > 1000): 1초가 경과했을 때 초음파 센서의 값을 읽어 MQTT 토픽에 발행합니다.
+
+         lastMsgTime = now: 마지막 메시지 시간을 업데이트합니다.
+
+         float sensorValue = readUltrasonicSensor(): 초음파 센서의 값을 읽어옵니다.
+
+         char sensorString[8]: 센서 값을 문자열로 변환합니다.
+
+         dtostrf(sensorValue, 1, 2, sensorString): 센서 값을 1자리 소수점으로 문자열로 변환합니다.
+
+         client.publish("user1/esp32/ultra", sensorString): MQTT 토픽에 센서 값을 발행합니다.
+
 
 <strong>⭐학습포인트⭐</strong>
 
