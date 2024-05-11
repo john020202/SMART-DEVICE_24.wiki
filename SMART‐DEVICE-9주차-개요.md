@@ -523,25 +523,25 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7043d661-07cd-4714
 
 <strong>⭐Loop 함수⭐</strong>
 
-         if (!client.connected()): MQTT 연결이 끊어졌을 때 다시 연결을 시도합니다.
+         1. if (!client.connected()): MQTT 연결이 끊어졌을 때 다시 연결을 시도합니다.
 
-         reconnect(): reconnect() 함수를 호출하여 MQTT 브로커에 다시 연결을 시도합니다.
+         2. reconnect(): reconnect() 함수를 호출하여 MQTT 브로커에 다시 연결을 시도합니다.
 
-         client.loop(): MQTT 메시지를 처리합니다.
+         3. client.loop(): MQTT 메시지를 처리합니다.
 
-         long now = millis(): 현재 시간을 밀리초 단위로 가져옵니다.
+         4. long now = millis(): 현재 시간을 밀리초 단위로 가져옵니다.
 
-         if (now - lastMsgTime > 1000): 1초가 경과했을 때 초음파 센서의 값을 읽어 MQTT 토픽에 발행합니다.
+         5. if (now - lastMsgTime > 1000): 1초가 경과했을 때 초음파 센서의 값을 읽어 MQTT 토픽에 발행합니다.
 
-         lastMsgTime = now: 마지막 메시지 시간을 업데이트합니다.
+         6. lastMsgTime = now: 마지막 메시지 시간을 업데이트합니다.
 
-         float sensorValue = readUltrasonicSensor(): 초음파 센서의 값을 읽어옵니다.
+         7. float sensorValue = readUltrasonicSensor(): 초음파 센서의 값을 읽어옵니다.
 
-         char sensorString[8]: 센서 값을 문자열로 변환합니다.
+         8. char sensorString[8]: 센서 값을 문자열로 변환합니다.
 
-         dtostrf(sensorValue, 1, 2, sensorString): 센서 값을 1자리 소수점으로 문자열로 변환합니다.
+         9. dtostrf(sensorValue, 1, 2, sensorString): 센서 값을 1자리 소수점으로 문자열로 변환합니다.
 
-         client.publish("user1/esp32/ultra", sensorString): MQTT 토픽에 센서 값을 발행합니다.
+         10. client.publish("user1/esp32/ultra", sensorString): MQTT 토픽에 센서 값을 발행합니다.
 
 
 <strong>⭐학습포인트⭐</strong>
