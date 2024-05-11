@@ -624,7 +624,7 @@ No.4 능동 부저 MQTT Subcriber
 
 📖 같은 브로커를 사용할 예정이므로 점 세 개를 클릭하여 “Add new dashboard”를 선택해 줍니다.
 
-📖 대시보드 이름 입력하고 ‘CREATE’버튼을 클릭해 줍니다.
+📖 대시보드 이름을 입력하고 ‘CREATE’버튼을 클릭해 줍니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/b1f6c036-27bc-4da1-a769-008f2709750a" width="450">
 
