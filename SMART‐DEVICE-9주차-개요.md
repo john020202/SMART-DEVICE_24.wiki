@@ -328,6 +328,206 @@ void loop() {
 
      ➡️ 측정 값의 단위 변환: 센서에서 얻은 측정 값의 단위를 변환하고 이를 활용하여 다양한 응용을 구현합니다.
 
+No.1.5 초음파센서값 Publish
+
+⭐ 초음파 센서 데이터를 발행하는 Publisher를 만들어 보겠습니다
+⭐ 이 코드는 ESP32 보드를 사용하여 WiFi 네트워크에 연결하고 MQTT 브로커에 연결하여 초음파 센서의 값을 읽어 MQTT 토픽에 발행하는 예제입니다.
+ 
+⭐ 준비물 : ESP32, ESP32 확장 실드, 초음파 센서
+
+📖 실습에 앞서 플레이스토어에서 “MQTT”를 검색하고 IoT MQTT Panel을 설치합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/de7205ee-ba44-4b8a-865f-fcd008870ea5" width="300">
+
+<br><br>
+
+📖 설치가 완료되면 앱을 실행하여 mqtt 브로커 연결 설정을 먼저 해야 합니다.
+
+
+📖 SETUP A CONNECTION를 클릭하고 오른쪽 그림을 참고하여,
+
+📖 Connection name에는 "모스키토", Broker web/IP address에는 "test.mosquitto.org", 그리고 Port에는 "1883"포트를 추가 작성해줍니다.
+
+📖 그리고 "Add Dashboard" 영역에 "+"를 클릭하여 "초음파 센서" 대시 보드도 추가합니다.
+
+📖 "Create"버튼을 클릭하고 connection리스트로 넘어갑니다
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2261076a-eec5-4952-beb1-c0a61f150caf" width="500">
+
+<br><br>
+
+📖 "모스키토"를 클릭하여 "초음파 센서" 대시보드로 진입합니다.
+
+📖 "ADD PANNEL"을 눌러 "Text Log" 판넬을 추가해 줍니다
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/fe62d002-b16d-4b92-8278-e56ab1f4af89" width="500">
+
+<br><br>
+
+📖 판넬 이름, 구독할 Topic이름 정보 등을 설정하고 ‘CREATE’버튼을 클릭해 줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a1ed6eaa-1b9b-4971-bcb3-47a240a82f8c" width="250">
+
+<br><br>
+
+``` c++
+#include <WiFi.h>          //Wi-Fi 연결 관련 라이브러리
+#include <PubSubClient.h>  //MQTT 프로토콜을 사용하기 위한 라이브러리
+
+// 다음 변수들을 당신의 SSID와 비밀번호로 대체하세요.
+const char* ssid = "Wifi5.0";          // 사용하는 WiFi 네트워크 이름 (SSID)
+const char* password = "102810281028";  // 사용하는 WiFi 네트워크 비밀번호
+
+const int trigPin = 12;  // 초음파 센서의 트리거 핀
+const int echoPin = 14;  // 초음파 센서의 에코 핀
+
+// MQTT 브로커 IP 주소를 여기에 입력하세요 (예: "192.168.1.144")
+const char* mqtt_server = "test.mosquitto.org";
+const int mqttPort = 1883;
+
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+long lastMsgTime = 0;
+
+void setup() {
+  Serial.begin(115200);
+  setup_wifi();
+  client.setServer(mqtt_server, mqttPort);
+
+  pinMode(echoPin, INPUT);  // 에코 핀을 입력으로 설정
+  // 트리거 핀 초기화
+  pinMode(trigPin, OUTPUT);
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+}
+
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+
+void reconnect() {
+  // 연결이 될 때까지 반복
+  while (!client.connected()) {
+    Serial.print("MQTT 연결 시도 중...");
+    // 랜덤 클라이언트 ID 생성
+    String clientId = "ESP32Client-";
+    clientId += String(random(0xffff), HEX);
+    Serial.print("클라이언트 ID: ");
+    Serial.println(clientId);
+    // 연결 시도
+    if (client.connect(clientId.c_str())) {
+      Serial.println("연결됨");
+    } else {
+      Serial.print("실패, rc=");
+      Serial.print(client.state());
+      Serial.println(" 5초 후 다시 시도");
+      // 5초 대기 후 다시 시도
+      delay(5000);
+    }
+  }
+}
+
+void loop() {
+  if (!client.connected()) {
+    reconnect();
+  }
+  // 클라이언트가 메시지를 처리하고 서버와 연결 유지
+  client.loop();
+
+  long now = millis();
+  if (now - lastMsgTime > 1000) {  //1초 간격
+    lastMsgTime = now;
+    // 초음파 센서 값을 읽어옵니다.
+    float sensorValue = readUltrasonicSensor();
+    char sensorString[8];
+    dtostrf(sensorValue, 1, 2, sensorString);
+    client.publish("user1/esp32/ultra", sensorString);
+  }
+}
+
+float readUltrasonicSensor() {
+  // 트리거 핀을 10 마이크로초 동안 HIGH로 설정하여 초음파를 발사합니다.
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // 에코 핀에서 펄스의 지속 시간을 측정합니다.
+  pinMode(echoPin, INPUT);
+  float duration = pulseIn(echoPin, HIGH);
+
+  // 소리의 속도를 기준으로 거리를 계산합니다.(343m/s로 가정)
+  float distance = duration * 0.0343 / 2.0;
+
+  return distance;
+}
+
+```
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bc4563f9-6040-49d1-9047-e9137df75c05" width="450">
+
+📖 시리얼 모니터에 "연결됨"이 표시되면 Publisher는 메세지 전송을 시작합니다. 
+
+📖 MQTT Dashboard앱을 확인합니다. 초음파센서에 물체를 가까이 대어보며 위젯에서 센서값의 변화를 관찰합니다. 
+
+📖 Broker가 외부에 있으므로 ESP32가 있는 장소 밖에서도 대시보드가 동작합니다.
+
+⭐대시보드 출력화면⭐
+
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/9a72c7da-0035-4c9d-9e92-15be8d18f504
+
+
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+     ➡️ trigPin과 echoPin을 12번 핀과 14번 핀으로 설정합니다. 초음파 센서는 트리거 핀을 통해 초음파를 발사하고, 
+        에코 핀을 통해 초음파가 되돌아오는 시간을 측정합니다.
+
+     ➡️ duration은 초음파의 왕복 시간을 저장하는 변수입니다. 
+         distanceCm은 거리를 센티미터 단위로, distanceInch는 거리를 인치 단위로 저장하는 변수입니다.
+
+     ➡️ loop() 함수에서는 다음과 같은 작업을 반복합니다 ->
+
+         trigPin을 LOW로 설정하여 초음파 송신을 위한 초기화를 합니다.
+
+         2마이크로초 동안 대기한 후, trigPin을 HIGH로 설정하여 초음파를 발사합니다.
+
+         10 마이크로초 동안 초음파를 발사한 후, 다시 trigPin을 LOW로 설정하여 초음파 송신을 종료합니다.
+
+         pulseIn() 함수를 사용하여 에코 핀에서 초음파의 왕복 시간을 측정합니다. 
+
+         이 시간은 초음파가 발사되고 되돌아오는 데 걸린 시간을 나타냅니다.
+
+         왕복 시간을 이용하여 거리를 계산합니다. 음속이 34cm/ms로 가정하고, 왕복 시간을 2로 나누어서 실제 거리를 구합니다.
+
+         거리를 센티미터와 인치로 변환하여 시리얼 모니터에 출력합니다.
+
+         1초의 딜레이를 준 후 작업을 반복합니다.
+
+<strong>⭐학습포인트⭐</strong>
+
+     ➡️ 초음파 센서 동작 이해: 초음파 센서가 어떻게 작동하며, 
+         왜 초음파가 물체에 부딪혀 돌아오면 거리를 측정할 수 있는지에 대한 이해를 얻습니다.
+
+     ➡️ 아날로그-디지털 신호 처리: 센서가 반환하는 디지털 시간 값을 거리로 변환하는 방법을 배우고, 
+         이를 통해 센서로부터 수신된 정보를 해석하는 능력을 키웁니다.
+
+     ➡️ 측정 값의 단위 변환: 센서에서 얻은 측정 값의 단위를 변환하고 이를 활용하여 다양한 응용을 구현합니다.
+
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 No.2 능동 부저 제어 실습
