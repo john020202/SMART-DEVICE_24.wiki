@@ -328,7 +328,9 @@ void loop() {
 
      ➡️ 측정 값의 단위 변환: 센서에서 얻은 측정 값의 단위를 변환하고 이를 활용하여 다양한 응용을 구현합니다.
 
-No.1.5 초음파센서값 Publish
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+No.2 초음파센서값 Publish
 
 ⭐ 초음파 센서 데이터를 발행하는 Publisher를 만들어 보겠습니다
 ⭐ 이 코드는 ESP32 보드를 사용하여 WiFi 네트워크에 연결하고 MQTT 브로커에 연결하여 초음파 센서의 값을 읽어 MQTT 토픽에 발행하는 예제입니다.
@@ -556,7 +558,7 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7043d661-07cd-4714
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-No.2 능동 부저 제어 실습
+No.3 능동 부저 제어 실습
 
 ⭐ 능동 부저는 전기 신호를 가지고 직접 소리를 발생시키는 부저입니다.
 
@@ -609,7 +611,184 @@ https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1867a32a-66a1-4013
      ➡️ 시간 지연 기술: delay() 함수를 사용하여 프로그램의 실행을 지연시키는 방법을 익힙니다. 
                         이를 통해 부저를 특정 시간 동안 켜거나 끄는 타이밍을 제어합니다.
   
-<br><br><br>
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+No.4 능동 부저 MQTT Subcriber
+
+⭐ 준비물 :  ESP32, ESP32 확장 실드, 능동부저
+
+📖 이 코드는 ESP32 보드를 사용하여 Wi-Fi 네트워크에 연결하고, MQTT 프로토콜을 사용하여 메시지를 발행하고 구독합니다. 또한, 부저를 제어하는 코드를 포함합니다.
+
+📖 같은 브로커를 사용할 예정이므로 점 세 개 클릭하여 “Add new dashboard”를 선택해 줍니다.
+
+📖 대시보드 이름 입력하고 ‘CREATE’버튼을 클릭해 줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/b1f6c036-27bc-4da1-a769-008f2709750a" width="450">
+
+<br><br>
+
+📖 화면 아래 쪽에서 ‘부저’ 대시 보드를 클릭해 줍니다.
+
+📖 ‘Add Panel’을 클릭하고 ‘Switch’를 추가하여 줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/c98191e0-1c15-4035-9777-48a5a8d514e2" width="450">
+
+<br><br>
+
+📖 Topic”값을 “user1/esp32/buzzer”로 정하여 줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bce5ca50-7620-41cf-bc2f-14bd9c50406b" width="300">
+
+<br><br>
+
+📖 위젯에서 Toggle on하면 “user1/esp32/buzzer 1” 메시지가 전달되고 부저가 울립니다. 
+
+📖 Toggle off하면 “user1/esp32/buzzer 0” 메시지가 전달되고 부저가 꺼집니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d734179f-e4ac-4139-a041-3dfbe1d18dcb" width="400">
+
+
+``` c++
+#include <WiFi.h>
+#include <PubSubClient.h>
+ 
+// 다음 변수들을 당신의 SSID와 비밀번호로 대체하세요.
+const char* ssid = "Wifi5.0";
+const char* password = "102810281028";
+
+// MQTT 브로커 IP 주소를 여기에 입력하세요 (예: "192.168.1.144")
+const char* mqtt_server = "test.mosquitto.org";
+const int mqttPort = 1883 ;
+const char * mqttTopic = "user1/esp32/buzzer"; // 사용자에 맞게 변경
+const int buzzerPin = 2 ; // 부저에 연결된 GPIO 핀 번호
+ 
+WiFiClient espClient;
+PubSubClient client(espClient);
+
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(ssid);
+
+  WiFi.begin(ssid, password);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+ 
+void setup(){
+    // 시리얼 통신 초기화
+  Serial.begin(115200);
+  // Wi-Fi 연결 설정
+  setup_wifi();
+
+  client.setServer(mqtt_server, mqttPort);
+  client.setCallback(callback);
+ 
+  // 부저 핀을 출력 모드로 설정
+  pinMode(buzzerPin,OUTPUT);
+}
+ 
+void loop(){
+  if(!client.connected()){
+    reconnect();
+  }
+  client.loop();//MQTT 클라이언트를 유지하기 위해 호출
+}
+ 
+void callback(char*topic , byte *payload , unsigned int length){
+  Serial.print("Receivedmessage: ");
+  Serial.print(topic);
+  Serial.print(" ");
+  for(int i = 0 ; i <length;i++){
+    Serial.print((char)payload[i]);
+  }
+  Serial.println();
+ 
+  if(strcmp(topic, mqttTopic)== 0){
+    if(payload[0] == '1'){
+     // 부저를 켜는 코드 작성
+     digitalWrite(buzzerPin, HIGH); 
+    }else if(payload[0] == '0'){
+     // 부저를 끄는 코드 작성
+     digitalWrite(buzzerPin, LOW); 
+    }
+  }
+}
+ 
+void reconnect(){
+  while(!client.connected()){
+    Serial.print("Connectingto MQTT Broker...");
+   String clientId = "ESP32Client-";
+   clientId += String(random(0xffff), HEX);
+    if(client.connect(clientId.c_str())){
+     Serial.println("Connected to MQTT Broker");
+     client.subscribe(mqttTopic);
+    }else {
+     Serial.print("Failed, rc=");
+     Serial.print(client.state());
+     Serial.println("Retrying in 5 seconds...");
+     delay(5000);
+    }
+  }
+}
+```
+
+https://github.com/john020202/SMART-DEVICE_24/assets/91440432/605c3c7e-9ab4-4318-8483-ce4353127f3a
+
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+         1. ESP32 보드가 Wi-Fi 네트워크에 연결됩니다.
+
+         2. ESP32 보드가 MQTT 브로커에 연결됩니다.
+
+         3. ESP32 보드가 구독된 토픽에 구독됩니다.
+
+         4. MQTT 메시지가 수신되면 콜백 함수가 호출됩니다.
+
+         5. 콜백 함수가 페이로드를 확인하고 부저를 켜거나 끕니다.
+
+         6. MQTT 연결이 끊어질 때 재연결 함수가 호출됩니다.
+
+         7. 메인 루프는 MQTT 연결을 유지하고 수신된 메시지를 확인합니다.
+
+
+<strong>⭐MQTT 연결⭐</strong>
+
+     ➡️ Wi-Fi 네트워크에 연결된 후, setup() 함수는 MQTT 연결을 설정합니다.
+
+     ➡️ client.setServer() 함수를 사용하여 MQTT 브로커의 IP 주소와 포트 번호를 설정합니다.
+
+     ➡️ client.setCallback() 함수를 사용하여 콜백 함수를 설정합니다. 콜백 함수는 MQTT 메시지를 수신할 때 호출됩니다. 
+
+<strong>⭐콜백 함수⭐</strong>  
+
+     ➡️ callback() 함수는 MQTT 메시지를 수신할 때 호출됩니다. 이 함수는 세 개의 매개변수를 받습니다. 
+
+     ➡️ topic 매개변수는 수신된 메시지의 토픽 이름입니다. payload 매개변수는 메시지의 페이로드입니다. length 매개변수는 페이로드의 길이입니다.
+
+     ➡️ 콜백 함수가 수신된 토픽이 구독된 토픽과 동일한지 확인합니다. 
+
+     ➡️ 동일하면 페이로드를 확인합니다. 페이로드가 '1'이면 부저를 켜고, 페이로드가 '0'이면 부저를 끕니다.
+
+<strong>⭐학습포인트⭐</strong>
+
+     ➡️ 부저 제어 기술: 부저를 켜고 끄는 방법을 배우고, 부저를 사용하여 원하는 소리를 만드는 방법을 익힙니다.
+
+     ➡️ 디지털 출력 설정: 디지털 핀을 출력으로 설정하는 방법을 배우고, 아두이노에서 부저를 제어하기 위해 어떤 핀을 사용해야 하는지 식별합니다.
+         이를 통해 센서로부터 수신된 정보를 해석하는 능력을 키웁니다.
+
+     ➡️ 시간 지연 기술: delay() 함수를 사용하여 프로그램의 실행을 지연시키는 방법을 익힙니다. 
+                        이를 통해 부저를 특정 시간 동안 켜거나 끄는 타이밍을 제어합니다.
 
 ## 6. 결론
 
