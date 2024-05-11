@@ -355,7 +355,7 @@ No.2 초음파센서값 Publish
 
 📖 그리고 "Add Dashboard" 영역에 "+"를 클릭하여 "초음파 센서" 대시 보드도 추가합니다.
 
-📖 "Create"버튼을 클릭하고 connection리스트로 넘어갑니다
+📖 "Create"버튼을 클릭하고 connection리스트로 넘어갑니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2261076a-eec5-4952-beb1-c0a61f150caf" width="500">
 
@@ -363,7 +363,7 @@ No.2 초음파센서값 Publish
 
 📖 "모스키토"를 클릭하여 "초음파 센서" 대시보드로 진입합니다.
 
-📖 "ADD PANNEL"을 눌러 "Text Log" 판넬을 추가해 줍니다
+📖 "ADD PANNEL"을 눌러 "Text Log" 판넬을 추가해 줍니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/fe62d002-b16d-4b92-8278-e56ab1f4af89" width="500">
 
