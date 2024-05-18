@@ -16,6 +16,8 @@ Firebase는 웹 및 모바일 애플리케이션을 구축하는 데 사용되�
 
 Firebase는 애플리케이션을 빠르게 구축, 배포 및 관리할 수 있도록 다양한 기능과 도구를 제공합니다.
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ab8db392-c3a0-4f55-b5ac-0f44da9a9a03" width="300">
+
 📖 Firebase는 애플리케이션을 구축, 배포 및 관리할 수 있도록 다양한 기능을 제공합니다.
 
 <strong>⭐Firebase 다양한 기능⭐</strong>
