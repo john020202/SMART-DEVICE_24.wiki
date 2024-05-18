@@ -1,190 +1,115 @@
 OVERVIEW
 ========
 * **Firebase 프로젝트 만들기**
+* **Realtime Database 설정**
+* **Firebase 인증 등록**
 * **실습**
 * **결론**
 -------
-## 4. Firebase 프로젝트 만들기
+## 2. Firebase 프로젝트 만들기
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1a47890d-8715-4ce0-9a84-29c644af0e9c" width="500">
 
-1. Firebase 콘솔(https://console.firebase.google.com)에 구글 아이디로 로그인합니다
+1. Firebase 콘솔 https://console.firebase.google.com 에 구글 아이디로 로그인합니다.
+<br><br>
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/de288a34-bd77-4bc2-9db1-845868e99987" width="500">
+
+2. 로그인 첫 화면에서 "프로젝트 만들기"를 선택합니다.
+<br><br>
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/08aa6cc1-31fa-4bf1-a6dd-2538094b9861" width="500">
+
+3. 프로젝트 이름을 입력한 후, 그안내에 따라 계속 진행합니다.
+<br><br><br>
+
+## 3. Realtime Database 설정
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/fc812d74-e695-4849-9369-9e6f2420c25c" width="700">
+
+1. "빌드 >Realtime Database" 섹션으로 이동 후, "데이터베이스 만들기"를 클릭합니다.
+<br><br>
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a48003ff-6ed1-4a02-8d96-b37fd20593d7" width="650">
+
+2. 데이터베이스 서버의 위치를 설정하고 테스트 모드로 사용 설정 해줍니다.
+<br><br>
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1cb0fb00-16aa-4d00-ada5-3a2515ae6356" width="650">
+
+3. 데이터베이스의 URL을 확인하고 복사해 둡니다. 그리고 Database의 읽기, 쓰기 규칙을 설정해 줍니다.
+<br><br><br>
+
+## 4. Firebase 인증 등록
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0fb853dc-0853-41a6-8360-357fb9d2a04b" width="700">
+
+1. Firebase 콘솔의 “빌드 → Authentication” 섹션으로 이동하여 시작하기를 클릭합니다.
+<br><br>
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/be924525-6bb7-4bf3-afd0-31e4961ebb15" width="700">
+
+2. 익명(Anonymous) 방식을 선택하고 사용 설정 On하여 줍니다.
+<br><br>
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5047ffea-ac06-4ec0-a6e0-de071288e6c1" width="700">
+
+⭐“프로젝트 설정”으로 이동합니다. 일단 탭에서 웹 API키를 확인하고 복사해 둡니다.⭐
+
+
+
+
 
 <br><br><br>
 
 ## 5. 실습
 
-No.1 초음파 센서 거리 측정
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/87966df4-b4d7-499e-8db9-e685fb063032" width="400">
 
-⭐ 초음파 센서는 음파 파동을 사용하여 거리를 측정하는 센서입니다.
+📖 실습에 앞서 “Firebase ESP32 Client by Mobizt”를 검색하고 설치합니다.
 
-⭐ 초음파 센서를 ESP32에 연결해 거리를 측정해 보겠습니다 
+⭐ 이 코드는 ESP32 보드에 Firebase Realtime Database (RTDB)를 사용하여 LED 상태를 제어하는 예시입니다. 
 
-⭐ 준비물 : ESP32, ESP32 확장 실드, 초음파 센서
+⭐ 코드는 Wi-Fi 네트워크에 연결하고 Firebase에 인증하여 RTDB에 접근합니다. 그리고 RTDB에서 LED 상태를 읽어와 내장 LED 핀을 제어합니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/86814624-2fc5-4a21-8d1c-09f546e2a463" width="400">
+⭐ #define FIREBASE_HOST ""코드에는 복사해둔 데이터베이스의 URL를,  
 
-``` c++
-const int trigPin = 12;  // 초음파 센서의 트리거 핀
-const int echoPin = 14;  // 초음파 센서의 에코 핀
-
-long duration;          // 음파의 왕복 시간(마이크로초)
-float distanceCm;       // 거리(cm)
-float distanceInch;     // 거리(인치)
-
-void setup() {
-  Serial.begin(115200); // 시리얼 통신 시작 (통신 속도: 115200bps)
-  pinMode(trigPin, OUTPUT);  // 트리거 핀을 출력으로 설정
-  pinMode(echoPin, INPUT);   // 에코 핀을 입력으로 설정
-}
-
-void loop() {
-  digitalWrite(trigPin, LOW);           // 트리거 핀 LOW로 초기화
-  delayMicroseconds(2);                 // 2 마이크로초 대기
-  digitalWrite(trigPin, HIGH);          // 트리거 핀 HIGH로 설정하여 초음파 송신
-  delayMicroseconds(10);                // 10 마이크로초 동안 
-  digitalWrite(trigPin, LOW);           // 초음파 송신 종료
-  
-  duration = pulseIn(echoPin, HIGH);     // 에코 핀에서 초음파의 왕복 시간 측정
-  
-  distanceCm = duration * 0.034/2; // 거리 계산
-  
-  distanceInch = distanceCm * 0.393701; // 인치로 변환
-  
-  Serial.print("Distance: ");
-  Serial.print(distanceCm);              // 거리 (cm)
-  Serial.print("(cm)  ");
-  Serial.print(distanceInch);            // 거리 (인치)
-  Serial.println("(inch)");
-  
-  delay(1000);                           // 1초 대기
-}
-```
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d2a37997-b77b-466e-9cd1-58c658a18097" width="570">
-
-📖 이러한 출력 결과를 통해 사용자는 센서로부터 얻은 거리를 쉽게 확인할 수 있습니다.
-
-<strong>⭐작동원리와 간단한 코드설명⭐</strong>
-
-     ➡️ trigPin과 echoPin을 12번 핀과 14번 핀으로 설정합니다. 초음파 센서는 트리거 핀을 통해 초음파를 발사하고, 
-        에코 핀을 통해 초음파가 되돌아오는 시간을 측정합니다.
-
-     ➡️ duration은 초음파의 왕복 시간을 저장하는 변수입니다. 
-         distanceCm은 거리를 센티미터 단위로, distanceInch는 거리를 인치 단위로 저장하는 변수입니다.
-
-     ➡️ loop() 함수에서는 다음과 같은 작업을 반복합니다 ->
-
-         trigPin을 LOW로 설정하여 초음파 송신을 위한 초기화를 합니다.
-
-         2마이크로초 동안 대기한 후, trigPin을 HIGH로 설정하여 초음파를 발사합니다.
-
-         10 마이크로초 동안 초음파를 발사한 후, 다시 trigPin을 LOW로 설정하여 초음파 송신을 종료합니다.
-
-         pulseIn() 함수를 사용하여 에코 핀에서 초음파의 왕복 시간을 측정합니다. 
-
-         이 시간은 초음파가 발사되고 되돌아오는 데 걸린 시간을 나타냅니다.
-
-         왕복 시간을 이용하여 거리를 계산합니다. 음속이 34cm/ms로 가정하고, 왕복 시간을 2로 나누어서 실제 거리를 구합니다.
-
-         거리를 센티미터와 인치로 변환하여 시리얼 모니터에 출력합니다.
-
-         1초의 딜레이를 준 후 작업을 반복합니다.
-
-<strong>⭐학습포인트⭐</strong>
-
-     ➡️ 초음파 센서 동작 이해: 초음파 센서가 어떻게 작동하며, 
-         왜 초음파가 물체에 부딪혀 돌아오면 거리를 측정할 수 있는지에 대한 이해를 얻습니다.
-
-     ➡️ 아날로그-디지털 신호 처리: 센서가 반환하는 디지털 시간 값을 거리로 변환하는 방법을 배우고, 
-         이를 통해 센서로부터 수신된 정보를 해석하는 능력을 키웁니다.
-
-     ➡️ 측정 값의 단위 변환: 센서에서 얻은 측정 값의 단위를 변환하고 이를 활용하여 다양한 응용을 구현합니다.
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
-
-No.2 초음파센서값 Publish
-
-⭐ 초음파 센서 데이터를 발행하는 Publisher를 만들어 보겠습니다.
-
-⭐ 이 코드는 ESP32 보드를 사용하여 WiFi 네트워크에 연결하고 MQTT 브로커에 연결하여 초음파 센서의 값을 읽어 MQTT 토픽에 발행하는 예제입니다.
- 
-⭐ 준비물 : ESP32, ESP32 확장 실드, 초음파 센서
-
-📖 실습에 앞서 플레이스토어에서 “MQTT”를 검색하고 IoT MQTT Panel을 설치합니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/de7205ee-ba44-4b8a-865f-fcd008870ea5" width="300">
-
-<br><br>
-
-📖 설치가 완료되면 앱을 실행하여 mqtt 브로커 연결 설정을 먼저 해야 합니다.
-
-
-📖 SETUP A CONNECTION를 클릭하고 오른쪽 그림을 참고하여,
-
-📖 Connection name에는 "모스키토", Broker web/IP address에는 "test.mosquitto.org", 그리고 Port에는 "1883"포트를 추가 작성해줍니다.
-
-📖 그리고 "Add Dashboard" 영역에 "+"를 클릭하여 "초음파 센서" 대시 보드도 추가합니다.
-
-📖 "Create"버튼을 클릭하고 connection리스트로 넘어갑니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2261076a-eec5-4952-beb1-c0a61f150caf" width="500">
-
-<br><br>
-
-📖 "모스키토"를 클릭하여 "초음파 센서" 대시보드로 진입합니다.
-
-📖 "ADD PANNEL"을 눌러 "Text Log" 판넬을 추가해 줍니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/fe62d002-b16d-4b92-8278-e56ab1f4af89" width="500">
-
-<br><br>
-
-📖 판넬 이름, 구독할 Topic이름 정보 등을 설정하고 ‘CREATE’버튼을 클릭해 줍니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a1ed6eaa-1b9b-4971-bcb3-47a240a82f8c" width="250">
-
-<br><br>
+⭐ #define FIREBASE_AUTH "" 코드에는 복사해둔 웹 API키를, 아래 아두이노 코드에 작성합니다.
 
 ``` c++
-#include <WiFi.h>          //Wi-Fi 연결 관련 라이브러리
-#include <PubSubClient.h>  //MQTT 프로토콜을 사용하기 위한 라이브러리
+#include <WiFi.h>
+#include <FirebaseESP32.h>
 
-// 다음 변수들을 당신의 SSID와 비밀번호로 대체하세요.
-const char* ssid = "Wifi5.0";          // 사용하는 WiFi 네트워크 이름 (SSID)
-const char* password = "102810281028";  // 사용하는 WiFi 네트워크 비밀번호
+// Provide the token generation process info.
+#include "addons/TokenHelper.h"
+// Provide the RTDB payload printing info and other helper functions.
+#include "addons/RTDBHelper.h"
 
-const int trigPin = 12;  // 초음파 센서의 트리거 핀
-const int echoPin = 14;  // 초음파 센서의 에코 핀
+// Firebase 설정
+#define FIREBASE_HOST "https://esp32-led-7b9a9-default-rtdb.firebaseio.com/"
+#define FIREBASE_AUTH "AIzaSyB_otVJETnFx0TU80oWxUtdkR6OQyZEAys"
+#define WIFI_SSID "Wifi5.0"
+#define WIFI_PASSWORD "102810281028"
 
-// MQTT 브로커 IP 주소를 여기에 입력하세요 (예: "192.168.1.144")
-const char* mqtt_server = "test.mosquitto.org";
-const int mqttPort = 1883;
+// 내장 LED 핀 설정
+#define LED_PIN 2
 
-WiFiClient espClient;
-PubSubClient client(espClient);
+// Firebase 객체 생성
+FirebaseData firebaseData;
 
-long lastMsgTime = 0;
-
-void setup() {
-  Serial.begin(115200);
-  setup_wifi();
-  client.setServer(mqtt_server, mqttPort);
-
-  pinMode(echoPin, INPUT);  // 에코 핀을 입력으로 설정
-  // 트리거 핀 초기화
-  pinMode(trigPin, OUTPUT);
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-}
+FirebaseAuth auth;
+FirebaseConfig config;
+bool signupOK = false;
+unsigned long sendDataPrevMillis = 0;
 
 void setup_wifi() {
   delay(10);
   // Wi-Fi 네트워크에 연결 시작
   Serial.println();
   Serial.print("연결 중인 Wi-Fi: ");
-  Serial.println(ssid);
+  Serial.println(WIFI_SSID);
 
-  WiFi.begin(ssid, password);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
@@ -197,192 +122,541 @@ void setup_wifi() {
   Serial.println(WiFi.localIP());
 }
 
-void reconnect() {
-  // 연결이 될 때까지 반복
-  while (!client.connected()) {
-    Serial.print("MQTT 연결 시도 중...");
-    // 랜덤 클라이언트 ID 생성
-    String clientId = "ESP32Client-";
-    clientId += String(random(0xffff), HEX);
-    Serial.print("클라이언트 ID: ");
-    Serial.println(clientId);
-    // 연결 시도
-    if (client.connect(clientId.c_str())) {
-      Serial.println("연결됨");
-    } else {
-      Serial.print("실패, rc=");
-      Serial.print(client.state());
-      Serial.println(" 5초 후 다시 시도");
-      // 5초 대기 후 다시 시도
-      delay(5000);
+void setup() {
+  // 시리얼 통신 초기화
+  Serial.begin(115200);
+
+  // WiFi 연결
+  setup_wifi();
+
+  // API 키를 할당합니다.(필수)
+  config.api_key = FIREBASE_AUTH;
+
+  // RTDB URL을 할당합니다.(필수)
+  config.database_url = FIREBASE_HOST;
+
+  /* Sign up */
+  if (Firebase.signUp(&config, &auth, "", "")){
+    Serial.println("ok");
+    signupOK = true;
+  }
+  else{
+    Serial.printf("Sign up error: %s\n", config.signer.signupError.message.c_str());
+  }
+
+  // 긴 실행 시간이 필요한 토큰 생성 작업을 위한 콜백 함수를 할당합니다.
+  config.token_status_callback = tokenStatusCallback; 
+
+  Firebase.begin(&config, &auth);
+  Firebase.reconnectWiFi(true);
+
+  // 내장 LED 핀 설정
+  pinMode(LED_PIN, OUTPUT);
+
+  // "/ledState" 경로를 0으로 초기화
+  if (Firebase.ready() && signupOK)
+  {
+    if (Firebase.RTDB.setInt(&firebaseData, "/ledState", 0)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + firebaseData.dataPath());
+      Serial.println("TYPE: " + firebaseData.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + firebaseData.errorReason());
     }
   }
 }
 
 void loop() {
-  if (!client.connected()) {
-    reconnect();
-  }
-  // 클라이언트가 메시지를 처리하고 서버와 연결 유지
-  client.loop();
+  // Firebase.ready() 함수는 인증 작업을 처리하기 위해 반복적으로 호출되어야 합니다.
+  if (Firebase.ready() && signupOK && \
+  (millis() - sendDataPrevMillis > 2000 || sendDataPrevMillis == 0))
+  {
+    sendDataPrevMillis = millis();
 
-  long now = millis();
-  if (now - lastMsgTime > 1000) {  //1초 간격
-    lastMsgTime = now;
-    // 초음파 센서 값을 읽어옵니다.
-    float sensorValue = readUltrasonicSensor();
-    char sensorString[8];
-    dtostrf(sensorValue, 1, 2, sensorString);
-    client.publish("user1/esp32/ultra", sensorString);
+    // Firebase에서 LED 상태 가져오기
+    int ledState = 0;
+    if (Firebase.RTDB.getInt(&firebaseData, "/ledState")) {
+      if (firebaseData.dataType() == "int") {
+        ledState = firebaseData.intData();
+        Serial.println(ledState);
+        if (ledState == 1) {
+          digitalWrite(LED_PIN, HIGH);
+        } else {
+          digitalWrite(LED_PIN, LOW);
+        }
+      }
+    }
+    else {
+      Serial.println(firebaseData.errorReason());
+    }
   }
 }
-
-float readUltrasonicSensor() {
-  // 트리거 핀을 10 마이크로초 동안 HIGH로 설정하여 초음파를 발사합니다.
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-
-  // 에코 핀에서 펄스의 지속 시간을 측정합니다.
-  pinMode(echoPin, INPUT);
-  float duration = pulseIn(echoPin, HIGH);
-
-  // 소리의 속도를 기준으로 거리를 계산합니다.(343m/s로 가정)
-  float distance = duration * 0.0343 / 2.0;
-
-  return distance;
-}
-
 ```
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bc4563f9-6040-49d1-9047-e9137df75c05" width="450">
+<br><br>
 
-📖 시리얼 모니터에 "연결됨"이 표시되면 Publisher는 메세지 전송을 시작합니다. 
+⭐실행 결과⭐
 
-📖 MQTT Dashboard앱을 확인합니다. 초음파센서에 물체를 가까이 대어보며 위젯에서 센서값의 변화를 관찰합니다. 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5c2f4f6b-07a1-4a09-b79b-aa4bb2323c16" width="700">
 
-📖 Broker가 외부에 있으므로 ESP32가 있는 장소 밖에서도 대시보드가 동작합니다.
-
-⭐대시보드 출력화면⭐
-
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7043d661-07cd-4714-84cb-cef91b9841d3
-
+📖 Firebase의 ledState값에 따라 ESP32의 내장 LED가 켜지거나 꺼짐을 확인할 수 있습니다.
 
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-     ➡️ trigPin과 echoPin: 초음파 센서의 트리거 핀과 에코 핀의 핀 번호입니다.
+     ➡️ 이 코드는 Wi-Fi 및 Firebase 관련 라이브러리를 포함합니다.
 
-     ➡️ mqtt_server와 mqttPort: MQTT 브로커의 IP 주소와 포트 번호입니다.
+     ➡️ Firebase 호스트 URL, API 키, Wi-Fi SSID, Wi-Fi 비밀번호를 정의합니다. 내장 LED 핀은 2번 핀으로 설정됩니다.
 
-     ➡️ client.setServer(mqtt_server, mqttPort): MQTT 브로커의 IP 주소와 포트 번호를 설정합니다.
+     ➡️ 그리고 Firebase에 인증하고 RTDB URL을 할당합니다. 회원 가입을 시도하고 성공하면 signupOK 변수를 true로 설정합니다.
 
+     ➡️ 토큰 생성 작업을 위한 콜백 함수를 할당하고 Firebase를 초기화합니다.
 
-<strong>⭐Reconnect 함수⭐</strong>
+     ➡️ Wi-Fi 재연결을 활성화하고 내장 LED 핀을 출력으로 설정합니다. 그리고 "/ledState" 경로에 0 값을 초기화합니다.
 
-          1. reconnect() 함수는 MQTT 연결이 끊어졌을 때 호출됩니다. 이 함수에서는 MQTT 브로커에 다시 연결을 시도합니다.
+     ➡️ 마지막으로 루프에서 Firebase가 준비된 경우 LED 상태를 읽어와 내장 LED 핀을 제어합니다. 
 
-          2. while (!client.connected()): MQTT 연결이 될 때까지 기다립니다.
-
-          3. Serial.print("MQTT connection attempt..."): 시리얼 모니터에 메시지를 출력합니다.
-
-          4. String clientId = "ESP32Client-": 랜덤 클라이언트 ID를 생성합니다.
-
-          5. clientId += String(random(0xffff), HEX): 랜덤 16진수 값을 클라이언트 ID에 추가합니다.
-
-          6. Serial.print("Client ID: "): 시리얼 모니터에 클라이언트 ID를 출력합니다.
-
-          7. if (client.connect(clientId.c_str())): MQTT 브로커에 연결을 시도합니다.
-
-          8. Serial.println("Connected"): MQTT 연결이 되었음을 출력합니다.
-
-          9. else: 연결이 실패할 경우 5초 후에 다시 시도합니다.
-
-<strong>⭐Loop 함수⭐</strong>
-
-         1. if (!client.connected()): MQTT 연결이 끊어졌을 때 다시 연결을 시도합니다.
-
-         2. reconnect(): reconnect() 함수를 호출하여 MQTT 브로커에 다시 연결을 시도합니다.
-
-         3. client.loop(): MQTT 메시지를 처리합니다.
-
-         4. long now = millis(): 현재 시간을 밀리초 단위로 가져옵니다.
-
-         5. if (now - lastMsgTime > 1000): 1초가 경과했을 때 초음파 센서의 값을 읽어 MQTT 토픽에 발행합니다.
-
-         6. lastMsgTime = now: 마지막 메시지 시간을 업데이트합니다.
-
-         7. float sensorValue = readUltrasonicSensor(): 초음파 센서의 값을 읽어옵니다.
-
-         8. char sensorString[8]: 센서 값을 문자열로 변환합니다.
-
-         9. dtostrf(sensorValue, 1, 2, sensorString): 센서 값을 1자리 소수점으로 문자열로 변환합니다.
-
-         10. client.publish("user1/esp32/ultra", sensorString): MQTT 토픽에 센서 값을 발행합니다.
-
+     ➡️ LED 상태에 따라 내장 LED 핀을 HIGH 또는 LOW로 설정합니다.
 
 <strong>⭐학습포인트⭐</strong>
 
-     ➡️ PubSubClient.h 라이브러리를 사용하여 MQTT 프로토콜을 구현합니다.
+     ➡️ Firebase 호스트 URL, API 키, Wi-Fi SSID, Wi-Fi 비밀번호를 정의하는 방법.
 
-     ➡️ client 객체를 생성하여 MQTT 브로커에 연결합니다.
+     ➡️ Firebase에 인증하고 RTDB URL을 할당하는 방법.
 
-     ➡️ reconnect() 함수에서는 MQTT 브로커에 연결을 시도하고, 연결이 성공하면 클라이언트 ID를 출력합니다.
+     ➡️ 토큰 생성 작업을 위한 콜백 함수를 할당하는 방법.
 
-     ➡️ MQTT 프로토콜을 사용하여 메시지를 발행하고 구독하는 방법을 알게됩니다.
+     ➡️ "/ledState" 경로에 0 값을 초기화하는 방법.
+ 
+     ➡️ RTDB에서 LED 상태를 읽어와 내장 LED 핀을 제어하는 방법.
+
+     ➡️ Firebase가 준비된 경우 LED 상태를 읽어와 내장 LED 핀을 제어하는 방법.
+
+     ➡️ 최종적으로 Firebase Realtime Database (RTDB)를 사용하여 LED 상태를 제어하는 방법.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-No.3 능동 부저 제어 실습
+No.2 빛 감지 센서값 읽기
 
-⭐ 능동 부저는 전기 신호를 가지고 직접 소리를 발생시키는 부저입니다.
+⭐ 빛 감지 센서 값을 일정 시간 간격으로 읽어 오는 프로젝트를 해봅시다.
 
-⭐ ESP로 부저를 켜고 끄는 간단한 예제를 실행해 보겠습니다.
+⭐ 준비물 : ESP32, ESP32 확장 실드, 빛 감지 센서
 
-⭐ 준비물 :  ESP32, ESP32 확장 실드, 능동부저
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4578991e-e4b8-4099-812e-2d2fa7e4c850" width="300">
 
 ``` c++
-const int buzzerPin = 2; //led 핀 번호 설절
- 
-void setup (){
-  pinMode (buzzerPin,OUTPUT );//buzzerPin 을 출력으로 설정
-}
- 
-void loop (){
-  digitalWrite (buzzerPin, HIGH ); //buzzerPin 에 HIGH 값 쓰기
-  delay (500 ); // 0.5 초 기다리기
-  digitalWrite (buzzerPin, LOW ); //buzzerPin 에 LOW 값 쓰기
-  delay (1000 ); // 1 초 기다리기
-}
-```
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1867a32a-66a1-4013-989a-03ca6c8580be
+int sensorPin = 34;
+int value = 0;
 
-📖 이러한 과정을 반복함으로써 부저가 0.5초 간격으로 울리고, 1초 간격으로 쉬는 패턴을 만듭니다. 이렇게 하면 부저를 사용하여 간단한 소리 패턴을 생성할 수 있습니다.
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  value = analogRead(sensorPin);
+
+  Serial.println(value);
+
+  delay(500);
+}
+
+```
+<br><br>
+
+⭐실행 결과⭐
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0cf93733-8961-4c4f-8ae0-5ebdb868c0ad" width="450">
+
+📖 이 코드는 34번 핀에 연결된 아날로그 센서의 값을 읽어 시리얼 모니터에 출력합니다.  
+
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+      1.시리얼 통신을 초기화합니다.
+      2.아날로그 센서의 값을 읽어 value 변수에 저장합니다.
+      3.센서의 값을 시리얼 모니터에 출력합니다.
+      4.500ms 동안 기다립니다.
+      5.2-4단계를 무한 반복합니다.
+
+     ➡️ int sensorPin = 34; : 아날로그 센서가 연결된 핀 번호를 정의합니다.
+
+     ➡️ int value = 0; : 센서의 값을 저장할 변수를 정의합니다.
+
+     ➡️ void loop() {... } : 무한 루프 함수입니다. 이 함수 안에서 센서의 값을 읽어 출력합니다.
+
+     ➡️ value = analogRead(sensorPin); : 아날로그 센서의 값을 읽어 value 변수에 저장합니다.
+
+     ➡️ delay(500); : 500ms 동안 기다립니다. 이 지연 시간 동안 센서의 값을 읽을 수 있습니다.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+No.3 빛 센서값 데이터 로깅
+
+⭐ ESP32의 타임스탬프를 사용하여 Firebase 실시간 데이터베이스에 데이터 로깅하는 법을 알아보겠습니다.
+
+⭐ 준비물 : ESP32, ESP32 확장 실드, 빛 감지 센서
+
+``` c++
+#include <WiFi.h>
+#include <FirebaseESP32.h>
+
+// 토큰 생성 프로세스 정보 제공
+#include "addons/TokenHelper.h"
+// RTDB 페이로드 출력 정보 및 기타 도움 함수 제공
+#include "addons/RTDBHelper.h"
+
+// Firebase 설정
+#define FIREBASE_HOST "https://esp32-light-sensor-1d4ac-default-rtdb.firebaseio.com/"
+#define FIREBASE_AUTH "AIzaSyBdCib1Kf28yUcY481joIVVpnY1kdxUSf4"
+#define WIFI_SSID "Wifi5.0"
+#define WIFI_PASSWORD "102810281028"
+
+
+// Firebase 객체 정의
+FirebaseData fbdo;
+FirebaseAuth auth;
+FirebaseConfig config;
+bool signupOK = false;
+
+// 데이터베이스 주 경로
+String databasePath = "/room1";
+String sensorPath = "/lightsensor";
+String timePath = "/timestamp";
+
+/// 부모 노드 (현재 시간 정보로 매 루프마다 업데이트)
+String parentPath;
+
+int timestamp;
+FirebaseJson json;
+
+const char* ntpServer = "pool.ntp.org";
+
+// 빛 센서 핀
+int sensorPin = 34;
+
+// 타이머 변수 (새로운 측정 값을 20초마다 전송)
+unsigned long sendDataPrevMillis = 0;
+unsigned long timerDelay = 60000;  //1 minutes
+
+// WiFi 초기화
+void setup_wifi() {
+  delay(10);
+  // Wi-Fi 네트워크에 연결 시작
+  Serial.println();
+  Serial.print("연결 중인 Wi-Fi: ");
+  Serial.println(WIFI_SSID);
+
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("");
+  Serial.println("Wi-Fi 연결됨");
+  Serial.println("IP 주소: ");
+  Serial.println(WiFi.localIP());
+}
+// 현재 epoch 시간을 가져오는 함수
+unsigned long getTime() {
+  time_t now;
+  struct tm timeinfo;
+  if (!getLocalTime(&timeinfo)) {
+    //Serial.println("Failed to obtain time");
+    return (0);
+  }
+  time(&now);
+  return now;
+}
+
+void setup() {
+  Serial.begin(115200);
+
+  // WiFi 연결
+  setup_wifi();
+  configTime(0, 0, ntpServer);
+
+  // API 키 할당 (필수)
+  config.api_key = FIREBASE_AUTH;
+
+  // RTDB URL 할당 (필수)
+  config.database_url = FIREBASE_HOST;
+
+  Firebase.reconnectWiFi(true);
+  fbdo.setResponseSize(4096);
+
+  /* 회원 가입 */
+  if (Firebase.signUp(&config, &auth, "", "")) {
+    Serial.println("ok");
+    signupOK = true;
+  } else {
+    Serial.printf("%s\n", config.signer.signupError.message.c_str());
+  }
+
+  // 장기 실행 토큰 생성 작업에 대한 콜백 함수 할당
+  config.token_status_callback = tokenStatusCallback;
+
+  // 토큰 생성 최대 재시도 횟수 할당
+  config.max_token_generation_retry = 5;
+
+  // Firebase 인증 및 설정과 함께 라이브러리 초기화
+  Firebase.begin(&config, &auth);
+}
+
+void loop() {
+
+  // Send new readings to database
+  if (Firebase.ready() && signupOK
+      && (millis() - sendDataPrevMillis > timerDelay
+          || sendDataPrevMillis == 0)) {
+    sendDataPrevMillis = millis();
+
+    // 현재 타임스탬프 가져오기
+    timestamp = getTime();
+    Serial.print("time: ");
+    Serial.println(timestamp);
+
+    parentPath = databasePath + "/" + String(timestamp);
+
+    json.set(sensorPath.c_str(), String(analogRead(sensorPin)));
+    json.set(timePath, String(timestamp));
+    Serial.println("Set json... ");
+    if (Firebase.setJSON(fbdo, parentPath.c_str(), json))
+      Serial.println("ok");
+    else
+      Serial.println(fbdo.errorReason());
+  }
+}
+
+```
+<br><br>
+
+⭐실행 결과⭐
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/4384ea1e-c879-441f-a7b1-85aacb617562" width="500">
+
+📖 이 코드는 Firebase Realtime Database와 Arduino ESP32 보드를 사용하여 실시간으로 센서 데이터를 전송하는 시스템을 구현합니다.
 
 
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-     ➡️ buzzerPin는 부저가 연결된 핀 번호를 설정합니다. 이 경우에는 2번 핀을 사용합니다.
+     ➡️ 먼저 WiFi와 Firebase 설정을 합니다. WiFi SSID와 비밀번호, Firebase 호스트와 인증 정보를 정의합니다.
 
-     ➡️ setup() 함수에서는 buzzerPin을 출력 핀으로 설정합니다. 이렇게 함으로써 아두이노에게 해당 핀을 통해 출력을 보낼 것임을 알립니다.
+     ➡️ getTime() 함수에서는 현재의 epoch 시간을 가져옵니다. 이 함수는 NTP 서버를 사용하여 현재 시간을 가져옵니다.
 
-     ➡️ loop() 함수는 계속 반복됩니다.
+     ➡️ Firebase API 키와 RTDB URL을 할당하고, 회원 가입을 시도합니다.
 
-        digitalWrite(buzzerPin, HIGH);: 이 코드는 buzzerPin에 HIGH 값을 출력하여 부저를 켭니다. 부저는 전원을 받아 소리를 내게 됩니다.
+     ➡️ Firebase가 준비되고, 회원 가입이 성공하면, 1분마다 센서 데이터를 전송합니다.
 
-        delay(500);: 이 코드는 0.5초 동안 실행을 지연시킵니다. 이 시간 동안 부저는 켜진 상태로 유지됩니다.
-
-        digitalWrite(buzzerPin, LOW);: 이 코드는 buzzerPin에 LOW 값을 출력하여 부저를 끕니다. 부저는 전원이 차단되므로 소리를 내지 않습니다.
-
-        delay(1000);: 이 코드는 1초 동안 실행을 지연시킵니다. 이 시간 동안 부저는 꺼진 상태로 유지됩니다.
+     ➡️ 센서 데이터를 읽어와 JSON 형식으로 변환하고, Firebase Realtime Database에 전송합니다.
 
 <strong>⭐학습포인트⭐</strong>
 
-     ➡️ 부저 제어 기술: 부저를 켜고 끄는 방법을 배우고, 부저를 사용하여 원하는 소리를 만드는 방법을 익힙니다.
+     ➡️ Arduino ESP32 보드의 클록을 NTP (Network Time Protocol) 서버와 동기화하는 방법.
 
-     ➡️ 디지털 출력 설정: 디지털 핀을 출력으로 설정하는 방법을 배우고, 아두이노에서 부저를 제어하기 위해 어떤 핀을 사용해야 하는지 식별합니다.
-                         이를 통해 센서로부터 수신된 정보를 해석하는 능력을 키웁니다.
+     ➡️ configTime() 함수를 사용하여 NTP 서버 설정 및 클록 동기화를 이해.
+                         
+     ➡️ getTime() 함수를 구현하여 NTP 동기화를 사용하여 현재 에포크 시간을 가져오는 방법.
 
-     ➡️ 시간 지연 기술: delay() 함수를 사용하여 프로그램의 실행을 지연시키는 방법을 익힙니다. 
-                        이를 통해 부저를 특정 시간 동안 켜거나 끄는 타이밍을 제어합니다.
+     ➡️ FirebaseJson 클래스를 사용하여 센서 데이터를 JSON 형식으로 변환하는 방법을 이해.
+
+     ➡️ loop() 함수를 구현하여 일정한 간격으로 센서 데이터를 Firebase Realtime Database에 전송했습니다.
+
+     ➡️ databasePath 변수를 사용하여 Realtime Database의 부모 노드를 생성하는 방법을 이해.
+
+     ➡️ parentPath 및 json 변수를 사용하여 Realtime Database에 데이터를 저장하는 방법을 구현.
+
+     ➡️ fbdo.errorReason() 함수를 사용하여 에러를 처리하는 방법을 배웠습니다.
+
+     ➡️ Firebase.ready() 및 signupOK 변수를 사용하여 Firebase 작업 중 에러를 확인하는 방법을 이해했습니다.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Firebase의 데이터 활용
+
+📖 EPS32에 시간대별로 저장된 빛 센서의 변화량을 실시간으로 표시해 주는 앱을 만들어 보겠습니다.
+
+<br><br>
+
+1. “ESP32-LIGHT-SENSOR” 프로젝트를 클릭합니다.
+
+2. 웹 앱 아이콘을 선택하여 앱 설정으로 진입합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/751f048c-5a82-4a3c-b04e-7101c0c3241b" width="700">
+
+<br><br>
+
+3. 앱 이름을 정해 주고 “Register” 버튼을 클릭해 줍니다.
+
+4. “Use a <script>tag”를 선택해 줍니다. 아래에 나타나는 script는 copy해 둡니다. 나중에 html 파일 작성 시에 사용합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2505d9d1-c4dd-4ab5-b028-85b8e7131742" width="700">
+
+⭐복사해둔 코드를 아래에 index.html 파일 내 코드에 올바르게 수정해줍니다.⭐
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>ESP 데이터 기록 Firebase 앱</title>
+    <style>
+        #chart_div {
+            width: 1200px;
+            height: 500px;
+        }
+
+        #gauge_div {
+            height: 300px;
+        }
+
+        div {
+            display: table;
+            margin-right: auto;
+            margin-left: auto;
+        }
+    </style>
+    <!-- Firebase SDK 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+
+    <!-- 필요한 Firebase 기능만 포함 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    // 웹 앱의 Firebase 구성
+    const firebaseConfig = {
+        apiKey: "AIzaSyBdCib1Kf28yUcY481joIVVpnY1kdxUSf4",
+        authDomain: "esp32-light-sensor-1d4ac.firebaseapp.com",
+        databaseURL: "https://esp32-light-sensor-1d4ac-default-rtdb.firebaseio.com",
+        projectId: "esp32-light-sensor-1d4ac",
+        storageBucket: "esp32-light-sensor-1d4ac.appspot.com",
+        messagingSenderId: "379814279957",
+        appId: "1:379814279957:web:5fda92ec607e9e063f871c"
+    };
+
+    // Firebase 초기화
+    firebase.initializeApp(firebaseConfig);
+
+    // 인증과 데이터베이스 참조 생성
+    // const auth = firebase.auth();
+    // const db = firebase.database();
+    const app = initializeApp(firebaseConfig);
+    </script>
+</head>
+<body>
+    <!-- 차트를 위한 컨테이너 -->
+    <div>
+        <div id="chart_div"></div>
+    </div>
+    <div>
+        <div id="gauge_div"></div>
+    </div>
+    <script type="text/javascript"
+            src="https://www.gstatic.com/charts/loader.js"></script>
+    <script>
+        // 현재 차트 패키지 로드
+        google.charts.load('current', {
+        packages: ['corechart', 'line', 'gauge'],
+        });
+		    // API가 로드되었을 때 콜백 함수 설정
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+    // 기본 값으로 데이터 객체 생성
+    let data = google.visualization.arrayToDataTable([
+    ['Time', 'Light Sensor'],
+    ["00:00", 0],
+    ]);
+
+    let gauge_data = google.visualization.arrayToDataTable([
+    ['Light Sensor'],
+    [0],
+    ]);
+
+    // 제목, 색상 등이 포함된 옵션 객체 생성
+    let options = {
+    max: 2048, //4096,
+    hAxis: {
+    //textPosition: 'none',
+    },
+    vAxis: {
+
+    },
+    };
+
+    // 차트 그리기
+    let chart = new google.visualization.LineChart(
+    document.getElementById('chart_div')
+    );
+    chart.draw(data, options);
+
+    let gauge_chart = new google.visualization.Gauge(
+        document.getElementById('gauge_div')
+    );
+    gauge_chart.draw(gauge_data, options);
+
+    // 데이터베이스 경로
+    var dbPath = 'room1';
+
+    // 데이터베이스 참조
+    var dbRef = firebase.database().ref(dbPath);
+
+    // 표시할 최대 데이터 행 수
+    let maxDatas = 50;
+
+    // 최신 측정값 가져와서 차트에 표시 (표시되는 측정값 수는 chartRange 값에 해당)
+    dbRef.orderByKey().limitToLast(maxDatas).on('child_added', snapshot =>{
+    var jsonData = snapshot.toJSON(); // 예: {lightsensor: 2502, timestamp:1641317355}
+
+    // 값 저장
+    var lightsensor = Number(jsonData.lightsensor);
+    var timestamp = epochToDateTime(jsonData.timestamp);
+
+    // 차트에 값 표시
+    if (data.getNumberOfRows() > maxDatas) {
+    data.removeRows(0, data.getNumberOfRows() - maxDatas);
+    }
+    data.addRow([timestamp, lightsensor]);
+    chart.draw(data, options);
+
+    gauge_data.setValue(0, 0, lightsensor);
+    gauge_chart.draw(gauge_data, options);
+    });
+    }
+    // 에포크 Time을 JavaScript Date 객체로 변환
+    function epochToJsDate(epochTime){
+    return new Date(epochTime*1000);
+    }
+
+    // Time을 사람이 읽을 수 있는 형식 (HH:MM)으로 변환
+    function epochToDateTime(epochTime) {
+    var epochDate = new Date(epochToJsDate(epochTime));
+    var dateTime =
+    ("00" + epochDate.getHours()).slice(-2) +
+    ":" +
+    ("00" + epochDate.getMinutes()).slice(-2);
+    return dateTime;
+    }
+    </script>
+</body>
+</html>
+```
+<br><br>
+
+⭐실행 결과⭐
+
+📖 chrome 등 브라우저 창에서 열어 줍니다.
+
+📖 ESP32에서 보내서 Firebase에 저장되는 데이터들이 실시간으로 그래프로 그려지는 것을 관찰할 수 있습니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/65e4b05b-d6d1-4528-954e-afba0e758129" width="600">
+
+
   
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
