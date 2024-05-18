@@ -660,181 +660,68 @@ void loop() {
   
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-No.4 능동 부저 MQTT Subcriber
+No.4 Firebase 웹 앱 호스팅
 
-⭐ 준비물 :  ESP32, ESP32 확장 실드, 능동부저
-
-📖 이 코드는 ESP32 보드를 사용하여 Wi-Fi 네트워크에 연결하고, MQTT 프로토콜을 사용하여 메시지를 발행하고 구독합니다. 또한, 부저를 제어하는 코드를 포함합니다.
-
-📖 같은 브로커를 사용할 예정이므로 점 세 개를 클릭하여 “Add new dashboard”를 선택해 줍니다.
-
-📖 대시보드 이름을 입력하고 ‘CREATE’버튼을 클릭해 줍니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/b1f6c036-27bc-4da1-a769-008f2709750a" width="450">
+📖 Firebase 웹 앱을 어디서나 접속하여 조회할 수 있도록 웹사이트 호스팅을 해보겠습니다.
 
 <br><br>
 
-📖 화면 아래 쪽에서 ‘부저’ 대시 보드를 클릭해 줍니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d64be4a8-8200-4351-99f5-545b2ba7764c" width="500">
 
-📖 ‘Add Panel’을 클릭하고 ‘Switch’를 추가하여 줍니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/c98191e0-1c15-4035-9777-48a5a8d514e2" width="450">
+1. https://firebase.google.com/docs/cli?hl=ko에서 cli 실행 파일을 다운로드 받습니다. C: 드라이브의 영문 폴더에 다운로드 받습니다.        
 
 <br><br>
 
-📖 Topic”값을 “user1/esp32/buzzer”로 정하여 줍니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bce5ca50-7620-41cf-bc2f-14bd9c50406b" width="300">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7cbfd818-ae53-4405-9e29-38e63a326601" width="500">
+               
+2. firebase-tools-instant-win.exe를 더블 클릭하여 실행 해 줍니다.
 
 <br><br>
 
-📖 위젯에서 Toggle on하면 “user1/esp32/buzzer 1” 메시지가 전달되고 부저가 울립니다. 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7922ac30-2e0c-437b-acfc-d9d3a40aa1e2" width="500">
 
-📖 Toggle off하면 “user1/esp32/buzzer 0” 메시지가 전달되고 부저가 꺼집니다.
+3. 실행하면 Firebase 로그인 메시지가 발생하고 인터넷 브라우저 창이 열립니다. 
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/d734179f-e4ac-4139-a041-3dfbe1d18dcb" width="400">
+4. 로그인을 실행할 수 있게 됩니다. 로그인이 완료되면, Firebase 프롬프트를 사용할 수 있게 됩니다.
 
+<br><br>
 
-``` c++
-#include <WiFi.h>
-#include <PubSubClient.h>
- 
-// 다음 변수들을 당신의 SSID와 비밀번호로 대체하세요.
-const char* ssid = "Wifi5.0";
-const char* password = "102810281028";
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/81e5da1f-c9bf-4efd-8d1e-a5e6b688697d" width="500">
 
-// MQTT 브로커 IP 주소를 여기에 입력하세요 (예: "192.168.1.144")
-const char* mqtt_server = "test.mosquitto.org";
-const int mqttPort = 1883 ;
-const char * mqttTopic = "user1/esp32/buzzer"; // 사용자에 맞게 변경
-const int buzzerPin = 2 ; // 부저에 연결된 GPIO 핀 번호
- 
-WiFiClient espClient;
-PubSubClient client(espClient);
+5. 위에 그림처럼 실행을 해줍니다.
 
-void setup_wifi() {
-  delay(10);
-  // Wi-Fi 네트워크에 연결 시작
-  Serial.println();
-  Serial.print("연결 중인 Wi-Fi: ");
-  Serial.println(ssid);
+<br><br>
 
-  WiFi.begin(ssid, password);
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e854f4a9-9780-4a21-b63b-9c50f3e3cc8a" width="600">
 
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
+6. 다음 명령어를 실행하여 프로젝트 및 hosting 설정을 진행합니다
 
-  Serial.println("");
-  Serial.println("Wi-Fi 연결됨");
-  Serial.println("IP 주소: ");
-  Serial.println(WiFi.localIP());
-}
- 
-void setup(){
-    // 시리얼 통신 초기화
-  Serial.begin(115200);
-  // Wi-Fi 연결 설정
-  setup_wifi();
+<br><br>
 
-  client.setServer(mqtt_server, mqttPort);
-  client.setCallback(callback);
- 
-  // 부저 핀을 출력 모드로 설정
-  pinMode(buzzerPin,OUTPUT);
-}
- 
-void loop(){
-  if(!client.connected()){
-    reconnect();
-  }
-  client.loop();//MQTT 클라이언트를 유지하기 위해 호출
-}
- 
-void callback(char*topic , byte *payload , unsigned int length){
-  Serial.print("Receivedmessage: ");
-  Serial.print(topic);
-  Serial.print(" ");
-  for(int i = 0 ; i <length;i++){
-    Serial.print((char)payload[i]);
-  }
-  Serial.println();
- 
-  if(strcmp(topic, mqttTopic)== 0){
-    if(payload[0] == '1'){
-     // 부저를 켜는 코드 작성
-     digitalWrite(buzzerPin, HIGH); 
-    }else if(payload[0] == '0'){
-     // 부저를 끄는 코드 작성
-     digitalWrite(buzzerPin, LOW); 
-    }
-  }
-}
- 
-void reconnect(){
-  while(!client.connected()){
-    Serial.print("Connectingto MQTT Broker...");
-   String clientId = "ESP32Client-";
-   clientId += String(random(0xffff), HEX);
-    if(client.connect(clientId.c_str())){
-     Serial.println("Connected to MQTT Broker");
-     client.subscribe(mqttTopic);
-    }else {
-     Serial.print("Failed, rc=");
-     Serial.print(client.state());
-     Serial.println("Retrying in 5 seconds...");
-     delay(5000);
-    }
-  }
-}
-```
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7e5c7d39-7613-49f8-a0fa-eccbc861756b" width="600">
 
-https://github.com/john020202/SMART-DEVICE_24/assets/91440432/605c3c7e-9ab4-4318-8483-ce4353127f3a
+7. Use an existing project”를 선택합니다.
+8. 화살표 키로 “ESP32-LIGHT-SENSOR”를 선택 후 엔터를 칩니다.
+9. 호스팅 설정은 기본값을 사용할 예정이므로 다음 질문에 모두 엔터를 쳐 종료합니다.
 
-<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+<br><br>
 
-         1. ESP32 보드가 Wi-Fi 네트워크에 연결됩니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e179e931-4e49-4382-8d6c-bb36a579e57c" width="600">
 
-         2. ESP32 보드가 MQTT 브로커에 연결됩니다.
+10.작성한 index.html을 d:\project\public 폴더로 복사합니다.
 
-         3. ESP32 보드가 구독된 토픽에 구독됩니다.
+<br><br>
 
-         4. MQTT 메시지가 수신되면 콜백 함수가 호출됩니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bca89543-9ff7-4719-aa89-01973aae6cdf" width="600">
 
-         5. 콜백 함수가 페이로드를 확인하고 부저를 켜거나 끕니다.
+11. 다음 명령어를 사용하여 웹 앱 호스팅을 시작합니다.
 
-         6. MQTT 연결이 끊어질 때 재연결 함수가 호출됩니다.
+<br><br>
 
-         7. 메인 루프는 MQTT 연결을 유지하고 수신된 메시지를 확인합니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/1bc636c7-c568-4672-b97e-2b5fb08c49d4" width="700">
 
+12. CLI화면에 표시된 Hosting URL을 브라우저에 입력해 주면 세계 어디서나 ESP32에서 보내는 빛 센서 값을 모니터링할 수 있습니다.
 
-<strong>⭐MQTT 연결⭐</strong>
-
-     ➡️ Wi-Fi 네트워크에 연결된 후, setup() 함수는 MQTT 연결을 설정합니다.
-
-     ➡️ client.setServer() 함수를 사용하여 MQTT 브로커의 IP 주소와 포트 번호를 설정합니다.
-
-     ➡️ client.setCallback() 함수를 사용하여 콜백 함수를 설정합니다. 콜백 함수는 MQTT 메시지를 수신할 때 호출됩니다. 
-
-<strong>⭐콜백 함수⭐</strong>  
-
-     ➡️ callback() 함수는 MQTT 메시지를 수신할 때 호출됩니다. 이 함수는 세 개의 매개변수를 받습니다. 
-
-     ➡️ topic 매개변수는 수신된 메시지의 토픽 이름입니다. payload 매개변수는 메시지의 페이로드입니다. length 매개변수는 페이로드의 길이입니다.
-
-     ➡️ 콜백 함수가 수신된 토픽이 구독된 토픽과 동일한지 확인합니다. 
-
-     ➡️ 동일하면 페이로드를 확인합니다. 페이로드가 '1'이면 부저를 켜고, 페이로드가 '0'이면 부저를 끕니다.
-
-<strong>⭐학습포인트⭐</strong>
-
-     ➡️ 콜백 함수의 개념을 이해합니다.
-
-     ➡️ MQTT 메시지를 수신할 때 콜백 함수가 호출되는 방법을 배웁니다.
- 
-     ➡️ MQTT 프로토콜을 사용하여 메시지를 발행하고 받는 방법을 배웠습니다.
-                        
 
 ## 6. 결론
 
