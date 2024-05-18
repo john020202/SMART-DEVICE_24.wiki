@@ -526,15 +526,15 @@ void loop() {
 
      ➡️ FirebaseJson 클래스를 사용하여 센서 데이터를 JSON 형식으로 변환하는 방법을 이해.
 
-     ➡️ loop() 함수를 구현하여 일정한 간격으로 센서 데이터를 Firebase Realtime Database에 전송했습니다.
+     ➡️ loop() 함수를 구현하여 일정한 간격으로 센서 데이터를 Firebase Realtime Database에 전송하는 방법.
 
      ➡️ databasePath 변수를 사용하여 Realtime Database의 부모 노드를 생성하는 방법을 이해.
 
      ➡️ parentPath 및 json 변수를 사용하여 Realtime Database에 데이터를 저장하는 방법을 구현.
 
-     ➡️ fbdo.errorReason() 함수를 사용하여 에러를 처리하는 방법을 배웠습니다.
+     ➡️ fbdo.errorReason() 함수를 사용하여 에러를 처리하는 방법.
 
-     ➡️ Firebase.ready() 및 signupOK 변수를 사용하여 Firebase 작업 중 에러를 확인하는 방법을 이해했습니다.
+     ➡️ Firebase.ready() 및 signupOK 변수를 사용하여 Firebase 작업 중 에러를 확인하는 방법을 이해.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -760,7 +760,7 @@ No.4 Firebase 웹 앱 호스팅
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e854f4a9-9780-4a21-b63b-9c50f3e3cc8a" width="600">
 
-6. 다음 명령어를 실행하여 프로젝트 및 hosting 설정을 진행합니다
+6. 다음 명령어를 실행하여 프로젝트 및 hosting 설정을 진행합니다.
 
 <br><br>
 
@@ -774,7 +774,7 @@ No.4 Firebase 웹 앱 호스팅
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e179e931-4e49-4382-8d6c-bb36a579e57c" width="600">
 
-10.작성한 index.html을 d:\project\public 폴더로 복사합니다.
+10. 작성한 index.html을 d:\project\public 폴더로 복사합니다.
 
 <br><br>
 
