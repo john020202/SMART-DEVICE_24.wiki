@@ -728,6 +728,19 @@ void loop() {
 
 No.4 Firebase 웹 앱 호스팅
 
+📖 Firebase 호스팅은 개발자가 웹 애플리케이션의 정적 및 동적 콘텐츠를 배포할 수 있게 해주는 서비스입니다.
+
+📖 이는 Google의 글로벌 콘텐츠 전송 네트워크(CDN)를 기반으로 하며, SSL을 통해 콘텐츠를 안전하게 제공합니다.
+
+1. **Firebase 프로젝트 생성**: 사용자는 Firebase 콘솔을 통해 새 프로젝트를 생성합니다¹.
+2. **Firebase CLI 설치**: 사용자의 로컬 시스템에 Firebase CLI를 설치하여 Firebase와의 상호작용을 가능하게 합니다¹.
+3. **프로젝트 초기화**: `firebase init` 명령어를 사용하여 로컬 프로젝트 디렉토리를 Firebase 프로젝트에 연결합니다².
+4. **사이트 배포**: `firebase deploy` 명령어를 사용하여 정적 파일을 Firebase 호스팅 서비스에 배포합니다. 이러한 파일은 `PROJECT_ID.web.app` 및 `PROJECT_ID.firebaseapp.com` 하위 도메인을 통해 접근할 수 있습니다².
+
+
+
+
+
 📖 Firebase 웹 앱을 어디서나 접속하여 조회할 수 있도록 웹사이트 호스팅을 해보겠습니다.
 
 <br><br>
