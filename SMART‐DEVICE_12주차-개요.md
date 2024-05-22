@@ -1,5 +1,7 @@
 ## 5. 실습
 
+No.1
+
 📖 아두이노에서 제공하는 IOT 클라우드를 사용해서 온도, 습도 데이터를 모니터링하고 LED를 제어하는 법을 알아보겠습니다.
 <br><br>
 ⭐준비물 : ESP32, ESP32 확장 실드, DH11 온습도 센서, LED 모듈⭐
@@ -77,7 +79,17 @@
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/c2fb7d71-c222-4d5f-aceb-11b175cea579" width="800">
 
+<br><br>
 
+➡️ 자동으로 생성된 “Sketch” 탭에 미리 준비된 아두이노 코드를 입력합니다.
+
+➡️ 프로그램을 보드에 업로드하려면 “업로드” 버튼을 클릭하기만 하면 됩니다.
+
+➡️ USB 포트를 통해 스케치를 업로드하려면 Create Agent가 필요합니다.
+
+➡️ 스케치 탭에 진입했을 때 메시지 창에 “Learn More”이 뜬다면 Create Agent가 설치되어 있지 않은 것입니다.
+
+➡️ “Learn More”를 누르면 download 링크를 확인할 수 있습니다
 ``` c++
 #include "thingProperties.h"
 #include "DHT.h"
@@ -134,28 +146,68 @@ void onLedStateChange()  {
   }
 }
 ```
+
+➡️ 대시보드는 클라우드를 통해 보드와 상호작용하기 위한 시각적 사용자 인터페이스입니다.
+
+➡️ IoT 프로젝트에 요구 사항 따라 다양한 설정을 할 수 있습니다.
+
+➡️ Arduino Cloud 홈 페이지에서 “Dashboard” 메뉴를 클릭하여 대시보드에 액세스 할 수 있습니다.
+
 <br><br>
+
+⭐위젯 추가⭐
+
+➡️ 대시보드에 액세스 할 수 있는 단계까지 거쳤다면, 
+
+➡️ "ADD" 버튼을 선택하여 위젯을 추가 할 준비를 합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/75d2ae80-8821-43b2-a142-90c31b91fc79" width="800">
+
+<br><br>
+
+
+➡️ led_state 변수를 제어할 switch 위젯을 선택합니다. 
+
+➡️ 위젯의 이름을 정해 준 뒤 “Link Variable” 버튼을 클릭해 줍니다. 
+
+➡️ 디바이스(ESP32)와 변수(led_state)를 선택하여 위젯에 연결해 줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/372b59dd-a7f5-4f0d-95ca-cf0ea5af8d4a" width="800">
+
+<br><br>
+
+➡️ temperature를 모니터링할 Chart 위젯을 추가하여 줍니다.
+
+➡️ 디바이스(ESP32)와 변수(temperature)를 선택하여 연결해 줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/99dd99f8-98c1-46ae-bb5a-ccb24feeedaa" width="800">
+
+<br><br>
+
 
 ⭐실행 결과⭐
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0cf93733-8961-4c4f-8ae0-5ebdb868c0ad" width="450">
+📖 위젯을 연결하면 실시간으로 온도 값이 업데이트되는 것을 확인할 수 있습니다.
 
-📖 이 코드는 34번 핀에 연결된 아날로그 센서의 값을 읽어 시리얼 모니터에 출력합니다.  
+📖 그리고 Switch 위젯의 상태에 따라 LED가 켜지고 꺼지는 것도 확인할 수 있습니다.
 
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/e3588c7b-75bb-4245-b342-8373b84babda" width="800">
+<br><br>
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-      1.시리얼 통신을 초기화합니다.
-      2.아날로그 센서의 값을 읽어 value 변수에 저장합니다.
-      3.센서의 값을 시리얼 모니터에 출력합니다.
-      4.500ms 동안 기다립니다.
-      5.2-4단계를 무한 반복합니다.
+      이 코드는 DHT11 센서를 통해 온도를 측정하고, 해당 온도 값을 시리얼 모니터에 출력합니다. 
+      또한 아두이노 IoT 클라우드를 통해 클라우드로 온도 값을 전송하고, 클라우드에서 LED를 제어할 수 있습니다.
 
-     ➡️ int sensorPin = 34; : 아날로그 센서가 연결된 핀 번호를 정의합니다.
+     ➡️ 먼저 Setup 함수에서는 초기 설정을 수행합니다. LED 핀과 DHT11 센서 핀을 초기화하고, 시리얼 통신을 시작한 뒤 아두이노 IoT 클라우드를 설정합니다.
 
-     ➡️ int value = 0; : 센서의 값을 저장할 변수를 정의합니다.
+     ➡️ 그리고 Loop 함수에서는 아두이노 클라우드와 통신을 유지하면서 DHT11 센서에서 온도를 읽어옵니다. 
 
-     ➡️ void loop() {... } : 무한 루프 함수입니다. 이 함수 안에서 센서의 값을 읽어 출력합니다.
+     ➡️ 이 값을 시리얼 모니터에 출력하고, 클라우드로 전송합니다. 이후 1초의 지연을 거친 후 다시 데이터를 읽어옵니다.
 
-     ➡️ value = analogRead(sensorPin); : 아날로그 센서의 값을 읽어 value 변수에 저장합니다.
+     ➡️ 또한 클라우드에서 LED 상태가 변경되면 이를 감지하여 적절히 LED를 켜거나 끕니다.
 
-     ➡️ delay(500); : 500ms 동안 기다립니다. 이 지연 시간 동안 센서의 값을 읽을 수 있습니다.
+     ➡️ 이러한 방식으로 코드는 온도를 측정하고 표시하며, 클라우드와 통신하여 LED를 제어하는 기능을 제공합니다.
+
+
+
+
