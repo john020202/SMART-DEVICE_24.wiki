@@ -1,4 +1,4 @@
-## 5. 실습
+## 3. 실습
 
 No.1
 
@@ -229,6 +229,9 @@ No.2
 <br><br>
 
 ➡️ 아래 코드를 이용하여 컴파일 해줍니다.
+
+➡️ 코드를 ESP32에 업로드하면 OLED에 문자를 Display합니다.
+
 ```c++
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -259,25 +262,190 @@ void loop() {
   display.setTextSize(1);
   display.setTextColor(WHITE);
   display.setCursor(0, 0);
-  display.println("쌈@뽕한");
+  display.println("SEUNG JUN SONG");
 
   // 크기 8의 폰트로 텍스트 표시
   display.setTextSize(2);
   display.setTextColor(WHITE);
   display.setCursor(0, 15);
-  display.println("스마디 보고서");
+  display.println("202110100");
 
   display.display();
   delay(2000);
 }
 ```
+➡️ 이 코드는 SSD1306 OLED 디스플레이를 사용하여 텍스트를 표시하는 아두이노 스케치입니다.
+
+⭐실행 결과⭐
+
+📖 크기 6의 폰트로 "SEUNG JUN SONG" 이라는 텍스트를 표시 했습니다.
+
+📖 그리고 크기 8의 폰트로 "202110100" 이라는 텍스트를 표시 했습니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/831e1321-5859-4f60-adcc-6180aff9ab7f" width="400">
+<br><br>
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+      라이브러리를 임포트하고, SSD1306 객체를 생성하여 OLED 디스플레이를 초기화합니다. 
+      초기화 후, 디스플레이를 지우고 메인 실행 루프에 진입합니다.
+
+     ➡️ 메인 실행 루프에서는 주기적으로 디스플레이에 텍스트를 표시합니다. 
+
+     ➡️ 먼저 디스플레이를 지우고, 텍스트의 크기와 색상을 설정합니다. 
+
+     ➡️ 그 후, 텍스트의 위치를 지정하고 실제 텍스트를 출력합니다. 마지막으로 디스플레이에 출력된 내용을 갱신하고, 일정 시간 동안 대기합니다.
+
+     ➡️ 이러한 과정을 통해 코드는 OLED 디스플레이에 "SEUNG JUN SONG"과 "202110100"라는 두 개의 텍스트를 표시하며, 이를 2초 간격으로 반복합니다.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+No.3
+
+📖 NTP 정보를 활용하여 ESP32에서 시간 동기화를 수행하거나 시간 기반 작업을 수행할 수 있습니다.
+
+📖 현재 시간을 NTP서버에서 받아와 OLED에 표시하는 디지털 시계를 구현하겠습니다.
+<br><br>
+⭐준비물과 하드웨어 연결 방법 모두 지난 No.2 실습과 동일합니다.⭐
+
+<br><br>
+```c++
+#include <WiFi.h>  // WiFi 통신을 위한 라이브러리
+#include <time.h>  // 시간과 관련된 함수를 위한 라이브러리
+
+#include <Adafruit_GFX.h>      // 디스플레이를 위한 그래픽 라이브러리
+#include <Adafruit_SSD1306.h>  // SSD1306 OLED 디스플레이를 위한 라이브러리
+// SSD1306 디스플레이 객체 초기화
+Adafruit_SSD1306 display = Adafruit_SSD1306(128, 32, &Wire, -1);
+
+const char* ssid = "Wifi5.0";          // 여기에 사용하는 WiFi 네트워크 이름 (SSID)을 입력하세요
+const char* password = "102810281028";  // 여기에 사용하는 WiFi 네트워크 비밀번호를 입력하세요
+
+int GMTOffset = 60 * 60 * 9;  // 시간 오프셋 설정, 한국은 UTC/GMT +9입니다.
+int daylightOffset = 0;       // 국가에서 서머타임을 사용하는 경우 오프셋 값을 설정하세요.
+
+const String weekDays[7] = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };  // 요일 이름 배열
+
+void setup() {
+  Serial.begin(115200);  // 디버깅을 위한 시리얼 통신 시작
+
+  // SSD1306 디스플레이 초기화
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println(F("SSD1306 초기화 실패"));
+    while (1)
+      ;  // 디스플레이 초기화에 실패하면 프로그램 실행 중지
+  }
+
+  delay(2000);                  // 2초 동안 대기
+  display.clearDisplay();       // 디스플레이 지우기
+  display.setTextSize(1);       // 텍스트 크기를 1로 설정
+  display.setCursor(0, 0);      // 커서 위치를 디스플레이 왼쪽 위 모서리로 설정
+  display.setTextColor(WHITE);  // 텍스트 색상을 흰색으로 설정
+
+  WiFi.begin(ssid, password);  // 제공된 SSID와 비밀번호를 사용하여 WiFi 네트워크에 연결
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+    Serial.println("Connecting...");
+  }
+
+  Serial.println("Connected to Wi-Fi!");
+  // 시간 설정을 위한 NTP 서버 설정
+  configTime(GMTOffset, daylightOffset, "pool.ntp.org", "time.nist.gov");
+}
 
 
+void loop() {
 
+  // 현재 시간 가져오기
+  time_t rawtime = time(nullptr);
+  struct tm* timeinfo = localtime(&rawtime);
 
+  // 시리얼 모니터에 날짜 출력
+  Serial.print(timeinfo->tm_mday);
+  Serial.print("/");
+  Serial.print(timeinfo->tm_mon + 1);
+  Serial.print("/");
+  Serial.print(timeinfo->tm_year + 1900);
 
+  Serial.print(" ");
 
+  // 시리얼 모니터에 시간 출력
+  Serial.print("Time: ");
+  Serial.print(timeinfo->tm_hour);
+  Serial.print(":");
+  Serial.print(timeinfo->tm_min);
+  Serial.print(":");
+  Serial.println(timeinfo->tm_sec);
 
+  // OLED 디스플레이 초기화
+  display.clearDisplay();
+  display.setTextSize(3);
+  display.setTextColor(WHITE);
+  display.setCursor(0, 0);
 
+  // 시간 출력
+  if (timeinfo->tm_hour < 10)
+    display.print("0");
+  display.print(timeinfo->tm_hour);
 
+  display.print(":");
+
+  if (timeinfo->tm_min < 10)
+    display.print("0");
+  display.print(timeinfo->tm_min);
+
+  display.print(":");
+
+  // 초 출력
+  display.setTextSize(2);
+  display.setCursor(102, 5);
+
+  if (timeinfo->tm_sec < 10)
+    display.print("0");
+  display.print(timeinfo->tm_sec);
+
+  // 날짜 출력
+  display.setTextSize(1);
+  display.setCursor(0, 25);
+  display.print(timeinfo->tm_mday);
+  display.print("/");
+  display.print(timeinfo->tm_mon + 1);
+  display.print("/");
+  display.print(timeinfo->tm_year + 1900);
+
+  display.print(" ");
+  display.print(weekDays[timeinfo->tm_wday]);
+
+  // 디스플레이에 표시
+  display.display();
+
+  delay(1000);
+}
+```
+➡️ 이 코드는 ESP32를 사용하여 WiFi를 통해 인터넷에서 현재 시간을 가져와 OLED 디스플레이에 시간과 날짜를 표시합니다.
+
+➡️ 상단에 시간을 표시하고 하단에 날짜와 요일을 표시하는 시계로 동작하게 됩니다.
+
+⭐실행 결과⭐
+
+📖 크기 6의 폰트로 "SEUNG JUN SONG" 이라는 텍스트를 표시 했습니다.
+
+📖 그리고 크기 8의 폰트로 "202110100 SSJ" 이라는 텍스트를 표시 했습니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a7181d60-5353-44e9-8279-564e7534e4a3" width="400">
+<br><br>
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+     ➡️ ESP32는 WiFi 라이브러리를 사용하여 지정된 WiFi 네트워크에 연결합니다.  
+
+     ➡️ 이후, NTP(Network Time Protocol) 서버를 통해 현재 시간을 가져옵니다. 가져온 시간 정보는 OLED 디스플레이에 표시됩니다. 
+
+     ➡️ 설정 함수(setup)에서는 시리얼 통신을 초기화하고, OLED 디스플레이를 초기화합니다.
+
+     ➡️ WiFi 네트워크에 연결하고, NTP 서버와 동기화하여 현재 시간을 설정합니다.
+
+     ➡️ 메인 실행 루프(loop)에서는 매번 반복됩니다. 루프마다 현재 시간을 가져와 시리얼 모니터에 출력하고, 
+
+     ➡️ OLED 디스플레이에 시간과 날짜를 표시합니다. 이러한 과정을 1초마다 반복합니다.
+
+     ➡️ 따라서 코드는 ESP32를 통해 WiFi에 연결하고, NTP 서버에서 현재 시간을 가져와 OLED 디스플레이에 표시하는 작업을 수행합니다.
 
