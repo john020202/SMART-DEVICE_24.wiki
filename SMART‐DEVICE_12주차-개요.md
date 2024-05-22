@@ -89,7 +89,7 @@ No.1
 
 ➡️ 스케치 탭에 진입했을 때 메시지 창에 “Learn More”이 뜬다면 Create Agent가 설치되어 있지 않은 것입니다.
 
-➡️ “Learn More”를 누르면 download 링크를 확인할 수 있습니다
+➡️ “Learn More”를 누르면 download 링크를 확인할 수 있습니다.
 ``` c++
 #include "thingProperties.h"
 #include "DHT.h"
@@ -207,6 +207,76 @@ void onLedStateChange()  {
      ➡️ 또한 클라우드에서 LED 상태가 변경되면 이를 감지하여 적절히 LED를 켜거나 끕니다.
 
      ➡️ 이러한 방식으로 코드는 온도를 측정하고 표시하며, 클라우드와 통신하여 LED를 제어하는 기능을 제공합니다.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+No.2
+
+📖 간단한 예제를 통해 OLED 디스플레이에 문자를 출력하는 법을 알아보겠습니다.
+<br><br>
+⭐준비물 : ESP32, ESP32 확장 실드, OLED 디스플레이⭐
+
+⭐하드웨어 연결 방법은 아래 그림을 참고합니다.⭐
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/673be8ce-e4ea-4f6b-9632-1deda5548cb0" width="500">
+
+<br><br>
+
+➡️ 시작에 앞서 Adafruit_SSD1306 라이브러리와 Adafruit_GFX 라이브러리 두 가지 라이브러리를 설치하여 줍니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0f5e36e5-6e96-45c2-bf20-3f826dff4352" width="800">
+
+<br><br>
+
+➡️ 아래 코드를 이용하여 컴파일 해줍니다.
+```c++
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 32
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+
+void setup() {
+  Serial.begin(9600);
+
+  // OLED 디스플레이 초기화
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("SSD1306 오류");
+    while (true);
+  }
+
+  // OLED 디스플레이 클리어
+  display.clearDisplay();
+}
+
+void loop() {
+  // "Hello, World!"를 크기가 다른 세 개의 텍스트로 표시
+  display.clearDisplay();
+  
+  // 크기 6의 폰트로 텍스트 표시
+  display.setTextSize(1);
+  display.setTextColor(WHITE);
+  display.setCursor(0, 0);
+  display.println("쌈@뽕한");
+
+  // 크기 8의 폰트로 텍스트 표시
+  display.setTextSize(2);
+  display.setTextColor(WHITE);
+  display.setCursor(0, 15);
+  display.println("스마디 보고서");
+
+  display.display();
+  delay(2000);
+}
+```
+
+
+
+
+
+
 
 
 
