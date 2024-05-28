@@ -5,7 +5,6 @@ OVERVIEW
 * **Floating Point**
 * **NTP** 
 * **실습**
-* **결론**
 -------
 
 ## 1. Floating Point
