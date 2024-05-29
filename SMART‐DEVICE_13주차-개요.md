@@ -207,242 +207,243 @@ void loop() {
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
-No.2
+No.2 OLED display에 미세먼지 상태 표시
 
-📖 간단한 예제를 통해 OLED 디스플레이에 문자를 출력하는 법을 알아보겠습니다.
-<br><br>
-⭐준비물 : ESP32, ESP32 확장 실드, OLED 디스플레이⭐
-
-⭐하드웨어 연결 방법은 아래 그림을 참고합니다.⭐
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/673be8ce-e4ea-4f6b-9632-1deda5548cb0" width="500">
-
-<br><br>
-
-➡️ 시작에 앞서 Adafruit_SSD1306 라이브러리와 Adafruit_GFX 라이브러리 두 가지 라이브러리를 설치하여 줍니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0f5e36e5-6e96-45c2-bf20-3f826dff4352" width="800">
-
-<br><br>
-
-➡️ 아래 코드를 이용하여 컴파일 해줍니다.
-
-➡️ 코드를 ESP32에 업로드하면 OLED에 문자를 Display합니다.
+📖 미세먼지 데이터를 받아 와서 등급을 아이콘으로 그려 주고 미세먼지 값을 표시해 보도록 하겠습니다.
 
 ```c++
+#include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 32
+#include <WiFi.h>
+#include <time.h>
 
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+#include "images.h"  // 이미지 파일을 포함하는 헤더 파일
+
+const char* ssid = "Wifi5.0";          // 사용하는 WiFi 네트워크 이름 (SSID)
+const char* password = "102810281028";  // 사용하는 WiFi 네트워크 비밀번호
+const int httpPort = 80;
+
+const char* apiKey = "to3tPztQheE1LjCE%2BXYxxQutrDEQVVkbycZTltv7DFfIlcIzjPCBxy6pHUvzZQc8yTXpXac1XEx2r5bs0iDYzg%3D%3D";
+const char* version = "&ver=1.3";
+const char* server = "apis.data.go.kr";
+const char* stationName = "종로구";
+const char* returnType = "xml";  //or json
+const char* numOfRows = "1";
+const char* pageNo = "1";
+const char* dataTerm = "DAILY";
+
+WiFiClient client;
+
+#define SCREEN_WIDTH 128  // OLED 디스플레이의 너비 (픽셀 단위)
+#define SCREEN_HEIGHT 32  // OLED 디스플레이의 높이 (픽셀 단위)
+
+#define OLED_RESET -1        // 리셋 핀 번호 # (아두이노 리셋 핀을 공유하는 경우 -1)
+#define SCREEN_ADDRESS 0x3C  //128x64의 경우 0x3D, 128x32의 경우 0x3C
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(115200);
 
-  // OLED 디스플레이 초기화
-  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
-    Serial.println("SSD1306 오류");
-    while (true);
+  // SSD1306_SWITCHCAPVCC = 내부적으로 3.3V에서 디스플레이 전압 생성
+  if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
+    Serial.println(F("SSD1306 allocation failed"));
+    for (;;)
+      ;  // OLED초기화 실패시, 더 이상 진행하지 않음
   }
 
-  // OLED 디스플레이 클리어
-  display.clearDisplay();
-}
-
-void loop() {
-  // "Hello, World!"를 크기가 다른 세 개의 텍스트로 표시
-  display.clearDisplay();
-  
-  // 크기 6의 폰트로 텍스트 표시
-  display.setTextSize(1);
-  display.setTextColor(WHITE);
-  display.setCursor(0, 0);
-  display.println("SEUNG JUN SONG");
-
-  // 크기 8의 폰트로 텍스트 표시
-  display.setTextSize(2);
-  display.setTextColor(WHITE);
-  display.setCursor(0, 15);
-  display.println("202110100");
-
+  // 초기 디스플레이 버퍼 내용을 화면에 표시합니다.
+  // 라이브러리는 이를 Adafruit 스플래시 화면으로 초기화합니다.
   display.display();
-  delay(2000);
-}
-```
-➡️ 이 코드는 SSD1306 OLED 디스플레이를 사용하여 텍스트를 표시하는 아두이노 스케치입니다.
+  delay(2000);  // 2초간 대기
 
-⭐실행 결과⭐
-
-📖 크기 6의 폰트로 "SEUNG JUN SONG" 이라는 텍스트를 표시 했습니다.
-
-📖 그리고 크기 8의 폰트로 "202110100" 이라는 텍스트를 표시 했습니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/831e1321-5859-4f60-adcc-6180aff9ab7f" width="400">
-<br><br>
-<strong>⭐작동원리와 간단한 코드설명⭐</strong>
-
-      라이브러리를 임포트하고, SSD1306 객체를 생성하여 OLED 디스플레이를 초기화합니다. 
-      초기화 후, 디스플레이를 지우고 메인 실행 루프에 진입합니다.
-
-     ➡️ 메인 실행 루프에서는 주기적으로 디스플레이에 텍스트를 표시합니다. 
-
-     ➡️ 먼저 디스플레이를 지우고, 텍스트의 크기와 색상을 설정합니다. 
-
-     ➡️ 그 후, 텍스트의 위치를 지정하고 실제 텍스트를 출력합니다. 마지막으로 디스플레이에 출력된 내용을 갱신하고, 일정 시간 동안 대기합니다.
-
-     ➡️ 이러한 과정을 통해 코드는 OLED 디스플레이에 "SEUNG JUN SONG"과 "202110100"라는 두 개의 텍스트를 표시하며, 이를 2초 간격으로 반복합니다.
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
-
-No.3
-
-📖 NTP 정보를 활용하여 ESP32에서 시간 동기화를 수행하거나 시간 기반 작업을 수행할 수 있습니다.
-
-📖 현재 시간을 NTP서버에서 받아와 OLED에 표시하는 디지털 시계를 구현하겠습니다.
-<br><br>
-⭐준비물과 하드웨어 연결 방법 모두 지난 No.2 실습과 동일합니다.⭐
-
-<br><br>
-```c++
-#include <WiFi.h>  // WiFi 통신을 위한 라이브러리
-#include <time.h>  // 시간과 관련된 함수를 위한 라이브러리
-
-#include <Adafruit_GFX.h>      // 디스플레이를 위한 그래픽 라이브러리
-#include <Adafruit_SSD1306.h>  // SSD1306 OLED 디스플레이를 위한 라이브러리
-// SSD1306 디스플레이 객체 초기화
-Adafruit_SSD1306 display = Adafruit_SSD1306(128, 32, &Wire, -1);
-
-const char* ssid = "Wifi5.0";          // 여기에 사용하는 WiFi 네트워크 이름 (SSID)을 입력하세요
-const char* password = "102810281028";  // 여기에 사용하는 WiFi 네트워크 비밀번호를 입력하세요
-
-int GMTOffset = 60 * 60 * 9;  // 시간 오프셋 설정, 한국은 UTC/GMT +9입니다.
-int daylightOffset = 0;       // 국가에서 서머타임을 사용하는 경우 오프셋 값을 설정하세요.
-
-const String weekDays[7] = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };  // 요일 이름 배열
-
-void setup() {
-  Serial.begin(115200);  // 디버깅을 위한 시리얼 통신 시작
-
-  // SSD1306 디스플레이 초기화
-  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
-    Serial.println(F("SSD1306 초기화 실패"));
-    while (1)
-      ;  // 디스플레이 초기화에 실패하면 프로그램 실행 중지
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+  Serial.println("\nConnecting to WiFi");
+  while (WiFi.status() != WL_CONNECTED) {
+    Serial.print(".");
+    delay(1000);
   }
+  Serial.println("\nWiFi is connected");
 
-  delay(2000);                  // 2초 동안 대기
   display.clearDisplay();       // 디스플레이 지우기
   display.setTextSize(1);       // 텍스트 크기를 1로 설정
   display.setCursor(0, 0);      // 커서 위치를 디스플레이 왼쪽 위 모서리로 설정
   display.setTextColor(WHITE);  // 텍스트 색상을 흰색으로 설정
 
-  WiFi.begin(ssid, password);  // 제공된 SSID와 비밀번호를 사용하여 WiFi 네트워크에 연결
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(1000);
-    Serial.println("Connecting...");
-  }
+  display.drawBitmap(
+    0,
+    0,
+    VeryGood, 32, 32, 1);  // VeryGood 이미지를 디스플레이에 그리기
 
-  Serial.println("Connected to Wi-Fi!");
-  // 시간 설정을 위한 NTP 서버 설정
-  configTime(GMTOffset, daylightOffset, "pool.ntp.org", "time.nist.gov");
+  display.display();
 }
 
-
 void loop() {
+  String a[3];
+  int i = 0;
+  String dateNtime;
+  String pm10Val;
+  String pm10Grade;
+  String tmp_str;
+  static int IntervalReq = 1800;  // 30분을 초단위로 계산
 
-  // 현재 시간 가져오기
-  time_t rawtime = time(nullptr);
-  struct tm* timeinfo = localtime(&rawtime);
+  if (IntervalReq++ > 1800) {  //30분 간격으로 data요청
+    IntervalReq = 0;
+    Requesthttp();
+  };
 
-  // 시리얼 모니터에 날짜 출력
-  Serial.print(timeinfo->tm_mday);
-  Serial.print("/");
-  Serial.print(timeinfo->tm_mon + 1);
-  Serial.print("/");
-  Serial.print(timeinfo->tm_year + 1900);
+  delay(50);
+  while (client.available()) {
 
-  Serial.print(" ");
+    String line = client.readStringUntil('\n');
+    Serial.println(line);
 
-  // 시리얼 모니터에 시간 출력
-  Serial.print("Time: ");
-  Serial.print(timeinfo->tm_hour);
-  Serial.print(":");
-  Serial.print(timeinfo->tm_min);
-  Serial.print(":");
-  Serial.println(timeinfo->tm_sec);
+    i = line.indexOf("</dataTime>");
+    if (i > 0) {
+      tmp_str = "<dataTime>";
+      dateNtime = line.substring(line.indexOf(tmp_str) + tmp_str.length(), i);
+      Serial.println(dateNtime);
+    }
 
-  // OLED 디스플레이 초기화
-  display.clearDisplay();
-  display.setTextSize(3);
-  display.setTextColor(WHITE);
-  display.setCursor(0, 0);
+    i = line.indexOf("</pm10Value>");
 
-  // 시간 출력
-  if (timeinfo->tm_hour < 10)
-    display.print("0");
-  display.print(timeinfo->tm_hour);
+    if (i > 0) {
+      tmp_str = "<pm10Value>";
+      pm10Val = line.substring(line.indexOf(tmp_str) + tmp_str.length(), i);
+      Serial.println(pm10Val);
+    }
 
-  display.print(":");
+    i = line.indexOf("</pm10Grade>");
 
-  if (timeinfo->tm_min < 10)
-    display.print("0");
-  display.print(timeinfo->tm_min);
-
-  display.print(":");
-
-  // 초 출력
-  display.setTextSize(2);
-  display.setCursor(102, 5);
-
-  if (timeinfo->tm_sec < 10)
-    display.print("0");
-  display.print(timeinfo->tm_sec);
-
-  // 날짜 출력
-  display.setTextSize(1);
-  display.setCursor(0, 25);
-  display.print(timeinfo->tm_mday);
-  display.print("/");
-  display.print(timeinfo->tm_mon + 1);
-  display.print("/");
-  display.print(timeinfo->tm_year + 1900);
-
-  display.print(" ");
-  display.print(weekDays[timeinfo->tm_wday]);
-
-  // 디스플레이에 표시
-  display.display();
+    if (i > 0) {
+      tmp_str = "<pm10Grade>";
+      pm10Grade = line.substring(line.indexOf(tmp_str) + tmp_str.length(), i);
+      Serial.println(pm10Grade);
+      client.stop();
+      display.clearDisplay();
+      displayIcon(atoi(pm10Grade.c_str()));  // 등급에 따라 해당 아이콘 그리기
+      displayString(dateNtime, pm10Val);     // 날짜 및 시간과 미세먼지 농도 표시
+      display.display();
+      break;
+    }
+  }
 
   delay(1000);
 }
-```
-➡️ 이 코드는 ESP32를 사용하여 WiFi를 통해 인터넷에서 현재 시간을 가져와 OLED 디스플레이에 시간과 날짜를 표시합니다.
 
-➡️ 상단에 시간을 표시하고 하단에 날짜와 요일을 표시하는 시계로 동작하게 됩니다.
+void Requesthttp() {
+  if (client.connect(server, httpPort)) {
+    Serial.println("\nSuccessed connection, and request http protocol");
+
+    // HTTP 요청을 보냄
+    client.print(String("Get /B552584/ArpltnInforInqireSvc"));
+    client.print(String("/getMsrstnAcctoRltmMesureDnsty?serviceKey="));
+    client.print(String(apiKey));
+    client.print(String("&returnType=") + String(returnType));
+    client.print(String("&numOfRows=") + String(numOfRows));
+    client.print(String("&pageNo=") + String(pageNo));
+    // URL 인코딩하여 문자열 전송
+    client.print(String("&stationName=") + urlencode(String(stationName)));
+    client.print(String("&dataTerm=") + String(dataTerm));
+    client.print(String(version));
+    client.print(String(" HTTP/1.1\r\n"));
+    client.print(String("Host: ") + String(server) + String("\r\n"));
+    client.print(String("Connection: close\r\n"));
+    client.print(String("\r\n\r\n"));
+  } else {
+    Serial.println("\nfailed connection");
+  }
+}
+
+void displayString(String dnt, String pmval) {
+  display.setCursor(50, 3);
+  display.println(dnt.substring(0, 10));  // 날짜를 디스플레이에 출력
+  display.setCursor(50, 13);
+  display.println(dnt.substring(11));  // 시간을 디스플레이에 출력
+  display.setCursor(50, 23);
+  display.print(pmval);
+  display.println(" ug/m^3");  // 미세먼지 농도를 디스플레이에 출력
+}
+
+void displayIcon(int grade) {
+  switch (grade) {
+    case 1:
+      display.drawBitmap(
+        0,
+        0,
+        VeryGood, 32, 32, 1);  // VeryGood 아이콘을 디스플레이에 그리기
+      break;
+    case 2:
+      display.drawBitmap(
+        0,
+        0,
+        Good, 32, 32, 1);  // Good 아이콘을 디스플레이에 그리기
+      break;
+    case 3:
+      display.drawBitmap(
+        0,
+        0,
+        Bad, 32, 32, 1);  // Bad 아이콘을 디스플레이에 그리기
+      break;
+    case 4:
+      display.drawBitmap(
+        0,
+        0,
+        VeryBad, 32, 32, 1);  // VeryBad 아이콘을 디스플레이에 그리기
+      break;
+  }
+}
+
+String urlencode(String str) {
+  String encodedString = "";
+  char c;
+  char code0;
+  char code1;
+  for (int i = 0; i < str.length(); i++) {
+    c = str.charAt(i);
+    if (c == ' ') {
+      encodedString += '+';
+    } else if (isalnum(c)) {
+      encodedString += c;
+    } else {
+      code1 = (c & 0xf) + '0';
+      if ((c & 0xf) > 9) {
+        code1 = (c & 0xf) - 10 + 'A';
+      }
+      c = (c >> 4) & 0xf;
+      code0 = c + '0';
+      if (c > 9) {
+        code0 = c - 10 + 'A';
+      }
+      encodedString += '%';
+      encodedString += code0;
+      encodedString += code1;
+    }
+  }
+  return encodedString;
+}
+```
 
 ⭐실행 결과⭐
 
-📖 크기 6의 폰트로 "SEUNG JUN SONG" 이라는 텍스트를 표시 했습니다.
-
-📖 그리고 크기 8의 폰트로 "202110100 SSJ" 이라는 텍스트를 표시 했습니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a7181d60-5353-44e9-8279-564e7534e4a3" width="400">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bade95d5-e1a5-4ad4-9a63-7eccceaf3bad" width="400">
 <br><br>
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-     ➡️ ESP32는 WiFi 라이브러리를 사용하여 지정된 WiFi 네트워크에 연결합니다.  
+      이 코드는 아두이노를 사용하여 WiFi를 통해 외부 서버에서 미세먼지 데이터를 받아와 OLED 디스플레이에 표시하는 예제입니다. 
+      주요 작업은 WiFi 연결, HTTP 요청을 통해 데이터를 받아오기, 데이터를 파싱하여 디스플레이에 출력하는 것입니다.
 
-     ➡️ 이후, NTP(Network Time Protocol) 서버를 통해 현재 시간을 가져옵니다. 가져온 시간 정보는 OLED 디스플레이에 표시됩니다. 
+     ➡️ 아두이노 보드가 WiFi에 연결되고 OLED 디스플레이가 초기화됩니다. 
 
-     ➡️ 설정 함수(setup)에서는 시리얼 통신을 초기화하고, OLED 디스플레이를 초기화합니다.
+     ➡️ 매 30분마다 지정된 서버에 HTTP 요청을 보내 미세먼지 데이터를 받아옵니다.
 
-     ➡️ WiFi 네트워크에 연결하고, NTP 서버와 동기화하여 현재 시간을 설정합니다.
+     ➡️ 받아온 데이터를 파싱하여 날짜, 시간, 미세먼지 농도 및 등급을 추출합니다.
 
-     ➡️ 메인 실행 루프(loop)에서는 매번 반복됩니다. 루프마다 현재 시간을 가져와 시리얼 모니터에 출력하고, 
+     ➡️ 등급에 따라 적절한 아이콘을 디스플레이에 출력하고, 날짜, 시간, 미세먼지 농도를 표시합니다.
 
-     ➡️ OLED 디스플레이에 시간과 날짜를 표시합니다. 이러한 과정을 1초마다 반복합니다.
+     ➡️ 이 과정은 loop 함수 내에서 반복되어 주기적으로 화면이 업데이트됩니다.
 
-     ➡️ 따라서 코드는 ESP32를 통해 WiFi에 연결하고, NTP 서버에서 현재 시간을 가져와 OLED 디스플레이에 표시하는 작업을 수행합니다.
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 
