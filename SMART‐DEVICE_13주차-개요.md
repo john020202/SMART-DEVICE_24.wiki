@@ -126,7 +126,7 @@ No.1 OLED 디스플레이에 아이콘 표시
 
 2. OLED LCD size가 128×32이므로 아이콘은 32×32로 준비합니다. 그리고 각각의 파일로 저장해 둡니다.
 
-3. 아래 코드를 참곻하여 아두이노 IDE 스케치 editor 창에서 새 탭을 선택합니다. 파일이름을 “images.h”로 정해 줍니다.
+3. 아래 코드를 참고하여 아두이노 IDE 스케치 editor 창에서 새 탭을 선택합니다. 파일이름을 “images.h”로 정해 줍니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2cc14f1f-ca9f-4e68-955b-ab4ed9cd5dff" width="500">
 
