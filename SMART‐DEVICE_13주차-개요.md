@@ -24,9 +24,8 @@ OVERVIEW
 
 ➡️ 공공 데이터의 운영 주체는 국가별로 다르나, 대부분 전체적인 데이터를 관리하는 포털 사이트의 형태로 운영됩니다. 
 
-➡️ 한국의 경우 공공데이터포털(https://data.go.kr)을 통해 공공 데이터에 접근할 수 있으며, 
+➡️ 한국의 경우 공공데이터포털(https://www.data.go.kr/)을 통해 공공 데이터에 접근할 수 있으며, 
 
-➡️ 미국의 경우 data.gov(https://data.gov)를 통해 접속할 수 있습니다. 
 
 ➡️ 공공 데이터 포털은 [API](https://terms.naver.com/entry.naver?docId=1179553&ref=y)를 통해 데이터를 요청할 수 있으며, 
 
