@@ -274,10 +274,8 @@ curl -v -X POST "https://kauth.kakao.com/oauth/token" -H "Content-Type: applicat
 • cmd창에 명령어를 입력한 후에 acess 토큰과 refresh 토큰을 복사 해 둡니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ab9897c7-26de-479f-84d5-b2465b4d0f26" width="800">
-
 <br><br>
- 
-📚 발급받은 REST API KEY, Access token, Refresh token를 아래 아두이노 코드에 기입합니다.
+📚 발급받은 REST API KEY, Access token, Refresh token을 아래 아두이노 코드에 기입합니다.
 
 ```c++
 #include <WiFi.h>
@@ -448,29 +446,45 @@ bool update_access_token() {
   http.end();
   return retVal;
 }
-
 ```
 
 ⭐실행 결과⭐
 
 • 토양 센서 값이 일정한 시간 간격으로 카카오톡 메세지로 전송되는 것을 확인할 수 있습니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bade95d5-e1a5-4ad4-9a63-7eccceaf3bad" width="400">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/3f8466df-879c-4b35-aaed-b98840ae40ef" width="300">
 
 <br><br>
 
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-      이 코드는 아두이노를 사용하여 WiFi를 통해 외부 서버에서 미세먼지 데이터를 받아와 OLED 디스플레이에 표시하는 예제입니다. 
-      주요 작업은 WiFi 연결, HTTP 요청을 통해 데이터를 받아오기, 데이터를 파싱하여 디스플레이에 출력하는 것입니다.
+      Loop
 
-     ➡️ 아두이노 보드가 WiFi에 연결되고 OLED 디스플레이가 초기화됩니다. 
+        • 1시간 간격으로 토양 습도 센서 값을 읽어옵니다.
+        • 액세스 토큰이 만료되었는지 확인합니다.
+        • 만료되었다면 액세스 토큰을 업데이트합니다.
+        • 토양 습도 센서 값을 서버에 전송합니다.
+        • 1시간 후에 다음 값을 전송합니다.
 
-     ➡️ 매 30분마다 지정된 서버에 HTTP 요청을 보내 미세먼지 데이터를 받아옵니다.
 
-     ➡️ 받아온 데이터를 파싱하여 날짜, 시간, 미세먼지 농도 및 등급을 추출합니다.
+      함수
 
-     ➡️ 등급에 따라 적절한 아이콘을 디스플레이에 출력하고, 날짜, 시간, 미세먼지 농도를 표시합니다.
+        • extract_string(): 지정된 문자열 사이의 부분 문자열을 추출합니다.
+        • isAccessTokenExpired(): Kakao API에 GET 요청을 보내어 액세스 토큰이 만료되었는지 확인합니다.
+        • update_access_token(): Kakao API에 POST 요청을 보내어 액세스 토큰을 업데이트합니다.
+        • send_message(): POST 요청을 보내어 토양 습도 센서 값을 서버에 전송합니다.
 
-     ➡️ 이 -+과정은 loop 함수 내에서 반복되어 주기적으로 화면이 업데이트됩니다.
+
+      HTTP 요청
+
+      이 코드는 HTTPClient 라이브러리를 사용하여 Kakao API에 HTTP 요청을 보냅니다.
+
+        • GET /v1/user/access_token_info: 액세스 토큰 정보를 가져옵니다.
+        • POST /v2/api/talk/memo/default/send: 토양 습도 센서 값을 서버에 전송합니다.
+        • POST /oauth/token: 액세스 토큰을 업데이트합니다.
+
+
+이 코드는 WiFi와 HTTP 프로토콜을 사용하여 토양 습도 센서 값을 서버에 전송합니다. 액세스 토큰이 만료되면 업데이트를 하고, 토양 습도 센서 값을 서버에 전송합니다.
+
+
 
