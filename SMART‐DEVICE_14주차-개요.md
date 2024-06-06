@@ -221,7 +221,6 @@ No.2 토양 센서 값을 카카오톡 메세지로 보내겠습니다.
 
 <br><br>
 
-
 <strong>4. 앱 등록 및 정보설정<strong>
 
 • 카카오톡 로그인 활성화
@@ -251,9 +250,30 @@ No.2 토양 센서 값을 카카오톡 메세지로 보내겠습니다.
 
 • "???" 부분 지우시고 REST API키 입력후 주소창에 검색하시면, 주소창에 쿼리 스트링으로 코드 값 받으실 수 있습니다.
 
-• 브라우져 주소창에서 code= 이후의 값을 복사해 둡니다.
+• 브라우저 주소창에서 code= 이후의 값을 복사해 둡니다.
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/178fa548-936c-45ee-83ff-405a51a228d6" width="800">
+
+<br><br>
+
+<strong>7. Access 토큰 발급 받기<strong>
+
+• Access 토큰 발급 받기
+• Refresh 토큰 및 Access 토큰 받기
+
+방법 1 : curl명령
+
+윈도우즈 cmd창을 열어 명령 프롬프트에 아래 명령어를 입력해 줍니다.
+
+각 명령어에 발급받은 앱 키 들을 차례대로 {REST_API_KEY} {REDIRECT_URI} {AUTHORIZE_CODE}에 기재합니다.
+
+```cmd
+curl -v -X POST "https://kauth.kakao.com/oauth/token" -H "Content-Type: application/x-wwwform-urlencoded" -d "grant_type=authorization_code" -d "client_id=${REST_API_KEY}" --dataurlencode "redirect_uri=${REDIRECT_URI}" -d "code=${AUTHORIZE_CODE}"
+```
+
+
+
+
 
 
 
@@ -283,6 +303,4 @@ No.2 토양 센서 값을 카카오톡 메세지로 보내겠습니다.
      ➡️ 등급에 따라 적절한 아이콘을 디스플레이에 출력하고, 날짜, 시간, 미세먼지 농도를 표시합니다.
 
      ➡️ 이 -+과정은 loop 함수 내에서 반복되어 주기적으로 화면이 업데이트됩니다.
-
----------------------------------------------------------------------------------------------------------------------------------------------------------
 
