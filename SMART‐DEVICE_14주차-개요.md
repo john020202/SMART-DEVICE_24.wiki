@@ -259,19 +259,22 @@ No.2 토양 센서 값을 카카오톡 메세지로 보내겠습니다.
 <strong>7. Access 토큰 발급 받기<strong>
 
 • Access 토큰 발급 받기
+
 • Refresh 토큰 및 Access 토큰 받기
 
 방법 1 : curl명령
 
 윈도우즈 cmd창을 열어 명령 프롬프트에 아래 명령어를 입력해 줍니다.
 
-각 명령어에 발급받은 앱 키 들을 차례대로 {REST_API_KEY} {REDIRECT_URI} {AUTHORIZE_CODE}에 기재합니다.
+각 명령어에 발급받은 앱 키들을 차례대로 {REST_API_KEY} {REDIRECT_URI} {AUTHORIZE_CODE}블럭에 기재합니다.
 
 ```cmd
 curl -v -X POST "https://kauth.kakao.com/oauth/token" -H "Content-Type: application/x-wwwform-urlencoded" -d "grant_type=authorization_code" -d "client_id=${REST_API_KEY}" --dataurlencode "redirect_uri=${REDIRECT_URI}" -d "code=${AUTHORIZE_CODE}"
 ```
+• cmd창에 명령어를 입력한 후에 acess 토큰과 refresh 토큰을 복사 해 둡니다.
 
-
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ab9897c7-26de-479f-84d5-b2465b4d0f26" width="800">
+<br><br>
 
 
 
