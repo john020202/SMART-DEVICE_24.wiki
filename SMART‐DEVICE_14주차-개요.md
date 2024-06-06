@@ -194,6 +194,72 @@ No.2 토양 센서 값을 카카오톡 메세지로 보내겠습니다.
 
     • Refresh 토큰 및 Access 토큰 받기
 
+<br><br>
+<strong>1. 카카오톡 개발자 사이트 가입<strong> https://developers.kakao.com/
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ec8a6809-1b59-4c28-86c6-01356ca9026f" width="500">
+
+<br><br>
+
+<strong>2. 앱 등록 및 정보설정<strong>
+
+• 애플리케이션 추가하기
+
+• REST API키 복사해 두기
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7f23acaf-739d-402b-9219-a2e2b6aba6e2" width="800">
+
+<br><br>
+
+<strong>3. 앱 등록 및 정보설정<strong>
+
+• ‘Web플랫폼 등록’
+
+• 사이트 도메인 등록 (http://localhost 기본 도메인으로 등록.)
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a2897548-a1cb-4fa8-b7e1-fe3eae0f9995" width="800">
+
+<br><br>
+
+
+<strong>4. 앱 등록 및 정보설정<strong>
+
+• 카카오톡 로그인 활성화
+• Redirect URL에 “https://www.example.com/oauth”를 저장
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/462226b2-6f44-404f-b2f3-f36bb0f8cbe2" width="800">
+
+<br><br>
+
+<strong>5. 앱 등록 및 정보설정<strong>
+
+• “동의항목” 메뉴 -> “카카오톡 메시지 전송” 항목 설정
+
+• “선택 동의”로 선택 저장
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5a1856cf-dd4b-4c9b-9b3c-773ae5efe97c" width="800">
+
+<br><br>
+
+<strong>6. Access 토큰 발급 받기<strong>
+
+• Redirect URI로 인가 코드(Authorization code) 전달받기
+
+• https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=??????????????????????&redirect_uri=https://www.example.com/oauth
+
+• 위에 URI는 Auth code를 받기 위한 URI입니다. 
+
+• "???" 부분 지우시고 REST API키 입력후 주소창에 검색하시면, 주소창에 쿼리 스트링으로 코드 값 받으실 수 있습니다.
+
+• 브라우져 주소창에서 code= 이후의 값을 복사해 둡니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/178fa548-936c-45ee-83ff-405a51a228d6" width="800">
+
+
+
+
+
+
 
 ```c++
 
