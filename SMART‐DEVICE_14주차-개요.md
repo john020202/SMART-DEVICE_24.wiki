@@ -102,104 +102,64 @@ REST API는 클라이언트가 HTTP 메서드(GET, POST, DELETE, PUT)를 사용�
 
 이러한 센서는 토양 내의 물리적, 전기적 특성을 감지하여 토양의 습도 수준을 파악합니다.
 
+
+<strong> 토양 습도 센서의 작동 원리<strong>
+
+    ● 토양 습도 센서는 전기 전도도 또는 정전 용량을 사용하여 토양의 수분 함량을 측정합니다. 
+
+    ● 전기 전도도 방법에서는 두 개의 전극을 사용하여 토양의 전기 전도도를 측정합니다. 
+
+    ● 토양의 수분 함량이 높을수록 전기 전도도가 높아집니다. 정전 용량 방법에서는 두 개의 전극 사이에 있는 정전 용량을 측정합니다. 
+
+    ● 토양의 수분 함량이 높을수록 정전 용량이 높아집니다.
+
+
+
 <br><br><br>
 
-## 4. 실습
+## 3. 실습
 
-No.1 OLED 디스플레이에 아이콘 표시
+No.1 토양 센서값 읽기
 
-⭐준비물 : ESP32, ESP32 확장 실드, OLED 디스플레이⭐
+⭐준비물 : ESP32, ESP32 확장 실드, 토양 습도 센서⭐
 
 ⭐하드웨어 연결 방법은 아래 그림을 참고합니다.⭐
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/6a40e4a9-5b29-4554-8bbd-c5b39eb8a289" width="500">
-
-1. OLED 디스플레이에 아이콘 표시를 위해 이미지를 준비해두고,
-
-2. OLED LCD size가 128×32이므로 아이콘은 32×32로 준비합니다. 그리고 각각의 파일로 저장해 둡니다.
-
-3. 아래 코드를 참고하여 아두이노 IDE 스케치 editor 창에서 새 탭을 선택하고, 파일이름을 “images.h”로 작성합니다.
-
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/2cc14f1f-ca9f-4e68-955b-ab4ed9cd5dff" width="500">
-
-4. "https://javl.github.io/image2cpp" 이러한 링크를 접속한뒤,
-
-5.  그림 변환 사이트에서 복사해 둔 이미지 코드를 복사해 주고 배열 이름을 “VeryGood”으로 변경해 줍니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/835985cf-2447-4790-becb-880a8e639cd9" width="500">
 <br><br>
+📚이 코드는 토양 습도 센서를 사용하여 토양의 습도를 측정하는 코드입니다.
+ 
 ``` c++
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
+/*
+# 0 ~1500 건조한 토양
+# 1500~2000 정상 습토
+# 2000이상 물속
+*/
+const int soilSensorPin = 34;
 
-#include "images.h"  // 이미지 파일을 포함하는 헤더 파일
-
-#define SCREEN_WIDTH 128  // OLED 디스플레이의 너비 (픽셀 단위)
-#define SCREEN_HEIGHT 32  // OLED 디스플레이의 높이 (픽셀 단위)
-
-#define OLED_RESET -1        // 리셋 핀 번호 # (아두이노 리셋 핀을 공유하는 경우 -1)
-#define SCREEN_ADDRESS 0x3C  //128x64의 경우 0x3D, 128x32의 경우 0x3C
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
-
-void setup() {
-  Serial.begin(115200);
-
-  // SSD1306_SWITCHCAPVCC = 내부적으로 3.3V에서 디스플레이 전압 생성
-  if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
-    Serial.println(F("SSD1306 allocation failed"));
-    for (;;)
-      ;  // OLED초기화 실패시, 더 이상 진행하지 않음
-  }
-
-  // 초기 디스플레이 버퍼 내용을 화면에 표시합니다.
-  // 라이브러리는 이를 Adafruit 스플래시 화면으로 초기화합니다.
-  display.display();
-  delay(2000);  // 2초간 대기
-
-  display.clearDisplay();       // 디스플레이 지우기
-
-  display.drawBitmap(
-    0,
-    0,
-    VeryGood, 32, 32, 1);  // VeryGood 이미지를 디스플레이에 그리기
-
-  display.drawBitmap(
-    32,
-    0,
-    Good, 32, 32, 1);  // Good 이미지를 디스플레이에 그리기
-
-  display.drawBitmap(
-    64,
-    0,
-    Bad, 32, 32, 1);  // Bad 이미지를 디스플레이에 그리기
-
-  display.drawBitmap(
-    96,
-    0,
-    VeryBad, 32, 32, 1);  // VeryBad 이미지를 디스플레이에 그리기
-
-  display.display();
+void setup(){
+ Serial.begin(115200);
 }
 
-void loop() {
+void loop(){
+ Serial.print("토양 습도 센서 값:");
+ Serial.println(analogRead(soilSensorPin));
+ delay(1000);
 }
 ```
-<br><br>
 ⭐실행 결과⭐
 
-📖 4개의 이미지가 차례로 그려진 것을 확인할 수 있습니다.
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/bee93749-8879-453d-9c16-92b03acc108e" width="500">
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/38729ba1-4148-4c91-836e-5c9a574050e0" width="300">
-<br><br>
+📖 
+
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-      이 코드는 아두이노와 OLED 디스플레이를 사용하여 4개의 이미지를 화면에 출력하는 예제입니다. 
-      디스플레이를 초기화하고, 이미지 데이터를 불러와 화면에 그리는 것입니다.
+     ➡️ 토양수분 센서는 토양의 수분이 어느 정도인지 판단할 때 사용되는 센서입니다.   
 
-     ➡️ setup() 함수에서 디스플레이를 초기화하고 이미지들을 그린 후,   
+     ➡️ 두 개의 전극 부분을 토양에 꼽도록 되어 있으며 수분함량에 따라 달라지는 저항의 변화를 감지합니다. 
 
-     ➡️ loop() 함수는 빈 상태로 유지되어 반복 작업이 수행되지 않도록 합니다. 
-
-     ➡️ images.h 파일에는 각 이미지에 대한 비트맵 데이터가 포함되어 있어야 합니다.
+     ➡️ 프로브의 패드는 전류가 토양을 통과하도록 허용 한 다음 저항 값을 가져와 수분 값을 측정합니다.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -208,218 +168,7 @@ No.2 OLED display에 미세먼지 상태 표시
 📖 미세먼지 데이터를 받아 와서 등급을 아이콘으로 그려 주고 미세먼지 값을 표시해 보도록 하겠습니다.
 
 ```c++
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h>
 
-#include <WiFi.h>
-#include <time.h>
-
-#include "images.h"  // 이미지 파일을 포함하는 헤더 파일
-
-const char* ssid = "Wifi5.0";          // 사용하는 WiFi 네트워크 이름 (SSID)
-const char* password = "102810281028";  // 사용하는 WiFi 네트워크 비밀번호
-const int httpPort = 80;
-
-const char* apiKey = "to3tPztQheE1LjCE%2BXYxxQutrDEQVVkbycZTltv7DFfIlcIzjPCBxy6pHUvzZQc8yTXpXac1XEx2r5bs0iDYzg%3D%3D";
-const char* version = "&ver=1.3";
-const char* server = "apis.data.go.kr";
-const char* stationName = "종로구";
-const char* returnType = "xml";  //or json
-const char* numOfRows = "1";
-const char* pageNo = "1";
-const char* dataTerm = "DAILY";
-
-WiFiClient client;
-
-#define SCREEN_WIDTH 128  // OLED 디스플레이의 너비 (픽셀 단위)
-#define SCREEN_HEIGHT 32  // OLED 디스플레이의 높이 (픽셀 단위)
-
-#define OLED_RESET -1        // 리셋 핀 번호 # (아두이노 리셋 핀을 공유하는 경우 -1)
-#define SCREEN_ADDRESS 0x3C  //128x64의 경우 0x3D, 128x32의 경우 0x3C
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
-
-void setup() {
-  Serial.begin(115200);
-
-  // SSD1306_SWITCHCAPVCC = 내부적으로 3.3V에서 디스플레이 전압 생성
-  if (!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS)) {
-    Serial.println(F("SSD1306 allocation failed"));
-    for (;;)
-      ;  // OLED초기화 실패시, 더 이상 진행하지 않음
-  }
-
-  // 초기 디스플레이 버퍼 내용을 화면에 표시합니다.
-  // 라이브러리는 이를 Adafruit 스플래시 화면으로 초기화합니다.
-  display.display();
-  delay(2000);  // 2초간 대기
-
-  WiFi.mode(WIFI_STA);
-  WiFi.begin(ssid, password);
-  Serial.println("\nConnecting to WiFi");
-  while (WiFi.status() != WL_CONNECTED) {
-    Serial.print(".");
-    delay(1000);
-  }
-  Serial.println("\nWiFi is connected");
-
-  display.clearDisplay();       // 디스플레이 지우기
-  display.setTextSize(1);       // 텍스트 크기를 1로 설정
-  display.setCursor(0, 0);      // 커서 위치를 디스플레이 왼쪽 위 모서리로 설정
-  display.setTextColor(WHITE);  // 텍스트 색상을 흰색으로 설정
-
-  display.drawBitmap(
-    0,
-    0,
-    VeryGood, 32, 32, 1);  // VeryGood 이미지를 디스플레이에 그리기
-
-  display.display();
-}
-
-void loop() {
-  String a[3];
-  int i = 0;
-  String dateNtime;
-  String pm10Val;
-  String pm10Grade;
-  String tmp_str;
-  static int IntervalReq = 1800;  // 30분을 초단위로 계산
-
-  if (IntervalReq++ > 1800) {  //30분 간격으로 data요청
-    IntervalReq = 0;
-    Requesthttp();
-  };
-
-  delay(50);
-  while (client.available()) {
-
-    String line = client.readStringUntil('\n');
-    Serial.println(line);
-
-    i = line.indexOf("</dataTime>");
-    if (i > 0) {
-      tmp_str = "<dataTime>";
-      dateNtime = line.substring(line.indexOf(tmp_str) + tmp_str.length(), i);
-      Serial.println(dateNtime);
-    }
-
-    i = line.indexOf("</pm10Value>");
-
-    if (i > 0) {
-      tmp_str = "<pm10Value>";
-      pm10Val = line.substring(line.indexOf(tmp_str) + tmp_str.length(), i);
-      Serial.println(pm10Val);
-    }
-
-    i = line.indexOf("</pm10Grade>");
-
-    if (i > 0) {
-      tmp_str = "<pm10Grade>";
-      pm10Grade = line.substring(line.indexOf(tmp_str) + tmp_str.length(), i);
-      Serial.println(pm10Grade);
-      client.stop();
-      display.clearDisplay();
-      displayIcon(atoi(pm10Grade.c_str()));  // 등급에 따라 해당 아이콘 그리기
-      displayString(dateNtime, pm10Val);     // 날짜 및 시간과 미세먼지 농도 표시
-      display.display();
-      break;
-    }
-  }
-
-  delay(1000);
-}
-
-void Requesthttp() {
-  if (client.connect(server, httpPort)) {
-    Serial.println("\nSuccessed connection, and request http protocol");
-
-    // HTTP 요청을 보냄
-    client.print(String("Get /B552584/ArpltnInforInqireSvc"));
-    client.print(String("/getMsrstnAcctoRltmMesureDnsty?serviceKey="));
-    client.print(String(apiKey));
-    client.print(String("&returnType=") + String(returnType));
-    client.print(String("&numOfRows=") + String(numOfRows));
-    client.print(String("&pageNo=") + String(pageNo));
-    // URL 인코딩하여 문자열 전송
-    client.print(String("&stationName=") + urlencode(String(stationName)));
-    client.print(String("&dataTerm=") + String(dataTerm));
-    client.print(String(version));
-    client.print(String(" HTTP/1.1\r\n"));
-    client.print(String("Host: ") + String(server) + String("\r\n"));
-    client.print(String("Connection: close\r\n"));
-    client.print(String("\r\n\r\n"));
-  } else {
-    Serial.println("\nfailed connection");
-  }
-}
-
-void displayString(String dnt, String pmval) {
-  display.setCursor(50, 3);
-  display.println(dnt.substring(0, 10));  // 날짜를 디스플레이에 출력
-  display.setCursor(50, 13);
-  display.println(dnt.substring(11));  // 시간을 디스플레이에 출력
-  display.setCursor(50, 23);
-  display.print(pmval);
-  display.println(" ug/m^3");  // 미세먼지 농도를 디스플레이에 출력
-}
-
-void displayIcon(int grade) {
-  switch (grade) {
-    case 1:
-      display.drawBitmap(
-        0,
-        0,
-        VeryGood, 32, 32, 1);  // VeryGood 아이콘을 디스플레이에 그리기
-      break;
-    case 2:
-      display.drawBitmap(
-        0,
-        0,
-        Good, 32, 32, 1);  // Good 아이콘을 디스플레이에 그리기
-      break;
-    case 3:
-      display.drawBitmap(
-        0,
-        0,
-        Bad, 32, 32, 1);  // Bad 아이콘을 디스플레이에 그리기
-      break;
-    case 4:
-      display.drawBitmap(
-        0,
-        0,
-        VeryBad, 32, 32, 1);  // VeryBad 아이콘을 디스플레이에 그리기
-      break;
-  }
-}
-
-String urlencode(String str) {
-  String encodedString = "";
-  char c;
-  char code0;
-  char code1;
-  for (int i = 0; i < str.length(); i++) {
-    c = str.charAt(i);
-    if (c == ' ') {
-      encodedString += '+';
-    } else if (isalnum(c)) {
-      encodedString += c;
-    } else {
-      code1 = (c & 0xf) + '0';
-      if ((c & 0xf) > 9) {
-        code1 = (c & 0xf) - 10 + 'A';
-      }
-      c = (c >> 4) & 0xf;
-      code0 = c + '0';
-      if (c > 9) {
-        code0 = c - 10 + 'A';
-      }
-      encodedString += '%';
-      encodedString += code0;
-      encodedString += code1;
-    }
-  }
-  return encodedString;
-}
 ```
 
 ⭐실행 결과⭐
@@ -439,7 +188,7 @@ String urlencode(String str) {
 
      ➡️ 등급에 따라 적절한 아이콘을 디스플레이에 출력하고, 날짜, 시간, 미세먼지 농도를 표시합니다.
 
-     ➡️ 이 과정은 loop 함수 내에서 반복되어 주기적으로 화면이 업데이트됩니다.
+     ➡️ 이 -+과정은 loop 함수 내에서 반복되어 주기적으로 화면이 업데이트됩니다.
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
