@@ -5,7 +5,7 @@ MIDTERM
 * [ Week 3 SMART DEVICE](https://github.com/john020202/SMART-DEVICE_24/wiki/Week-3-SMART%E2%80%90DEVICE)
 * [ Week 4 SMART DEVICE](https://github.com/john020202/SMART-DEVICE_24/wiki/Week-4-SMART%E2%80%90DEVICE)
 * [ Week 5 SMART DEVICE](https://github.com/john020202/SMART-DEVICE_24/wiki/Week-5-SMART%E2%80%90DEVICE)
-* [ Week 5.5 SMART DEVICE](https://github.com/john020202/SMART-DEVICE_24/wiki/Week-5.5-SMART%E2%80%90DEVICE)
+* [ Week 5.5SMART DEVICE](https://github.com/john020202/SMART-DEVICE_24/wiki/Week-5.5-SMART%E2%80%90DEVICE)
 * [ Week 7 SMART DEVICE](https://github.com/john020202/SMART-DEVICE_24/wiki/Week-7-SMART%E2%80%90DEVICE)
 
 FINAL
