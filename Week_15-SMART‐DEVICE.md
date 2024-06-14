@@ -11,8 +11,6 @@ OVERVIEW
 
 📚 JSON (JavaScript Object Notation)은 데이터 교환을 위한 경량의 데이터 형식입니다.
 
-<br><br>
-
 ⭐<strong>작동 원리<strong>
 
     JSON은 텍스트 기반의 데이터 교환 형식으로, 주로 객체와 배열을 사용하여 데이터를 표현합니다.
