@@ -200,7 +200,7 @@ Node-RED는 시각적 프로그래밍 환경을 제공하여 IoT 애플리케이
        AWS는 비용 관리 및 최적화를 위한 다양한 도구를 제공합니다. 
        AWS Cost Explorer, AWS Budgets, AWS Trusted Advisor 등을 통해 고객은 자원의 사용량과 비용을 실시간으로 모니터링하고, 최적화할 수 있습니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/38955a9f-797e-48b4-a384-14d64fce41c1" width="00">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/38955a9f-797e-48b4-a384-14d64fce41c1" width="300">
 <br><br>
 
 ● <strong>결론<strong>
@@ -216,7 +216,7 @@ Node-RED는 시각적 프로그래밍 환경을 제공하여 IoT 애플리케이
      선도할 준비가 되어 있습니다.
 
      경쟁이 치열한 클라우드 시장에서 AWS는 혁신적인 기술과 서비스를 바탕으로 계속해서 성장하고 있으며, 
-     고객의 다양한 요구를 충족시키기 위한 노력을 지속하고 있습니다. 
+     고객의 다양한 요구를 충족시키기 위한 노력을 지속하고 있습니다. 3
 
 <br><br><br>
 
