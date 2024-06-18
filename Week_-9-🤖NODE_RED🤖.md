@@ -76,9 +76,9 @@ Node-RED는 시각적 프로그래밍 환경을 제공하여 IoT 애플리케이
 
 📚 https://nodejs.org/en 링크로 이동하여 다운로드 해줍니다.
 
-📚 설치가 완료 되었다면, cmd 창을 열어 'npm install -g --unsafe-perm node-red'를 입력합니다.
+📚 설치가 완료 되었다면, cmd 창을 열어 `npm install -g --unsafe-perm node-red`를 입력합니다.
 
-📚 입력했다면, 'npm install node-red-dashboard'도 입력해줍니다.
+📚 입력했다면, `npm install node-red-dashboard`도 입력해줍니다.
 
 📚 마지막으로 node-red를 입력합니다.
 
