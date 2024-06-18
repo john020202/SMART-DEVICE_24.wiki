@@ -254,3 +254,24 @@ JSON은 데이터 교환 형식으로서 간결함과 유연성을 제공하여 
 
 ## 3. 실습
 
+No.1 ArduinoJson라이브러리
+
+![image]()
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/79359b3e-b5fb-45a6-a4a5-b5f7d86ca128" width="400">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
