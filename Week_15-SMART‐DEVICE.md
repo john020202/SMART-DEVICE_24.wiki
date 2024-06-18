@@ -256,8 +256,145 @@ JSON은 데이터 교환 형식으로서 간결함과 유연성을 제공하여 
 
 No.1 ArduinoJson라이브러리
 
-![image]()
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/79359b3e-b5fb-45a6-a4a5-b5f7d86ca128" width="400">
+📚 실습에 앞서 Arduinojson by Benoit Blanchon 라이브러리 설치합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/7d719500-a374-4434-9714-dc1281e0c9d3" width="400">
+
+<br><br>
+
+📚 버퍼 사이즈 계산을 위해서 링크로 이동합니다. https://arduinojson.org/v6/assistant/#/
+
+📚 Step1: 그림과 같이 Processor와 Mode, Input type 설정을 합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/ee723fa6-32bd-44c3-bef5-3771d78d2c6d" width="600">
+
+<br><br>
+
+📚 Step2: 밑에 코드를 복사 및 붙여넣기를 하여 샘플 Json데이터 입력을 합니다.
+
+```c++
+"token_type":"bearer",
+"access_token":"c281d73b097",
+"expires_in":43199,
+"refresh_token":"0a0c90af08f",
+"refresh_token_expires_in":5184000,
+"scope":"account_email profile"
+```
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/c5a6f09f-7aa4-4306-8c61-35aee437c6c2" width="600">
+
+<br><br>
+
+📚 Step3: 권장 버퍼 크기를 확인합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/5f107097-7e65-4660-8a28-231d14e73e5b" width="600">
+
+<br><br>
+📚 아두이노 실습 코드
+```c++
+#include <ArduinoJson.h>
+void setup() {
+  // Initialize serial port
+  Serial.begin(115200);
+  while (!Serial) continue;
+  delay(3000);
+  // JSON 문서 할당
+  //
+  // 괄호 안의 200은 메모리 풀의 용량(바이트)입니다.
+  // JSON 문서와 일치하도록 이 값을 변경하는 것을 잊지 마십시오.
+  // https://arduinojson.org/v6/assistant 를 사용하여 용량을 계산합니다.
+  StaticJsonDocument<256> doc;
+  // StaticJsonDocument<N>은 스택에 메모리를 할당합니다.
+  // 힙에 할당하는 DynamicJsonDocument로 대체할 수 있습니다.
+  // DynamicJsonDocument doc(200);
+  // JSON 입력 문자열.
+  char json[] = R"rawliteral({
+    "token_type":"bearer",
+    "access_token":"c281d73b097",
+    "expires_in":43199,
+    "refresh_token":"0a0c90af08f",
+    "refresh_token_expires_in":5184000,
+    "scope":"account_email profile"
+  })rawliteral";
+  Serial.println(json);
+  // Deserialize the JSON document
+  DeserializationError error = deserializeJson(doc, json);
+  // Test if parsing succeeds.
+  if (error) {
+    Serial.print(F("deserializeJson() failed: "));
+    Serial.println(error.f_str());
+    return;
+  }
+  // Fetch values.
+  const char* access_token = doc["access_token"];
+  const char* refresh_token = doc["refresh_token"];
+  long expires_in = doc["expires_in"];
+  // Print values.
+  Serial.print("Access token : ");
+  Serial.println(access_token);
+  Serial.print("Refresh token : ");
+  Serial.println(refresh_token);
+  Serial.print("Expire time : ");
+  Serial.println(expires_in);
+}
+void loop() {
+  // not used in this example
+}
+```
+
+⭐실행 결과⭐
+
+• JSON문자열의 데이터을 파싱하여 각각의 값으로 출력된 것을 확인할 수 있습니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/0cfc1d25-a6ad-49c5-891b-063113d28428" width="400">
+
+<br><br>
+
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+    1. #include <ArduinoJson.h>:
+
+      • ArduinoJson 라이브러리를 포함합니다. 이 라이브러리는 JSON 데이터를 파싱하고 생성하는 데 사용됩니다.
+
+
+    2. StaticJsonDocument<256> doc;:
+
+       • JSON 데이터를 저장할 StaticJsonDocument 객체를 선언합니다. 이 객체는 256바이트의 메모리를 할당받아 스택에 저장됩니다. 
+       • JSON 데이터의 크기에 따라 필요한 메모리 크기를 적절히 조정해야 합니다.
+
+    3. JSON 입력 문자열:
+
+       • 파싱할 JSON 데이터를 문자열 형태로 정의합니다. 여기서 JSON 데이터는 여러 키-값 쌍으로 이루어져 있습니다.
+
+
+    4. DeserializationError error = deserializeJson(doc, json);:
+
+       • JSON 문자열을 doc 객체로 파싱합니다. 이 과정에서 오류가 발생하면 error 객체에 오류 정보가 저장됩니다.
+
+
+    5. 값 추출:
+
+       • const char* access_token = doc["access_token"];: JSON 데이터에서 access_token 값을 추출합니다.
+       • const char* refresh_token = doc["refresh_token"];: JSON 데이터에서 refresh_token 값을 추출합니다.
+       • long expires_in = doc["expires_in"];: JSON 데이터에서 expires_in 값을 추출합니다.
+
+
+JSON 데이터를 파싱하여 특정 값을 추출하고, 이를 시리얼 모니터에 출력하는 과정을 보여줍니다. 
+
+JSON 데이터를 저장할 `StaticJsonDocument` 객체를 선언하고, 파싱할 JSON 문자열을 정의합니다. 
+
+이 JSON 문자열에는 `token_type`, `access_token`, `expires_in`, `refresh_token`, `refresh_token_expires_in`, `scope` 등의 키-값 쌍이 포함되어 있습니다. 
+
+이 문자열을 시리얼 모니터에 출력한 후, `deserializeJson` 함수를 사용하여 JSON 문자열을 `doc` 객체로 파싱합니다.
+
+파싱 과정에서 오류가 발생하면, 오류 메시지를 시리얼 모니터에 출력하고 `setup` 함수를 종료합니다. 
+
+오류가 없다면, JSON 데이터에서 `access_token`, `refresh_token`, `expires_in` 값을 추출합니다. 
+
+추출한 값을 시리얼 모니터에 출력하여 사용자가 확인할 수 있도록 합니다.
+
+이 예제는 JSON 데이터를 처리하는 기본적인 방법을 보여주며, 다양한 IoT 애플리케이션에서 데이터를 수신하고 처리하는 데 유용하게 사용될 수 있습니다.
+
+     
 
 
 
