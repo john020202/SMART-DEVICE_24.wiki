@@ -510,21 +510,266 @@ JSON 데이터를 최소화된 형식과 보기 좋은 포맷으로 직렬화하
 
 최소화된 형식의 JSON은 한 줄로 압축된 상태로 출력되며, 보기 좋은 포맷의 JSON은 들여쓰기와 줄바꿈을 포함하여 구조적으로 보기 쉽게 출력됩니다.
 
-  
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+No.3 📚 카카오톡 서버에서 받은 JSON을Decoding하여 Expire 값을 확인하는 예제를 진행하겠습니다.
+
+📚 아두이노 실습 코드
+```c++
+#include <ArduinoJson.h>
+
+#include <WiFi.h>
+#include <HTTPClient.h>
+#include <ArduinoJson.h>
+
+const char* ssid = "Your_SSID";          // 사용하는 WiFi 네트워크 이름 (SSID)
+const char* password = "Your_Password";  // 사용하는 WiFi 네트워크 비밀번호
+
+const String rest_api_key = "REST API KEY";
+String access_token = "Access token";
+String refresh_token = "Refresh token";
+
+#define MsgSendInterval 3600  // 60 * 60 초, 즉 한시간 간격으로 전송
+long timeout = 3600;          //시간을 초로 나타냄
+int sensorValue = 0;
+int sensorPin = 34;
+
+void setup() {
+  Serial.begin(115200);
+
+  WiFi.begin(ssid, password);
+  Serial.println("Connecting");
+  while (WiFi.status() != WL_CONNECTED) {
+    Serial.print(".");
+    delay(1000);
+  }
+  Serial.print("\nConnected to WiFi : ");
+  Serial.println(WiFi.localIP());
+}
+void loop() {
+  if (timeout++ > MsgSendInterval)  // 1시간(60 * 60)에 1번씩 전송
+  {
+    if (isAccessTokenExpired() == true) {
+      if (update_access_token() == false) {
+        Serial.println("Access token update failed");
+      }
+    }
+    sensorValue = analogRead(sensorPin);
+    send_message();
+    timeout = 0;
+  }
+
+  delay(1000);
+}
 
 
+// str문자열에서 start_string와 end_string사이의 문자열을 추출하는 함수
+/*
+String extract_string(String str, String start_string, String end_string)
+{
+  int index1 = str.indexOf(start_string) + start_string.length();
+  int index2 = str.indexOf(end_string, index1);
+  String value = str.substring(index1, index2);
+  return value;
+}
+*/
+
+bool isAccessTokenExpired() {
+  HTTPClient http;
+  bool returnVal = true;
+
+  StaticJsonDocument<100> doc;
+  /*
+curl -v -X GET "https://kapi.kakao.com/v1/user/access_token_info" \
+  -H "Authorization: Bearer ${ACCESS_TOKEN}"
+*/
+  if (!http.begin("https://kapi.kakao.com/v1/user/access_token_info")) {
+    Serial.println("\nfailed to begin http\n");
+  }
+  http.addHeader("Authorization", "Bearer " + access_token);
+
+  int httpCode = http.GET();
+
+  // httpCode will be negative on error
+  if (httpCode > 0) {
+    // file found at server
+    if (httpCode == HTTP_CODE_OK) {
+      String payload = http.getString();
+      Serial.println(payload);
+      // Deserialize the JSON document
+      DeserializationError error = deserializeJson(doc, payload);
+      long expire_time = doc["expires_in"];
+      Serial.println(expire_time);
+      if (expire_time > 0) {
+        returnVal = false;
+      } else {
+        returnVal = true;
+      }
+    }
+  } else {
+    Serial.printf("[HTTP] GET... failed, error: %s\n",
+                  http.errorToString(httpCode).c_str());
+  }
+  http.end();
+  return returnVal;
+}
+
+void send_message() {
+  HTTPClient http;
+
+  StaticJsonDocument<300> doc;
+
+  String url = "https://kapi.kakao.com/v2/api/talk/memo/default/send";
+  if (!http.begin(url)) {
+    Serial.println("\nfailed to begin http\n");
+  }
+
+  http.addHeader("Authorization", "Bearer " + access_token);
+  http.addHeader("Content-Type", "application/x-www-form-urlencoded");
+
+  int http_code;
+  /* 카카오톡 default 템플릿
+   template_object={
+        "object_type": "text",
+        "text": "텍스트 영역입니다. 최대 200자 표시 가능합니다.",
+        "link": {
+            "web_url": "https://developers.kakao.com",
+            "mobile_web_url": "https://developers.kakao.com"
+        },
+        "button_title": "바로 확인"
+    }
+    */
+  doc["object_type"] = "text";
+  doc["text"] = "토양 센서 값 :" + String(sensorValue);
+  //doc["link"]["web_url"] = "https://www.naver.com";
+  JsonObject obj = doc.createNestedObject();
+  doc["link"] = obj;
+
+  String data;
+  // Generate the minified JSON and send it to the Serial port.
+  //
+  serializeJson(doc, data);
+  Serial.println(data);
+
+  http_code = http.POST("template_object=" + data);
+  Serial.print("HTTP Response code: ");
+  Serial.println(http_code);
+
+  String response;
+  if (http_code > 0) {
+    response = http.getString();
+    Serial.println(response);
+  }
+
+  http.end();
+}
+
+/*
+curl -v -X POST "https://kauth.kakao.com/oauth/token" \
+ -H "Content-Type: application/x-www-form-urlencoded" \
+ -d "grant_type=refresh_token" \
+ -d "client_id=${REST_API_KEY}" \
+ -d "refresh_token=${USER_REFRESH_TOKEN}"
+*/
+bool update_access_token() {
+  HTTPClient http;
+  bool retVal = false;
+  StaticJsonDocument<400> doc;
+
+  String url = "https://kauth.kakao.com/oauth/token";
+  String nrefresh_token = "";
+  if (!http.begin(url)) {
+    Serial.println("\nfailed to begin http\n");
+  }
+  http.addHeader("Content-Type", "application/x-www-form-urlencoded");
+  int http_code;
+  String data = "grant_type=refresh_token&client_id=" + rest_api_key + "&refresh_token=" + refresh_token;
+  Serial.println(data);
+  http_code = http.POST(data);
+  Serial.print("HTTP Response code: ");
+  Serial.println(http_code);
+
+  String response;
+  if (http_code > 0) {
+    response = http.getString();
+    Serial.println(response);
+
+    // Deserialize the JSON document
+    DeserializationError error = deserializeJson(doc, response);
+
+    const char* atoken = doc["access_token"];
+    const char* rtoken = doc["refresh_token"];
+
+    Serial.print("Access token : ");
+    Serial.println(atoken);
+    Serial.print("New refresh token : ");
+    Serial.println(rtoken);
+
+    access_token = atoken;
+    //만료 1개월전부터 갱신되므로 data가 없을 수도 있음
+    if (rtoken != NULL) {
+      refresh_token = rtoken;
+    }
+
+    retVal = true;
+  } else {
+    retVal = false;
+  }
+  http.end();
+  return retVal;
+}
+
+```
+
+⭐실행 결과⭐
+
+• 이전 실습과 동일하게 토양 센서 값이 일정한 시간 간격으로 카카오톡 메세지로 전송되는 것을 확인할 수 있습니다.
+
+<br><br>
+
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+    1. 메인 루프 (loop 함수)
+
+      • MsgSendInterval (한 시간)마다 센서 데이터를 수집하고 서버로 전송합니다.
+      • timeout 변수를 사용하여 메시지 전송 간격을 제어합니다.
 
 
+    2. AccessToken 만료 여부 확인 (isAccessTokenExpired 함수)
+
+       • https://kapi.kakao.com/v1/user/access_token_info 엔드포인트에 access_token을 사용하여 GET 요청을 보냅니다.
+       • 요청 성공 시 반환된 JSON에서 expires_in 값을 확인하여 AccessToken의 유효성을 검사합니다.
 
 
+    3. 메시지 전송 (send_message 함수)
+
+       • https://kapi.kakao.com/v2/api/talk/memo/default/send 엔드포인트에 access_token을 사용하여 POST 요청을 보냅니다.
+       • JSON 형식의 메시지 데이터를 구성하고, template_object 필드에 데이터를 담아 전송합니다.
+
+    4. AccessToken 갱신 (update_access_token 함수)
+
+       • https://kauth.kakao.com/oauth/token 엔드포인트에 refresh_token을 사용하여 POST 요청을 보냅니다.
+       • 요청 성공 시 반환된 JSON에서 새로운 access_token과 refresh_token을 추출하여 변수에 업데이트합니다.
 
 
+코드는 먼저 WiFi 네트워크에 접속을 시도하고, 연결이 완료되면 할당된 IP 주소를 시리얼 모니터에 출력합니다. 
 
+메인 루프에서는 지정된 간격(MsgSendInterval 마다)으로 센서에서 데이터를 읽어와 카카오톡 API를 사용해 메시지를 전송합니다.
 
+AccessToken의 만료 여부를 확인하는 isAccessTokenExpired 함수는 
 
+https://kapi.kakao.com/v1/user/access_token_info 엔드포인트에 access_token을 사용하여 GET 요청을 보내고, 
 
+반환된 JSON에서 expires_in 값을 통해 유효성을 판단합니다.
 
+메시지를 전송하는 send_message 함수는 
 
+https://kapi.kakao.com/v2/api/talk/memo/default/send 엔드포인트에 access_token을 사용하여 
 
+JSON 형식의 데이터를 POST 요청으로 전송합니다. 이때 센서에서 읽은 데이터를 포함시켜 전송합니다.
 
+AccessToken을 갱신하는 update_access_token 함수는 
 
+https://kauth.kakao.com/oauth/token 엔드포인트에 저장된 refresh_token을 사용하여 POST 요청을 보내고, 
+
+반환된 JSON에서 새로운 access_token과 필요시 refresh_token을 업데이트합니다.
