@@ -391,7 +391,135 @@ JSON 문자열에는 `token_type`, `access_token`, `expires_in`, `refresh_token`
 
 추출한 값을 시리얼 모니터에 출력하여 사용자가 확인할 수 있도록 합니다.
 
-     
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+No.2 📚 Access token을 요청하는 코드를 Json Library를 활용하도록 실습 해보겠습니다.
+
+📚 버퍼 사이즈 계산을 위해서 링크로 이동합니다. https://arduinojson.org/v6/assistant/#/
+
+📚그림과 같이 Processor와 Mode, Input type 설정을 합니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/a75f295f-979d-4c66-aa75-18e50f760386" width="600">
+
+<br><br>
+
+📚 아두이노 실습 코드
+```c++
+#include <ArduinoJson.h>
+
+void setup() {
+  // Initialize Serial port
+  Serial.begin(115200);
+  while (!Serial) continue;
+
+  delay(3000);
+
+   // JSON 문서 할당
+   //
+   // 괄호 안의 200은 이 문서에 할당된 RAM입니다.
+   // 요구 사항에 맞게 이 값을 변경하는 것을 잊지 마십시오.
+   // https://arduinojson.org/v6/assistant를 사용하여 용량을 계산합니다.
+  StaticJsonDocument<256> doc;
+
+   // StaticJsonObject는 스택에 메모리를 할당하고,
+   // 힙에 할당하는 DynamicJsonDocument로 대체할 수 있습니다.
+   //
+   // DynamicJsonDocument doc(200);
+
+   // 문서에 값 추가
+  doc["object_type"] = "text";
+  doc["text"] = "텍스트 영역입니다. 최대 " + String(200)+ "자 표시 가능합니다.";
+
+  doc["link"]["web_url"]  = "https://developers.kakao.com";
+  doc["link"]["mobile_web_url"] = "https://developers.kakao.com";
+
+  doc["button_title"] = "바로 확인";
+
+  String jsonString ;
+  String jsonPretyString ;
+
+  // 최소화된 JSON을 생성하여 직렬 포트로 보냅니다.
+  //
+  serializeJson(doc, jsonString);
+  Serial.println(jsonString);
+  // The above line prints:
+  /*
+   { "object_type": "text", "text": "텍스트 영역입니다. 최대 200자 표시 가능합니다.", "link": { "web_url": "https://developers.kakao.com", "mobile_web_url": "https://developers.kakao.com" }, "button_title": "바로 확인" }
+  */
+
+  // Start a new line
+  Serial.println();
+
+  // prettified JSON을 생성하고 직렬 포트로 보냅니다.
+  //
+  serializeJsonPretty(doc, jsonPretyString);
+  Serial.println(jsonPretyString);
+  /*
+   {
+        "object_type": "text",
+        "text": "텍스트 영역입니다. 최대 200자 표시 가능합니다.",
+        "link": {
+            "web_url": "https://developers.kakao.com",
+            "mobile_web_url": "https://developers.kakao.com"
+        },
+        "button_title": "바로 확인"
+    }
+  */
+}
+
+void loop() {
+  // not used in this example
+}
+```
+
+⭐실행 결과⭐
+
+• 주어진 data를 JSON문자열로 출력합니다. 줄바꿈 없는 양식이나 줄바꿈 있는 양식을 선택하여 출력할 수 있습니다.
+
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/53abca48-541d-4479-bee1-f18bd3f5a7d6" width="500">
+
+<br><br>
+
+<strong>⭐작동원리와 간단한 코드설명⭐</strong>
+
+    1. #include <ArduinoJson.h>:
+
+      • ArduinoJson 라이브러리를 포함합니다. 이 라이브러리는 JSON 데이터를 파싱하고 생성하는 데 사용됩니다.
+
+
+    2. StaticJsonDocument<256> doc;:
+
+       • JSON 데이터를 저장할 StaticJsonDocument 객체를 선언합니다. 이 객체는 256바이트의 메모리를 할당받아 스택에 저장됩니다. 
+       • JSON 데이터의 크기에 따라 필요한 메모리 크기를 적절히 조정해야 합니다.
+
+    3. JSON 입력 문자열:
+
+       • 파싱할 JSON 데이터를 문자열 형태로 정의합니다. 여기서 JSON 데이터는 여러 키-값 쌍으로 이루어져 있습니다.
+
+
+    4. DeserializationError error = deserializeJson(doc, json);:
+
+       • JSON 문자열을 doc 객체로 파싱합니다. 이 과정에서 오류가 발생하면 error 객체에 오류 정보가 저장됩니다.
+
+
+    5. 값 추출:
+
+       • const char* access_token = doc["access_token"];: JSON 데이터에서 access_token 값을 추출합니다.
+       • const char* refresh_token = doc["refresh_token"];: JSON 데이터에서 refresh_token 값을 추출합니다.
+       • long expires_in = doc["expires_in"];: JSON 데이터에서 expires_in 값을 추출합니다.
+
+JSON 데이터를 파싱하여 특정 값을 추출하고, 이를 시리얼 모니터에 출력하는 과정을 보여줍니다. 
+
+JSON 데이터를 저장할 `StaticJsonDocument` 객체를 선언하고, 파싱할 JSON 문자열을 정의합니다. 
+
+JSON 문자열에는 `token_type`, `access_token`, `expires_in`, `refresh_token`, `refresh_token_expires_in`, `scope` 등의 키-값 쌍이 포함되어 있습니다. 
+
+문자열을 시리얼 모니터에 출력한 후, `deserializeJson` 함수를 사용하여 JSON 문자열을 `doc` 객체로 파싱합니다.
+
+파싱 과정에서 오류가 발생하면, 오류 메시지를 시리얼 모니터에 출력하고 `setup` 함수를 종료합니다. 
+
+오류가 없다면, JSON 데이터에서 `access_token`, `refresh_token`, `expires_in` 값을 추출합니다. 
+
+추출한 값을 시리얼 모니터에 출력하여 사용자가 확인할 수 있도록 합니다.     
 
 
 
