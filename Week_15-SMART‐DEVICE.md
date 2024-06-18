@@ -475,51 +475,46 @@ void loop() {
 
 • 주어진 data를 JSON문자열로 출력합니다. 줄바꿈 없는 양식이나 줄바꿈 있는 양식을 선택하여 출력할 수 있습니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/53abca48-541d-4479-bee1-f18bd3f5a7d6" width="500">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/53abca48-541d-4479-bee1-f18bd3f5a7d6" width="800">
 
 <br><br>
 
 <strong>⭐작동원리와 간단한 코드설명⭐</strong>
 
-    1. #include <ArduinoJson.h>:
+    1. JSON 문서 구성:
 
-      • ArduinoJson 라이브러리를 포함합니다. 이 라이브러리는 JSON 데이터를 파싱하고 생성하는 데 사용됩니다.
-
-
-    2. StaticJsonDocument<256> doc;:
-
-       • JSON 데이터를 저장할 StaticJsonDocument 객체를 선언합니다. 이 객체는 256바이트의 메모리를 할당받아 스택에 저장됩니다. 
-       • JSON 데이터의 크기에 따라 필요한 메모리 크기를 적절히 조정해야 합니다.
-
-    3. JSON 입력 문자열:
-
-       • 파싱할 JSON 데이터를 문자열 형태로 정의합니다. 여기서 JSON 데이터는 여러 키-값 쌍으로 이루어져 있습니다.
+      • doc["object_type"] = "text";, doc["text"] = "텍스트 영역입니다. 최대 200자 표시 가능합니다.";: JSON 문서에 키-값 쌍을 추가합니다.
+      • doc["link"]["web_url"] = "https://developers.kakao.com";, doc["link"]["mobile_web_url"] = "https://developers.kakao.com";: 
+        중첩된 구조로 웹 URL을 추가합니다.
+      • doc["button_title"] = "바로 확인";: 버튼 제목을 추가합니다.
 
 
-    4. DeserializationError error = deserializeJson(doc, json);:
 
-       • JSON 문자열을 doc 객체로 파싱합니다. 이 과정에서 오류가 발생하면 error 객체에 오류 정보가 저장됩니다.
+    2. 직렬화 및 출력
 
+       • String jsonString;, String jsonPretyString;: 직렬화된 JSON을 저장할 문자열 변수를 선언합니다.
+       • serializeJson(doc, jsonString);: 최소화된 형식의 JSON을 생성하여 jsonString에 저장하고, 이를 시리얼 모니터에 출력합니다.
+       • serializeJsonPretty(doc, jsonPretyString);: 보기 좋게 포맷팅된 JSON을 생성하여 jsonPretyString에 저장하고, 이를 시리얼 모니터에 출력합니다.
 
-    5. 값 추출:
+    3. 결과 확인
 
-       • const char* access_token = doc["access_token"];: JSON 데이터에서 access_token 값을 추출합니다.
-       • const char* refresh_token = doc["refresh_token"];: JSON 데이터에서 refresh_token 값을 추출합니다.
-       • long expires_in = doc["expires_in"];: JSON 데이터에서 expires_in 값을 추출합니다.
+       • Serial.println(jsonString); 및 Serial.println(jsonPretyString);: 각각 최소화된 JSON과 보기 좋게 포맷팅된 JSON을 출력합니다.
 
-JSON 데이터를 파싱하여 특정 값을 추출하고, 이를 시리얼 모니터에 출력하는 과정을 보여줍니다. 
+코드는 먼저 ArduinoJson 라이브러리를 포함하고, 시리얼 통신을 초기화하여 Arduino와 컴퓨터 사이의 통신을 준비합니다. 
 
-JSON 데이터를 저장할 `StaticJsonDocument` 객체를 선언하고, 파싱할 JSON 문자열을 정의합니다. 
+JSON 데이터는 `StaticJsonDocument` 객체를 사용하여 메모리에 할당하고, 여기에 필요한 데이터를 추가합니다. 
 
-JSON 문자열에는 `token_type`, `access_token`, `expires_in`, `refresh_token`, `refresh_token_expires_in`, `scope` 등의 키-값 쌍이 포함되어 있습니다. 
+코드 예제에서는 텍스트, 링크 URL, 버튼 제목 등의 필드를 포함한 JSON 데이터를 구성합니다.
 
-문자열을 시리얼 모니터에 출력한 후, `deserializeJson` 함수를 사용하여 JSON 문자열을 `doc` 객체로 파싱합니다.
+JSON 데이터를 최소화된 형식과 보기 좋은 포맷으로 직렬화하여 각각의 문자열 변수에 저장하고, 시리얼 모니터에 출력합니다. 
 
-파싱 과정에서 오류가 발생하면, 오류 메시지를 시리얼 모니터에 출력하고 `setup` 함수를 종료합니다. 
+최소화된 형식의 JSON은 한 줄로 압축된 상태로 출력되며, 보기 좋은 포맷의 JSON은 들여쓰기와 줄바꿈을 포함하여 구조적으로 보기 쉽게 출력됩니다.
 
-오류가 없다면, JSON 데이터에서 `access_token`, `refresh_token`, `expires_in` 값을 추출합니다. 
+이 코드는 IoT 및 임베디드 시스템 개발에서 센서 데이터나 제어 정보와 같은 JSON 형식의 데이터를 처리할 때 유용하며, 
 
-추출한 값을 시리얼 모니터에 출력하여 사용자가 확인할 수 있도록 합니다.     
+데이터의 구조와 내용을 시리얼 모니터를 통해 확인할 수 있는 장점이 있습니다. 
+
+ArduinoJson 라이브러리는 JSON 데이터의 생성, 파싱, 직렬화 등을 간편하게 처리할 수 있는 도구로, 다양한 응용 프로그램에서 활용될 수 있습니다.   
 
 
 
