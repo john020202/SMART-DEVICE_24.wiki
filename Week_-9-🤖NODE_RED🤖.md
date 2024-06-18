@@ -3,7 +3,7 @@ OVERVIEW
 <br>
 
 * **Node RED**
-* **실습**
+* **Node RED 설치 그리고 실행**
 -------
 
 ## 1. Node RED
@@ -67,3 +67,24 @@ Node-RED는 시각적 프로그래밍 환경을 제공하여 IoT 애플리케이
 풍부한 노드 생태계와 사용자 친화적 인터페이스를 통해 많은 장점을 제공하지만, 
 
 학습 곡선 및 성능 제한과 같은 단점도 고려해야 합니다.
+
+-------
+
+## 2. Node RED 설치 그리고 실행
+
+📚 우선 Node RED를 사용하기 위해서는 Node js 설치가 먼저 이루어져야 합니다.
+
+📚 https://nodejs.org/en 링크로 이동하여 다운로드 해줍니다.
+
+📚 설치가 완료 되었다면, cmd 창을 열어 'npm install -g --unsafe-perm node-red'를 입력합니다.
+
+📚 입력했다면, 'npm install node-red-dashboard'도 입력해줍니다.
+
+📚 마지막으로 node-red를 입력합니다.
+
+📚 node-red에 기본 터미널인 'localhost:1880'를 주소창에 입력 후 접속해주면 곧바로 실행 환경이 완성됩니다.
+
+
+
+
+
