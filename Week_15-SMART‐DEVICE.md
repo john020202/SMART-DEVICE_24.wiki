@@ -377,22 +377,19 @@ void loop() {
        • const char* refresh_token = doc["refresh_token"];: JSON 데이터에서 refresh_token 값을 추출합니다.
        • long expires_in = doc["expires_in"];: JSON 데이터에서 expires_in 값을 추출합니다.
 
-
 JSON 데이터를 파싱하여 특정 값을 추출하고, 이를 시리얼 모니터에 출력하는 과정을 보여줍니다. 
 
 JSON 데이터를 저장할 `StaticJsonDocument` 객체를 선언하고, 파싱할 JSON 문자열을 정의합니다. 
 
-이 JSON 문자열에는 `token_type`, `access_token`, `expires_in`, `refresh_token`, `refresh_token_expires_in`, `scope` 등의 키-값 쌍이 포함되어 있습니다. 
+JSON 문자열에는 `token_type`, `access_token`, `expires_in`, `refresh_token`, `refresh_token_expires_in`, `scope` 등의 키-값 쌍이 포함되어 있습니다. 
 
-이 문자열을 시리얼 모니터에 출력한 후, `deserializeJson` 함수를 사용하여 JSON 문자열을 `doc` 객체로 파싱합니다.
+문자열을 시리얼 모니터에 출력한 후, `deserializeJson` 함수를 사용하여 JSON 문자열을 `doc` 객체로 파싱합니다.
 
 파싱 과정에서 오류가 발생하면, 오류 메시지를 시리얼 모니터에 출력하고 `setup` 함수를 종료합니다. 
 
 오류가 없다면, JSON 데이터에서 `access_token`, `refresh_token`, `expires_in` 값을 추출합니다. 
 
 추출한 값을 시리얼 모니터에 출력하여 사용자가 확인할 수 있도록 합니다.
-
-이 예제는 JSON 데이터를 처리하는 기본적인 방법을 보여주며, 다양한 IoT 애플리케이션에서 데이터를 수신하고 처리하는 데 유용하게 사용될 수 있습니다.
 
      
 
