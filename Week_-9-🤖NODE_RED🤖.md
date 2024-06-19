@@ -84,6 +84,6 @@ Node-RED는 시각적 프로그래밍 환경을 제공하여 IoT 애플리케이
 
 📚 node-red에 기본 터미널인 `http://localhost:1880`를 주소창에 입력 후 접속해주면 곧바로 실행 환경이 완성됩니다.
 
-<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f04a73f6-efc3-4589-a2e2-adf8e870fbb4" width="600">
+<img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/f04a73f6-efc3-4589-a2e2-adf8e870fbb4" width="800">
 
 
