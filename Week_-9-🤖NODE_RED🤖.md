@@ -80,7 +80,7 @@ Node-RED는 시각적 프로그래밍 환경을 제공하여 IoT 애플리케이
 
 📚 입력했다면, `npm install node-red-dashboard`도 입력해줍니다.
 
-📚 마지막으로 node-red를 입력합니다.
+📚 마지막으로 `node-red`를 입력합니다.
 
 📚 node-red에 기본 터미널인 `http://localhost:1880`를 주소창에 입력 후 접속해주면 곧바로 실행 환경이 완성됩니다.
 
