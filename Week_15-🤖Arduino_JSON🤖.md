@@ -729,7 +729,7 @@ bool update_access_token() {
 
 <img src = "https://github.com/john020202/SMART-DEVICE_24/assets/91440432/312e91ef-e7fb-472f-bb49-963622dbfe6f" width="500">
 
-➡️토양 센서 값이 0으로 측정되는 이유는 토양센서를 화분이 있는 흙 또는 토양에 접촉하지 않았기 때문입니다!
+➡️토양 센서 값이 0으로 측정되는 이유는 토양센서를 화분이 있는 흙 또는 토양에 직접적으로 접촉하지 않았기 때문입니다!
 
 
 <br><br>
